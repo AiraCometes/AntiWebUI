@@ -1,0 +1,164 @@
+# Phase 2 plan
+
+- Status: draft, awaiting the maintainer's approval. Phase 2 started on 2026-11-27 (maintainer).
+- Baseline: upstream `6908e3119db4ecf7080f57de59870e083f2cbc98`, the commit the Phase 1 audits describe ([ADR-0002](../decisions/0002-track-upstream-as-a-soft-fork.md)).
+- Exit condition: the constitution and the master requirements are accepted ([roadmap](../roadmap.md#phase-2-requirements-engineering)).
+
+Phase 2 turns the Phase 1 audits and outside knowledge into accepted requirements. It changes no Rust code.
+
+## Workstreams
+
+Run them in this order. A later workstream may send a finding back to an earlier file; the earlier file is then updated, not copied.
+
+| ID | Workstream | Output | Depends on |
+|---|---|---|---|
+| R1 | Design literature review: textbook-grade documents and websites on UI framework design, by topic ([below](#r1-design-literature-review)) | `research/literature-<topic>.md`, one per topic | Phase 1 audits |
+| R2 | Gap analysis: one row per requirement candidate, classified REUSE … DROP | `research/gap-analysis.md` ([template](../templates/gap-analysis.md)) | R1; the "Inputs for gap analysis" of each audit; the A8 [open items of `07-roadmap.md`](audit-design-docs.md#open-items-in-07-roadmapmd) |
+| R3 | Competitor research: GPUI, egui, Iced, Slint, Xilem, Makepad | `research/competitor-<framework>.md` ([template](../templates/competitor-analysis.md)); new rows in R2 | R2 |
+| R4 | Grilling sessions: settle the open choices R2 and R3 leave, one topic per session | Decisions written into R2, the decision log, or ADRs | R2, R3 |
+| R5 | Project constitution: principles with guarantee boundaries and checks; replaces [principles](../principles.md) | `constitution.md` ([template](../templates/project-constitution.md)) and its ADR | R4 |
+| R6 | Master requirements: functional and non-functional requirements and non-goals | OpenSpec specs under `openspec/specs/` | R5 |
+
+R3 may start before R2 is finished, since each competitor file stands alone.
+
+## Carried in from Phase 1
+
+- Oracle-first verification from Kuniwak, "バイブ形式手法のハマりどころ2選" (<https://blog.kuniwak.com/entry/vibe-fm>): state the oracle at the start of each change, before specs, design, and tests; check it with examples, counterexample search, and mutation testing; check model fidelity; grill which failures matter before the oracle is written. R5 and the OpenSpec change workflow decide how; the tool-level checks are Phase 4 spikes.
+- "Officially supported platforms" from the [decision log](../decisions/README.md#decisions-awaiting-confirmation), settled in R4 and written into R5.
+- A true idle measurement needs an example that asks for nothing ([A9](../performance/2026-11-26-upstream-baseline.md#windowed-wslg-llvmpipe-and-the-igpu)). R2 records it as a candidate.
+
+## R1: design literature review
+
+### Purpose and limits
+
+R1 collects ideas from how UI frameworks are built in general: architecture, invalidation, rendering, scheduling, layout, text, accessibility, motion, and resource use. Each idea is compared with upstream, using the Phase 1 audits, and judged against the [project brief](../project-brief.md) and [principles](../principles.md). What applies becomes a candidate for R2.
+
+R1 is not competitor research. A source written about one framework is in R1 when it explains a general technique (for example Chromium's RenderingNG pipeline or Flutter's layout protocol). GPUI, egui, Iced, Slint, Xilem, and Makepad as products are R3; a design essay by one of their authors may still be R1.
+
+### Source selection
+
+A source qualifies when it meets all of these:
+
+- It explains a design or the reasons for one, not only an API.
+- It is a primary source: a specification, a book, a peer-reviewed paper, official architecture documentation, or an essay by someone who built the system.
+- It can be cited with a stable URL, DOI, or ISBN, and its version or date can be recorded.
+
+A source is read for what it says about design. Its code is not copied. Short quotations name the source; everything else is in our own words. Sources behind a paywall are listed but only read if the maintainer has access.
+
+### Source register
+
+Proposed. The maintainer adds, removes, or reorders sources before R1 starts. Each URL answered HTTP 200 on 2026-11-27 unless the access column says otherwise (Confirmed: `curl -L -w '%{http_code}'`).
+
+#### L1: architecture, reactivity, and invalidation
+
+| ID | Source | Why | Access |
+|---|---|---|---|
+| L1-01 | Myers, Hudson, Pausch, "Past, present, and future of user interface software tools", ACM TOCHI 7(1), 2000, doi:10.1145/344949.344959 | Survey of toolkit architecture and why some approaches lasted | Paywalled; `dl.acm.org` answered 403 to `curl` (Unverified: reachable from a browser) |
+| L1-02 | Dan R. Olsen Jr., *Building Interactive Systems: Principles for Human-Computer Interaction*, Course Technology, 2009 | Textbook on the internals of UI toolkits: event dispatch, models, layout, redraw | Book; not freely available |
+| L1-03 | Raph Levien, "Towards a unified theory of reactive UI", 2019 (<https://raphlinus.github.io/ui/druid/2019/11/22/reactive-ui.html>) | Taxonomy of reactive UI as a pipeline of tree transformations | Free |
+| L1-04 | Raph Levien, "Principled reactive UI", 2020 (<https://raphlinus.github.io/rust/druid/2020/09/25/principled-reactive-ui.html>) | Requirements for reactive UI in Rust | Free |
+| L1-05 | Raph Levien, "Xilem: an architecture for UI in Rust", 2022 (<https://raphlinus.github.io/rust/gui/2022/05/07/ui-architecture.html>) | View trees, identity, and incremental update under Rust ownership | Free |
+| L1-06 | Raph Levien, "The next dozen GUIs", 2022 (<https://raphlinus.github.io/rust/gui/2022/07/15/next-dozen-guis.html>) | Problems every Rust GUI framework meets | Free |
+| L1-07 | Raph Levien, "ECS UI", 2018 (<https://raphlinus.github.io/personal/2018/05/08/ecs-ui.html>) | Entity-component storage for UI trees, and its limits | Free |
+| L1-08 | Ryan Carniato, "A hands-on introduction to fine-grained reactivity" (<https://dev.to/ryansolid/a-hands-on-introduction-to-fine-grained-reactivity-3ndf>) | Signals, memos, and effects as used by SolidJS, upstream's model | Free |
+| L1-09 | TC39 Signals proposal (<https://github.com/tc39/proposal-signals>) | Push-pull evaluation, glitch freedom, and auto-tracking, written as a specification | Free |
+| L1-10 | Elm guide, "The Elm Architecture" (<https://guide.elm-lang.org/architecture/>) | Model-update-view with one-way data flow | Free |
+| L1-11 | Andrew Clark, "React Fiber architecture" (<https://github.com/acdlite/react-fiber-architecture>) | Interruptible, prioritised reconciliation | Free |
+| L1-12 | Jetpack Compose, "Compose phases" and "Architectural layering" (<https://developer.android.com/develop/ui/compose/phases>, <https://developer.android.com/develop/ui/compose/layering>) | Composition, layout, and drawing as separately invalidated phases | Free |
+| L1-13 | Flutter, "Architectural overview" and "Inside Flutter" (<https://docs.flutter.dev/resources/architectural-overview>, <https://docs.flutter.dev/resources/inside-flutter>) | Widget, element, and render-object trees; sublinear layout; relayout boundaries | Free |
+| L1-14 | Dear ImGui wiki, "About the IMGUI paradigm" (<https://github.com/ocornut/imgui/wiki/About-the-IMGUI-paradigm>) | What immediate mode means and costs, from the author | Free |
+
+#### L2: rendering and compositing
+
+| ID | Source | Why | Access |
+|---|---|---|---|
+| L2-01 | Chromium, "RenderingNG", "RenderingNG architecture", and "Key data structures in RenderingNG" (<https://developer.chrome.com/docs/chromium/renderingng>, <https://developer.chrome.com/docs/chromium/renderingng-architecture>, <https://developer.chrome.com/docs/chromium/renderingng-data-structures>) | A production pipeline from style to pixels: property trees, display lists, compositing, raster | Free |
+| L2-02 | Chromium, "Life of a Pixel" slides (<https://docs.google.com/presentation/d/1boPxbgNrTU0ddsc144rcXayGA_WF53k96imRH8Mp34Y/>) | The same pipeline step by step | Free |
+| L2-03 | Chromium, "GPU accelerated compositing in Chrome" (<https://www.chromium.org/developers/design-documents/gpu-accelerated-compositing-in-chrome/>) | Layer trees and when to promote a layer | Free; older than RenderingNG |
+| L2-04 | Raph Levien, "The compositor is evil", 2020 (<https://raphlinus.github.io/ui/graphics/2020/09/13/compositor-is-evil.html>) | Costs of OS compositors: latency, resize, power | Free |
+| L2-05 | Raph Levien, "A look at modern 2D graphics", 2019, and "Fast 2D rendering on GPU", 2020 (<https://raphlinus.github.io/rust/graphics/gpu/2019/05/08/modern-2d.html>, <https://raphlinus.github.io/rust/graphics/gpu/2020/06/13/fast-2d-rendering.html>) | GPU 2D rendering approaches and their trade-offs | Free |
+| L2-06 | Raph Levien, "Blurred rounded rectangles", 2020 (<https://raphlinus.github.io/graphics/2020/04/21/blurred-rounded-rects.html>) | Closed-form shadows, a common UI primitive | Free |
+| L2-07 | Vello (<https://github.com/linebender/vello>) | A GPU compute 2D renderer; design notes in the repository | Free; read the design, not the code |
+| L2-08 | Zed, "Leveraging Rust and the GPU to render user interfaces at 120 FPS" (<https://zed.dev/blog/videogame>) | Primitive batching and SDF shapes in a production Rust UI | Free |
+| L2-09 | Apple, *Core Animation Programming Guide* (<https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/CoreAnimation_guide/Introduction/Introduction.html>) | Layer trees with a separate render server | Free; archived |
+| L2-10 | Microsoft, "Visual layer" and "DirectComposition" (<https://learn.microsoft.com/en-us/windows/apps/develop/composition/visual-layer>, <https://learn.microsoft.com/en-us/windows/win32/directcomp/directcomposition-portal>) | OS composition on Windows; where materials such as Mica live | Free |
+
+#### L3: frame pacing and scheduling
+
+| ID | Source | Why | Access |
+|---|---|---|---|
+| L3-01 | Raph Levien, "Swapchains and frame pacing", 2021 (<https://raphlinus.github.io/ui/graphics/gpu/2021/10/22/swapchain-frame-pacing.html>) | Latency and smoothness across platforms' present models | Free |
+| L3-02 | Raph Levien, "Smooth resize", 2018, and "Smooth resize test", 2019 (<https://raphlinus.github.io/personal/2018/04/08/smooth-resize.html>, <https://raphlinus.github.io/rust/gui/2019/06/21/smooth-resize-test.html>) | Why window resize stutters, per platform | Free |
+| L3-03 | Android, "Frame pacing" (<https://developer.android.com/games/sdk/frame-pacing>) | Pacing against the display's refresh | Free |
+| L3-04 | Robert Nystrom, *Game Programming Patterns*, "Game loop" (<https://gameprogrammingpatterns.com/game-loop.html>) | Fixed and variable time steps, for animation and physics | Free online |
+
+#### L4: layout
+
+| ID | Source | Why | Access |
+|---|---|---|---|
+| L4-01 | W3C, *CSS Flexible Box Layout Module Level 1* (<https://www.w3.org/TR/css-flexbox-1/>) | The flex algorithm upstream follows, and taffy's oracle | Free |
+| L4-02 | W3C, *CSS Grid Layout Module Level 1* (<https://www.w3.org/TR/css-grid-1/>) | Grid sizing | Free |
+| L4-03 | Flutter, "Inside Flutter", layout sections (L1-13) | Constraints down, sizes up; one pass; relayout boundaries | Free |
+
+#### L5: text and input methods
+
+| ID | Source | Why | Access |
+|---|---|---|---|
+| L5-01 | Aria Desires, "Text rendering hates you" (<https://faultlore.com/blah/text-hates-you/>) | Why text rendering is hard: shaping, fallback, subpixels, emoji | Free |
+| L5-02 | lord.io, "Text editing hates you too" (<https://lord.io/text-editing-hates-you-too/>) | Cursors, selection, bidirectional text, and IME in editors | Free |
+| L5-03 | Raph Levien, "Text layout is a loose hierarchy of segmentation", 2020, and "Minikin retrospective", 2022 (<https://raphlinus.github.io/text/2020/10/26/text-layout.html>, <https://raphlinus.github.io/text/2022/11/08/minikin.html>) | A pipeline for text layout, from a builder of Android's | Free |
+| L5-04 | Raph Levien, "Font fallback", 2019 (<https://raphlinus.github.io/rust/skribo/text/2019/04/04/font-fallback.html>) | Font fallback across platforms | Free |
+| L5-05 | Unicode UAX #9 (bidi), UAX #14 (line breaking), UAX #29 (segmentation) (<https://www.unicode.org/reports/tr9/>, <https://www.unicode.org/reports/tr14/>, <https://www.unicode.org/reports/tr29/>) | The specifications text layout must follow | Free |
+
+#### L6: accessibility and headless UI
+
+| ID | Source | Why | Access |
+|---|---|---|---|
+| L6-01 | W3C, *ARIA Authoring Practices Guide* (<https://www.w3.org/WAI/ARIA/apg/>) | Keyboard and state patterns for widgets, independent of looks | Free |
+| L6-02 | W3C, *Core Accessibility API Mappings 1.2* (<https://www.w3.org/TR/core-aam-1.2/>) | How roles and states map to UIA, AX API, and AT-SPI | Free |
+| L6-03 | AccessKit (<https://github.com/AccessKit/accesskit>) | A cross-platform accessibility tree for Rust toolkits | Free |
+| L6-04 | Microsoft, "UI Automation" (<https://learn.microsoft.com/en-us/windows/win32/winauto/entry-uiauto-win32>) | The Windows accessibility model | Free |
+| L6-05 | Apple, "Accessibility for AppKit" (<https://developer.apple.com/documentation/appkit/accessibility-for-appkit>) | The macOS accessibility model | Free |
+
+#### L7: motion
+
+| ID | Source | Why | Access |
+|---|---|---|---|
+| L7-01 | Apple, WWDC 2018 session 803, "Designing fluid interfaces" (<https://developer.apple.com/videos/play/wwdc2018/803/>) | Interruptible, gesture-driven, spring-based motion | Free video |
+| L7-02 | Material Design 3, "Motion" (<https://m3.material.io/styles/motion/overview>) | Motion as a system: easing, duration, transitions | Free |
+
+#### L8: performance and resources
+
+| ID | Source | Why | Access |
+|---|---|---|---|
+| L8-01 | Richard Fabian, *Data-Oriented Design*, 2018 (<https://www.dataorienteddesign.com/dodbook/>) | Data layout for cache use; the basis of "Locality First" | Free online |
+| L8-02 | Robert Nystrom, *Game Programming Patterns*, "Dirty flag" and "Data locality" (<https://gameprogrammingpatterns.com/dirty-flag.html>, <https://gameprogrammingpatterns.com/data-locality.html>) | Deferred recomputation and cache-friendly layout | Free online |
+| L8-03 | Raph Levien, "Rust bloat", 2019 (<https://raphlinus.github.io/rust/2019/08/21/rust-bloat.html>) | Binary size and compile time in Rust GUI code | Free |
+
+### Output format
+
+Proposed. One file per topic, `research/literature-<topic>.md`, from the [literature review template](../templates/literature-review.md). One topic fits in one session.
+
+- Each idea is one row: what the source says, in our own words, with a section anchor; what upstream does, with evidence from an audit; and a verdict: adopt, adapt, reject, or not applicable.
+- Each adopted or adapted idea becomes a candidate with an ID (`L1-C01`, …) and one of the eight requirement areas of the [gap-analysis template](../templates/gap-analysis.md). R2 imports the candidates; the literature file stays the evidence for them.
+- An idea that conflicts with a principle is recorded with the conflict, not dropped, so R4 can grill it.
+- Every claim carries an evidence label. A claim about a source is Confirmed by its URL and section; a claim about upstream needs a path, symbol, or audit section.
+
+### Order
+
+L1, L2, L3, L4, L5, L6, L7, L8. L1 comes first because reactivity and invalidation shape every later topic. A topic may be split into two files if it does not fit one session.
+
+### Exit criteria for R1
+
+- Every source in the register is read, or marked skipped with a reason.
+- Every topic file follows the template and labels every claim.
+- Every adopted or adapted idea has a candidate ID that R2 can import.
+- The maintainer accepts the R1 files.
+
+## Decisions needed before R1 starts
+
+| Decision | Proposal |
+|---|---|
+| Sources | The [register](#source-register) above |
+| Output format | One file per topic from the [template](../templates/literature-review.md) |
+| Paywalled and print sources (L1-01, L1-02) | Read only if the maintainer has access; otherwise mark skipped |

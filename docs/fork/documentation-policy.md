@@ -55,7 +55,7 @@ Performance claims are Confirmed only with a reproducible [benchmark report](tem
 | Entry point and navigation | `docs/fork/README.md` | — |
 | Project brief, principles, roadmap | `docs/fork/*.md` | — |
 | Project constitution (Phase 2) | `docs/fork/constitution.md` | [project-constitution](templates/project-constitution.md) |
-| Research: audits, competitor analysis, gap analysis | `docs/fork/research/` | [technical-audit](templates/technical-audit.md), [competitor-analysis](templates/competitor-analysis.md), [gap-analysis](templates/gap-analysis.md) |
+| Research: audits, literature reviews, competitor analysis, gap analysis | `docs/fork/research/` | [technical-audit](templates/technical-audit.md), [literature-review](templates/literature-review.md), [competitor-analysis](templates/competitor-analysis.md), [gap-analysis](templates/gap-analysis.md) |
 | Technical spikes (Phase 4) | `docs/fork/research/spikes/` | [technical-spike](templates/technical-spike.md) |
 | Architecture (Phase 3) | `docs/fork/architecture/`, following the arc42 section order | — (see below) |
 | Decisions | `docs/fork/decisions/NNNN-*.md` | [adr](templates/adr.md) (MADR 4.0.0) |
