@@ -47,14 +47,14 @@ A source is read for what it says about design. Its code is not copied. Short qu
 
 ### Source register
 
-Proposed. The maintainer adds, removes, or reorders sources before R1 starts. Each URL answered HTTP 200 on 2026-11-27 unless the access column says otherwise (Confirmed: `curl -L -w '%{http_code}'`).
+Proposed; the maintainer added L1-15 to L1-19, L2-11, L2-12, and the course materials on 2026-11-27. Each URL answered HTTP 200 on 2026-11-27 unless the access column says otherwise (Confirmed: `curl -L -w '%{http_code}'`). A source the maintainer named twice (the ARIA Authoring Practices Guide, Flutter's architectural overview) keeps its first ID.
 
 #### L1: architecture, reactivity, and invalidation
 
 | ID | Source | Why | Access |
 |---|---|---|---|
-| L1-01 | Myers, Hudson, Pausch, "Past, present, and future of user interface software tools", ACM TOCHI 7(1), 2000, doi:10.1145/344949.344959 | Survey of toolkit architecture and why some approaches lasted | Paywalled; `dl.acm.org` answered 403 to `curl` (Unverified: reachable from a browser) |
-| L1-02 | Dan R. Olsen Jr., *Building Interactive Systems: Principles for Human-Computer Interaction*, Course Technology, 2009 | Textbook on the internals of UI toolkits: event dispatch, models, layout, redraw | Book; not freely available |
+| L1-01 | Myers, Hudson, Pausch, "Past, present, and future of user interface software tools", ACM TOCHI 7(1), 2000, doi:10.1145/344949.344959 | Survey of toolkit architecture and why some approaches lasted | The maintainer has a PDF (2026-11-27); `dl.acm.org` answered 403 to `curl` |
+| L1-02 | Dan R. Olsen Jr., *Building Interactive Systems: Principles for Human-Computer Interaction*, Course Technology, 2009 | Textbook on the internals of UI toolkits: event dispatch, models, layout, redraw | Not available (maintainer, 2026-11-27); skipped. L1-18 and L1-19 cover the same ground |
 | L1-03 | Raph Levien, "Towards a unified theory of reactive UI", 2019 (<https://raphlinus.github.io/ui/druid/2019/11/22/reactive-ui.html>) | Taxonomy of reactive UI as a pipeline of tree transformations | Free |
 | L1-04 | Raph Levien, "Principled reactive UI", 2020 (<https://raphlinus.github.io/rust/druid/2020/09/25/principled-reactive-ui.html>) | Requirements for reactive UI in Rust | Free |
 | L1-05 | Raph Levien, "Xilem: an architecture for UI in Rust", 2022 (<https://raphlinus.github.io/rust/gui/2022/05/07/ui-architecture.html>) | View trees, identity, and incremental update under Rust ownership | Free |
@@ -67,6 +67,11 @@ Proposed. The maintainer adds, removes, or reorders sources before R1 starts. Ea
 | L1-12 | Jetpack Compose, "Compose phases" and "Architectural layering" (<https://developer.android.com/develop/ui/compose/phases>, <https://developer.android.com/develop/ui/compose/layering>) | Composition, layout, and drawing as separately invalidated phases | Free |
 | L1-13 | Flutter, "Architectural overview" and "Inside Flutter" (<https://docs.flutter.dev/resources/architectural-overview>, <https://docs.flutter.dev/resources/inside-flutter>) | Widget, element, and render-object trees; sublinear layout; relayout boundaries | Free |
 | L1-14 | Dear ImGui wiki, "About the IMGUI paradigm" (<https://github.com/ocornut/imgui/wiki/About-the-IMGUI-paradigm>) | What immediate mode means and costs, from the author | Free |
+| L1-15 | Ian Hickson, "Building a UI framework" (<https://software.hixie.ch/ui-frameworks.pdf>), a Google Docs export dated 2025-10-23 in its PDF metadata | How to build a UI framework, from Flutter's founding lead | Free; 8 pages |
+| L1-16 | Linebender, "Advice for the next 100 Rust GUIs" (<https://linebender.org/blog/next-100-guis/>) | Lessons for new Rust GUI frameworks; follows L1-06 | Free; author and date recorded when read |
+| L1-17 | Chromium, "Views (Chromium UI framework)" (<https://www.chromium.org/chromium-os/developer-library/guides/views/intro/>) | A native, retained widget toolkit used in production | Free |
+| L1-18 | Brad Myers, CMU 05-431/05-631 *Software Structures for User Interfaces*, fall 2021 (<https://www.cs.cmu.edu/~bam/uicourse/05631fall2021/schedule.html>): slides for lectures 4, 6–10, 14, 17, 18, 25, and their free readings: Myers, "Graphical user interface programming" (CRC handbook ch. 48, 2004); Myers et al., "The Amulet environment" (IEEE TSE, 1997); Kosbie et al., "Automatic graphical output management" (1990); Krasner and Pope, "A cookbook for using the model-view-controller user interface paradigm in Smalltalk-80" (JOOP, 1988); Buxton, "Lexical and pragmatic considerations of input structures" (1983) | Course on toolkit internals: input and output models, MVC and state machines, widget hierarchies and geometry management, command objects and undo, one-way constraints | Free: slides (`.pptx` and `.pdf`) and the readings above. Paywalled readings (Hudson 1991, "Incremental attribute evaluation"; Myers 1990, "A new model for handling input"; Myers and Kosbie 1996, "Reusable hierarchical command objects"; Myers 1991, "Separating application code from toolkits") are read only if the maintainer has them |
+| L1-19 | MIT 6.813/6.831 *User Interface Design and Implementation*, spring 2018, readings 5 (UI software architecture), 7 (output), and 8 (input) (<https://web.mit.edu/6.813/www/sp18/classes/05-ui-sw-arch/>, `07-output/`, `08-input/`) | View trees, listeners, model-view, and output and input models as taught | Free; the class list page answered 403, each reading 200 |
 
 #### L2: rendering and compositing
 
@@ -82,6 +87,8 @@ Proposed. The maintainer adds, removes, or reorders sources before R1 starts. Ea
 | L2-08 | Zed, "Leveraging Rust and the GPU to render user interfaces at 120 FPS" (<https://zed.dev/blog/videogame>) | Primitive batching and SDF shapes in a production Rust UI | Free |
 | L2-09 | Apple, *Core Animation Programming Guide* (<https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/CoreAnimation_guide/Introduction/Introduction.html>) | Layer trees with a separate render server | Free; archived |
 | L2-10 | Microsoft, "Visual layer" and "DirectComposition" (<https://learn.microsoft.com/en-us/windows/apps/develop/composition/visual-layer>, <https://learn.microsoft.com/en-us/windows/win32/directcomp/directcomposition-portal>) | OS composition on Windows; where materials such as Mica live | Free |
+| L2-11 | Lin Clark, "The whole web at maximum FPS: how WebRender gets rid of jank", Mozilla Hacks, 2017 (<https://hacks.mozilla.org/2017/10/the-whole-web-at-maximum-fps-how-webrender-gets-rid-of-jank/>) | Retained display lists drawn by the GPU every frame, like a game engine | Free |
+| L2-12 | Flutter, "Impeller rendering engine" (<https://docs.flutter.dev/perf/impeller>) | Shaders compiled ahead of time to avoid first-use jank | Free |
 
 #### L3: frame pacing and scheduling
 
@@ -99,6 +106,7 @@ Proposed. The maintainer adds, removes, or reorders sources before R1 starts. Ea
 | L4-01 | W3C, *CSS Flexible Box Layout Module Level 1* (<https://www.w3.org/TR/css-flexbox-1/>) | The flex algorithm upstream follows, and taffy's oracle | Free |
 | L4-02 | W3C, *CSS Grid Layout Module Level 1* (<https://www.w3.org/TR/css-grid-1/>) | Grid sizing | Free |
 | L4-03 | Flutter, "Inside Flutter", layout sections (L1-13) | Constraints down, sizes up; one pass; relayout boundaries | Free |
+| L4-04 | L1-18 lectures 10, 17, and 18; MIT 6.813 reading 14 (<https://web.mit.edu/6.813/www/sp18/classes/14-layout/>) | Geometry management and constraint solving as taught; reading 14 may be visual layout rather than layout engines, which the review checks first | Free |
 
 #### L5: text and input methods
 
@@ -109,6 +117,7 @@ Proposed. The maintainer adds, removes, or reorders sources before R1 starts. Ea
 | L5-03 | Raph Levien, "Text layout is a loose hierarchy of segmentation", 2020, and "Minikin retrospective", 2022 (<https://raphlinus.github.io/text/2020/10/26/text-layout.html>, <https://raphlinus.github.io/text/2022/11/08/minikin.html>) | A pipeline for text layout, from a builder of Android's | Free |
 | L5-04 | Raph Levien, "Font fallback", 2019 (<https://raphlinus.github.io/rust/skribo/text/2019/04/04/font-fallback.html>) | Font fallback across platforms | Free |
 | L5-05 | Unicode UAX #9 (bidi), UAX #14 (line breaking), UAX #29 (segmentation) (<https://www.unicode.org/reports/tr9/>, <https://www.unicode.org/reports/tr14/>, <https://www.unicode.org/reports/tr29/>) | The specifications text layout must follow | Free |
+| L5-06 | MIT 6.813 readings 16 (typography) and 19 (internationalization) (<https://web.mit.edu/6.813/www/sp18/classes/16-typography/>, `19-internationalization/`) | What a toolkit must offer for typography and localisation | Free |
 
 #### L6: accessibility and headless UI
 
@@ -119,6 +128,7 @@ Proposed. The maintainer adds, removes, or reorders sources before R1 starts. Ea
 | L6-03 | AccessKit (<https://github.com/AccessKit/accesskit>) | A cross-platform accessibility tree for Rust toolkits | Free |
 | L6-04 | Microsoft, "UI Automation" (<https://learn.microsoft.com/en-us/windows/win32/winauto/entry-uiauto-win32>) | The Windows accessibility model | Free |
 | L6-05 | Apple, "Accessibility for AppKit" (<https://developer.apple.com/documentation/appkit/accessibility-for-appkit>) | The macOS accessibility model | Free |
+| L6-06 | MIT 6.813 reading 18 (<https://web.mit.edu/6.813/www/sp18/classes/18-accessibility/>); L1-18 lecture 24 slides | Toolkit support for accessibility as taught | Free |
 
 #### L7: motion
 
@@ -144,6 +154,26 @@ Proposed. One file per topic, `research/literature-<topic>.md`, from the [litera
 - An idea that conflicts with a principle is recorded with the conflict, not dropped, so R4 can grill it.
 - Every claim carries an evidence label. A claim about a source is Confirmed by its URL and section; a claim about upstream needs a path, symbol, or audit section.
 
+### Reading method
+
+Proposed; open points are settled with the maintainer before L1. The aim is that every statement "source X says Y" can be checked against X by someone else, and that what X says, what we think it means, and what we take from it stay apart.
+
+1. Snapshot. Each source is saved once, before reading, outside git (sources are third-party works): the file, its URL, the retrieval date, its SHA-256, and the version where one exists (a commit, a revision date, a Wayback Machine capture). The review cites that snapshot. A web page that changes later is read again as a new snapshot, not edited in place.
+2. Faithful text. Text is extracted with pinned tools, and the extract keeps page numbers or heading anchors. A claim that rests on a figure, table, or equation is checked against the rendered page, not the extract alone. A video is read from its transcript, with timestamps. Slides are read with their speaker notes.
+3. Inventory before analysis. A first pass lists the source's structure and every claim relevant to the topic, each with a locator (page, section, or timestamp) and a short verbatim anchor of one sentence at most. Only then does a second pass judge the claims. This keeps the selection from being driven by what we hope to find.
+4. Three layers per idea. What the source says (paraphrase and anchor), what kind of statement it is (fact, measurement, design rule, opinion, or prediction) with the source's own evidence and date, and what the fork takes from it (verdict and rationale). Our reasoning never goes into the first layer.
+5. Mechanical check. A script confirms that every anchor occurs verbatim in its snapshot, and that every locator exists. It runs before a review is committed.
+6. Independent check. A second reader, a different model from the first, gets the snapshot and the inventory and marks each row supported, partly supported, unsupported, or misread, and lists relevant claims the inventory missed. Every row is checked, not a sample. Disagreements are resolved against the source and recorded.
+7. Context and age. Each idea records the system and the year it describes. A newer source that supersedes an older one (for example L2-01 over L2-03) is named, and the older claim is not used as current fact.
+8. Disagreement is kept. When sources disagree, both are recorded with their conditions; they are not averaged into one claim.
+
+Open points:
+
+- Where snapshots live: a folder outside the repository (for example `~/research/antiwebui/literature/`) or an ignored folder inside it. Either way only hashes and locators are committed.
+- Which PDF and slide tools to pin in `mise.toml`. The agent sandbox has no PDF reader today (Confirmed: `pdftotext`, `pdfinfo`, and `mutool` not found on 2026-11-27).
+- Who the second reader is, and whether a human spot check is added for some topics.
+- Whether verbatim anchors go into the committed review, or only into the local snapshot notes.
+
 ### Order
 
 L1, L2, L3, L4, L5, L6, L7, L8. L1 comes first because reactivity and invalidation shape every later topic. A topic may be split into two files if it does not fit one session.
@@ -161,4 +191,5 @@ L1, L2, L3, L4, L5, L6, L7, L8. L1 comes first because reactivity and invalidati
 |---|---|
 | Sources | The [register](#source-register) above |
 | Output format | One file per topic from the [template](../templates/literature-review.md) |
-| Paywalled and print sources (L1-01, L1-02) | Read only if the maintainer has access; otherwise mark skipped |
+| Paywalled and print sources | L1-01 from the maintainer's PDF; L1-02 skipped; the paywalled L1-18 readings only if the maintainer has them |
+| Reading method | [Below](#reading-method), to be settled with the maintainer |
