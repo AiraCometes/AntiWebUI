@@ -40,7 +40,21 @@ run = "lychee --no-progress AGENTS.md CLAUDE.md 'docs/fork/**/*.md'"
 
 [tasks.spell]
 description = "Check spelling in fork-owned files"
-run = "typos AGENTS.md CLAUDE.md docs/fork openspec mise.toml hk.pkl .rumdl.toml .taplo.toml"
+run = "typos AGENTS.md CLAUDE.md docs/fork openspec tools mise.toml hk.pkl .rumdl.toml .taplo.toml"
+
+# Literature review (docs/fork/research/phase-2-plan.md#reading-method). The scripts use only the
+# Python standard library and need Python 3.10 or later; snapshots stay in the ignored .literature/.
+[tasks."literature:test"]
+description = "Test the literature anchor check"
+run = "python3 -m unittest discover -s tools/literature"
+
+[tasks."literature:check"]
+description = "Check inventory anchors and locators against the local snapshots (skips missing snapshots)"
+run = "python3 tools/literature/check_anchors.py"
+
+[tasks."literature:check-strict"]
+description = "As literature:check, but a missing snapshot fails; run before committing an inventory"
+run = "python3 tools/literature/check_anchors.py --strict"
 
 [tasks."toml:check"]
 description = "Check formatting of fork-owned TOML"
@@ -65,4 +79,12 @@ run = ["test -f .openlore/config.json || openlore init", "openlore analyze --no-
 
 [tasks.check]
 description = "Run every fast fork check (no network)"
-depends = ["docs:lint", "docs:links", "spell", "toml:check", "spec:validate"]
+depends = [
+  "docs:lint",
+  "docs:links",
+  "spell",
+  "toml:check",
+  "spec:validate",
+  "literature:test",
+  "literature:check",
+]

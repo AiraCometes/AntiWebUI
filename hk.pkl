@@ -16,7 +16,7 @@ local linters = new Mapping<String, Step> {
     check = "lychee --offline --no-progress --include-fragments {{files}}"
   }
   ["typos"] {
-    glob = forkMarkdown + forkToml + List("hk.pkl")
+    glob = forkMarkdown + forkToml + List("hk.pkl", "tools/**")
     check = "typos --force-exclude {{files}}"
   }
   ["taplo"] {
@@ -26,6 +26,14 @@ local linters = new Mapping<String, Step> {
   ["openspec"] {
     glob = List("openspec/**")
     check = "openspec validate --all --strict --no-interactive"
+  }
+  ["literature-tests"] {
+    glob = List("tools/literature/**")
+    check = "python3 -m unittest discover -s tools/literature"
+  }
+  ["literature-anchors"] {
+    glob = List("docs/fork/research/literature/*.md")
+    check = "python3 tools/literature/check_anchors.py {{files}}"
   }
 }
 
