@@ -128,6 +128,20 @@ class AnchorTest(unittest.TestCase):
         rows = ['| 1 | p. 0 | "Intro text with a ligature: efficient" | x | fact | none | |']
         self.assertEqual(self.run_rows(rows), [])
 
+    def test_text_between_markers_that_skip_pages_belongs_to_each_skipped_page(self):
+        # anydoc drops some running heads: after the head of page 1 the next one is page 3,
+        # so the text between them is on page 1 or 2, and either locator is accepted.
+        md = "1 • A. Author et al.\n\nEarly words.\n\nLate words.\n\n3 • A. Author et al.\n\nThird page.\n"
+        ok = [
+            '| 1 | p. 2 | "Late words." | x | fact | none | |',
+            '| 2 | p. 1 | "Early words." | x | fact | none | |',
+            '| 3 | pp. 1–2 | "Late words." | x | fact | none | |',
+            '| 4 | p. 3 | "Third page." | x | fact | none | |',
+        ]
+        self.assertEqual(self.run_rows(ok, md=md), [])
+        bad = ['| 1 | p. 3 | "Late words." | x | fact | none | |']
+        self.assertEqual([p.kind for p in self.run_rows(bad, md=md)], ["wrong-page"])
+
     def test_section_locator_must_exist(self):
         ok = ['| 1 | § 2.1 Themes in Evaluating Tools | "where they were needed" | x | fact | none | |']
         bad = ['| 1 | § 3.4 Nothing Like This | "where they were needed" | x | fact | none | |']

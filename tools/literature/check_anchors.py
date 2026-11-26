@@ -128,7 +128,10 @@ class Snapshot:
 
     def __init__(self, raw: str, marker: re.Pattern[str] | None):
         self.text = ""
-        self.pages: list[tuple[int, int, int]] = []  # (start, end, page) in self.text
+        # (start, end, pages) in self.text. A segment runs from one running head to the next. When
+        # the converter dropped heads in between (the next head is page N + 2 or later), the segment
+        # may hold text of every page up to the next head, so it belongs to all of them.
+        self.pages: list[tuple[int, int, frozenset[int]]] = []
         segments: list[tuple[int | None, str]] = []
         if marker is None:
             segments.append((None, raw))
@@ -143,7 +146,8 @@ class Snapshot:
             first = next((p for p, _ in segments if p is not None), None)
             if first is not None:
                 segments = [(first - 1 if p is None else p, s) for p, s in segments]
-        for page, segment in segments:
+        heads = [p for p, _ in segments]
+        for index, (page, segment) in enumerate(segments):
             piece = normalise(segment)
             if not piece:
                 continue
@@ -152,10 +156,12 @@ class Snapshot:
             start = len(self.text)
             self.text += piece
             if page is not None:
-                self.pages.append((start, len(self.text), page))
+                following = heads[index + 1] if index + 1 < len(heads) else None
+                last_page = following - 1 if following is not None and following > page else page
+                self.pages.append((start, len(self.text), frozenset(range(page, last_page + 1))))
 
     def pages_of(self, start: int, end: int) -> set[int]:
-        return {p for s, e, p in self.pages if s < end and start < e}
+        return {p for s, e, ps in self.pages if s < end and start < e for p in ps}
 
 
 _PAGES = re.compile(r"^pp?\.\s*(\d+)(?:\s*[-–]\s*(\d+))?")
