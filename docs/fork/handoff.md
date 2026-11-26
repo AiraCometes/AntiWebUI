@@ -17,7 +17,7 @@
 
 ## Remaining work
 
-1. R1, topic L1 (architecture, reactivity, and invalidation), then L2–L8.
+1. R1, topic L1 (architecture, reactivity, and invalidation): L1-01 is done ([inventory](research/literature/L1-01.md), 316 rows, checked by a second reader). Next L1-02 to L1-18, one subagent per source, then the topic review `research/literature-architecture.md`; then L2–L8.
 2. R2–R6 as the plan lists them.
 
 ## Modified files
