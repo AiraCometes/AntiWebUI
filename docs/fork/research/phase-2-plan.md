@@ -1,6 +1,6 @@
 # Phase 2 plan
 
-- Status: draft, awaiting the maintainer's approval. Phase 2 started on 2026-11-27 (maintainer).
+- Status: R1 approved by the maintainer on 2026-11-27 (sources, output format, reading method). R2–R6 are planned in outline and are detailed before each starts. Phase 2 started on 2026-11-27 (maintainer).
 - Baseline: upstream `6908e3119db4ecf7080f57de59870e083f2cbc98`, the commit the Phase 1 audits describe ([ADR-0002](../decisions/0002-track-upstream-as-a-soft-fork.md)).
 - Exit condition: the constitution and the master requirements are accepted ([roadmap](../roadmap.md#phase-2-requirements-engineering)).
 
@@ -47,7 +47,7 @@ A source is read for what it says about design. Its code is not copied. Short qu
 
 ### Source register
 
-Proposed; the maintainer added L1-13 to L1-17, L2-11, L2-12, and the course materials on 2026-11-27. Each URL answered HTTP 200 on 2026-11-27 unless the access column says otherwise (Confirmed: `curl -L -w '%{http_code}'`). A source the maintainer named twice (the ARIA Authoring Practices Guide, Flutter's architectural overview) keeps its first ID.
+Approved; the maintainer added L1-13 to L1-17, L2-11, L2-12, and the course materials on 2026-11-27. Each URL answered HTTP 200 on 2026-11-27 unless the access column says otherwise (Confirmed: `curl -L -w '%{http_code}'`). A source the maintainer named twice (the ARIA Authoring Practices Guide, Flutter's architectural overview) keeps its first ID.
 
 #### L1: architecture, reactivity, and invalidation
 
@@ -146,7 +146,7 @@ Proposed; the maintainer added L1-13 to L1-17, L2-11, L2-12, and the course mate
 
 ### Output format
 
-Proposed. Two kinds of file, both committed:
+Two kinds of file, both committed:
 
 - An inventory per source, `research/literature/<source ID>.md`: the claims the reading subagent found, each with its locator, anchor, kind, and the second reader's mark (steps 7–11 of the [reading method](#reading-method)). This is the evidence; the anchor check runs on these files.
 - A review per topic, `research/literature-<topic>.md`, from the [literature review template](../templates/literature-review.md). One topic fits in one session.
@@ -160,7 +160,7 @@ In the topic review:
 
 ### Reading method
 
-Agreed with the maintainer on 2026-11-27 except where marked Proposed. The aim is that every statement "source X says Y" can be checked against X at once, and that what X says, what we think it means, and what we take from it stay apart.
+Agreed with the maintainer on 2026-11-27. The aim is that every statement "source X says Y" can be checked against X at once, and that what X says, what we think it means, and what we take from it stay apart.
 
 #### Snapshots and text
 
@@ -184,8 +184,6 @@ Agreed with the maintainer on 2026-11-27 except where marked Proposed. The aim i
 
 #### Reader bias
 
-Proposed.
-
 - Confirmation bias: the reader does not know what the fork wants (step 6), and the inventory comes before any judgement (step 7).
 - Correlated errors: the two readers are from different model families (step 10).
 - Opinion read as fact: each claim's kind and evidence are recorded (step 9). An opinion or a prediction never becomes a Confirmed fact about the world, only a Confirmed fact about what the source says.
@@ -195,8 +193,6 @@ Proposed.
 - Disagreement is kept: when sources disagree, both are recorded with their conditions, not averaged into one claim.
 
 #### Translation and terminology
-
-Proposed.
 
 - No translation inside the pipeline. English sources are read and recorded in English. Japanese is used only in conversation with the maintainer, and a Japanese explanation is never cited as evidence.
 - A non-English source (for example the Kuniwak article in [Carried in from Phase 1](#carried-in-from-phase-1)) keeps its anchor in the original language, and its English paraphrase is marked as a translation. The second reader checks that paraphrase against the original.
@@ -214,10 +210,15 @@ L1, L2, L3, L4, L5, L6, L7, L8. L1 comes first because reactivity and invalidati
 - Every adopted or adapted idea has a candidate ID that R2 can import.
 - The maintainer accepts the R1 files.
 
-## Decisions needed before R1 starts
+## Decisions before R1
 
-| Decision | Proposal |
+All made by the maintainer on 2026-11-27.
+
+| Decision | Outcome |
 |---|---|
-| Sources | The [register](#source-register) above |
+| Sources | The [register](#source-register) above; sources that cannot be read are removed |
 | Output format | [Output format](#output-format): an inventory per source and a review per topic |
-| Reading method | [Reading method](#reading-method): the Proposed parts (reader bias, translation and terminology) |
+| Reading method | [Reading method](#reading-method), including reader bias, translation, and terminology |
+| Snapshots | `.literature/` in the repository, ignored by git |
+| Conversion tool | anydoc, installed globally |
+| Second reader | Pi `default` or Claude Sonnet 5.5, a different model family from the first reader |

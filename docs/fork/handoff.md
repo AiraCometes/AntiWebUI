@@ -1,7 +1,7 @@
 # Handoff
 
 - Updated: 2026-11-27
-- Current phase: Phase 2 in progress (started 2026-11-27 by the maintainer); its plan is a draft awaiting approval
+- Current phase: Phase 2 in progress (started 2026-11-27 by the maintainer); R1 of its plan approved
 - Active change: none
 - Branch and commit: `phase-2-literature-plan`, from `main` at `ec5e7d2` (Phase 1 merged as [#6](https://github.com/AiraCometes/AntiWebUI/pull/6)); the plan is the last commit
 - Agent: Claude Code, Claude Opus 5.5
@@ -15,11 +15,10 @@
 
 ## Remaining work
 
-1. The maintainer approves or changes the plan's [decisions needed before R1 starts](research/phase-2-plan.md#decisions-needed-before-r1-starts): the output format and the Proposed parts of the reading method (reader bias, translation and terminology).
-2. Install anydoc globally at a pinned version (the maintainer's global mise configuration is managed by chezmoi); the maintainer copies the L1-01 PDF to `.literature/L1-01/`.
-3. Write the anchor and locator check script (reading method step 8) before the first inventory.
-4. R1, topic L1 (architecture, reactivity, and invalidation), then L2–L8.
-5. R2–R6 as the plan lists them.
+1. The maintainer installs anydoc 0.2.4 globally through chezmoi and copies the L1-01 PDF to `.literature/L1-01/`. Check with `anydoc --version` and `ls .literature/L1-01`.
+2. Write the anchor and locator check script (reading method step 8) before the first inventory.
+3. R1, topic L1 (architecture, reactivity, and invalidation), then L2–L8.
+4. R2–R6 as the plan lists them.
 
 ## Modified files
 
