@@ -17,7 +17,7 @@
 
 ## Remaining work
 
-1. R1, topic L1 (architecture, reactivity, and invalidation): L1-01 to L1-16 are done (inventories in `research/literature/`, each checked by a second reader, its blind-section misses appended). L1-17 (the CMU course) has first-read inventories `L1-17-slides.md`, `L1-17-crc.md`, `L1-17-amulet.md`, and `L1-17-krasner-pope.md`, not yet committed, awaiting their Pi second readers; the Kosbie reading needs OCR on pages 5 and 17, and the maintainer decides between skipping those pages and dropping it; the Buxton reading is HTML only. Next L1-17's second readers, then L1-11, L1-18, and Buxton (HTML only, through pandoc 3.14, added to the chezmoi mise config; the maintainer installs it), one subagent per source (prompts: first reader blind to the fork, second reader Pi `default` with a blind section; at most three Pi runs at a time, because twelve at once hit its rate limit), then the topic review `research/literature-architecture.md`; then L2–L8. HTML pages with no Markdown source are converted with pandoc, chosen by the maintainer on 2026-11-27.
+1. R1, topic L1 (architecture, reactivity, and invalidation): L1-01 to L1-17 are done (inventories in `research/literature/`, each checked by a second reader, its blind-section misses appended; L1-17 has one inventory per reading: slides, crc, amulet, krasner-pope, kosbie, buxton). L1-11 (`L1-11-phases.md`, `L1-11-layering.md`) and L1-18 (`L1-18-05.md`, `L1-18-07.md`, `L1-18-08.md`) are first-read, not yet committed, and await their Pi second readers (at most three Pi runs at a time, because twelve at once hit its rate limit). Then the topic review `research/literature-architecture.md`; then L2–L8. Conversion methods are in the plan's step 2 (anydoc for PDF and slides, pandoc 3.14 for HTML, the maintainer's transcription for pages without a text layer).
 2. R2–R6 as the plan lists them.
 
 ## Modified files
@@ -26,7 +26,7 @@
 - `docs/fork/templates/literature-review.md` (new)
 - `.literature/.gitignore`, `tools/literature/` (new)
 - `mise.toml`, `hk.pkl`, `_typos.toml` (new)
-- `docs/fork/research/literature/L1-01.md` to `L1-16.md` (new)
+- `docs/fork/research/literature/L1-01.md` to `L1-17-*.md` (new)
 - `docs/fork/roadmap.md`, `docs/fork/decisions/README.md`, `docs/fork/README.md`, `docs/fork/documentation-policy.md`, `docs/fork/handoff.md`
 
 ## Verification
