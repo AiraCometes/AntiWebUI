@@ -17,7 +17,7 @@
 
 ## Remaining work
 
-1. R1, topic L1 (architecture, reactivity, and invalidation) is done: every source has its inventory in `research/literature/`, and the topic review is [literature-architecture.md](research/literature-architecture.md), with 16 candidates for R2 and six principle conflicts for R4. The maintainer has not reviewed its verdicts yet. Next topic L2, the same way: snapshots, first readers (Sonnet), Pi second readers at most three at a time (twelve at once hit its rate limit), then the topic review, whose ideas are first gathered by subagents that see only the inventories and the scope. Conversion methods are in the plan's step 2 (anydoc for PDF and slides, pandoc 3.14 for HTML cut to its main element, the maintainer's transcription for pages without a text layer).
+1. R1, topic L1 (architecture, reactivity, and invalidation) is done: every source has its inventory in `research/literature/`, and the topic review is [literature-architecture.md](research/literature-architecture.md), with 17 candidates for R2 and seven principle conflicts for R4, reviewed by Pi (DeepSeek V4.1 Flash, thinking max) and corrected. The maintainer has not reviewed its verdicts yet. Next topic L2, the same way: snapshots, first readers (Sonnet), Pi second readers at most three at a time (twelve at once hit its rate limit), then the topic review, whose ideas are first gathered by subagents that see only the inventories and the scope. Conversion methods are in the plan's step 2 (anydoc for PDF and slides, pandoc 3.14 for HTML cut to its main element, the maintainer's transcription for pages without a text layer).
 2. R2–R6 as the plan lists them.
 
 ## Modified files
