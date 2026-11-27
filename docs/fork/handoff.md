@@ -3,7 +3,7 @@
 - Updated: 2026-11-27
 - Current phase: Phase 2 in progress (started 2026-11-27 by the maintainer); R1 of its plan approved
 - Active change: none
-- Branch and commit: `phase-2-literature-plan`, from `main` at `ec5e7d2`; the last commit is `d1a6fc8` (the L2 inventories); not pushed
+- Branch and commit: `phase-2-literature-plan`, from `main` at `ec5e7d2`; the last commit is `3424918` (the L2 review fixes); not pushed
 - Agent: Claude Code, Claude Opus 5.5
 
 ## Completed in this session
@@ -13,18 +13,19 @@
 - L2 snapshots of all twelve sources in `.literature/` (ignored), sixteen folders; each `source.txt` records URL, retrieval date, version, hashes, and conversion. L2-02 is the PPTX export with `## Slide N` headings added by the main session.
 - L2 inventories: sixteen files `research/literature/L2-*.md`, 2,708 rows, each row marked by the second reader and every mark other than supported resolved against the source; missed claims from the blind sections appended (`d1a6fc8`).
 - The register records the L2-05 title as published and which parts of L2-02, L2-07, L2-09, and L2-10 are read.
+- L2 topic review, [literature-rendering.md](research/literature-rendering.md): 55 ideas, 14 candidates for R2 (L2-C01–C14), seven principle conflicts for R4, six open questions; ideas gathered by seven DeepSeek digests from the inventories only, checked by Pi DeepSeek with [`topic-review.md`](../../tools/literature/prompts/topic-review.md) (11 must-fix, 31 should-fix, 13 nits, all verified and applied) (`4785be1`, `3424918`).
 
 ## Remaining work
 
-1. R1 topic L2: the idea-gathering subagents (seven digests, DeepSeek, inventories only) were started in this session; their output is in the session scratchpad and is lost if the session ends. If it is gone, run them again from `tools/literature/prompts/digest.md`, grouped as: L2-01 (three pages); L2-02 and L2-03; L2-04, L2-05, L2-06; L2-07; L2-08, L2-11, L2-12; L2-09; L2-10 (two pages). Then write `research/literature-rendering.md` from the [template](templates/literature-review.md), comparing each idea with upstream through the Phase 1 rendering audit, and have a reviewer of another model family check it.
-2. The maintainer has not reviewed the L1 verdicts in [literature-architecture.md](research/literature-architecture.md).
-3. Topics L3 to L8, then R2–R6 as the plan lists them.
+1. The maintainer has not reviewed the verdicts of L1 ([literature-architecture.md](research/literature-architecture.md)) or L2 ([literature-rendering.md](research/literature-rendering.md)). L2's Balance section reports what the register lacks: a tessellating immediate-mode renderer and an independent benchmark across renderers.
+2. Topic L3 (frame pacing and scheduling), the same way: snapshots, DeepSeek first readers and Hy4 second readers (at most three of each at a time), the main session settling every mark, then digests, the review, and a DeepSeek check. L3 also receives ideas 30, 31, and 36 and open question 3 from L2. Add the L3 scope to `tools/literature/prompts/README.md` first.
+3. Topics L4 to L8, then R2–R6 as the plan lists them.
 
 ## Modified files
 
 - `docs/fork/research/phase-2-plan.md`
 - `tools/literature/prompts/` (new)
-- `docs/fork/research/literature/L2-*.md` (new)
+- `docs/fork/research/literature/L2-*.md`, `docs/fork/research/literature-rendering.md` (new)
 - `docs/fork/handoff.md`
 
 ## Verification
@@ -48,9 +49,9 @@
 - [Phase 2 plan](research/phase-2-plan.md)
 - [Reader instructions](../../tools/literature/prompts/README.md)
 - [Literature review template](templates/literature-review.md)
-- [L1 topic review](research/literature-architecture.md), for the form of a topic review
-- Phase 1 rendering audit, through the [fork README](README.md)
+- Topic reviews: [L1](research/literature-architecture.md), [L2](research/literature-rendering.md)
+- Phase 1 audits, through the [fork README](README.md)
 
 ## Recommended next action
 
-Write the L2 topic review, `research/literature-rendering.md`, from the seven digests and the inventories.
+Ask the maintainer to review the L1 and L2 verdicts and candidates; then start topic L3 from the [source register](research/phase-2-plan.md#l3-frame-pacing-and-scheduling).
