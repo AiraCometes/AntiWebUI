@@ -97,7 +97,7 @@ Approved; the maintainer added L1-13 to L1-17, L2-11, L2-12, and the course mate
 | ID | Source | Why | Access |
 |---|---|---|---|
 | L3-01 | Raph Levien, "Swapchains and frame pacing", 2021 (<https://raphlinus.github.io/ui/graphics/gpu/2021/10/22/swapchain-frame-pacing.html>) | Latency and smoothness across platforms' present models | Free |
-| L3-02 | Raph Levien, "Smooth resize", 2018, and "Smooth resize test", 2019 (<https://raphlinus.github.io/personal/2018/04/08/smooth-resize.html>, <https://raphlinus.github.io/rust/gui/2019/06/21/smooth-resize-test.html>) | Why window resize stutters, per platform | Free |
+| L3-02 | Raph Levien, "Smooth resize in Direct2D", 2018, and "The smooth resize test", 2019 (<https://raphlinus.github.io/personal/2018/04/08/smooth-resize.html>, <https://raphlinus.github.io/rust/gui/2019/06/21/smooth-resize-test.html>) | Why window resize stutters, per platform | Free |
 | L3-03 | Android, "Frame pacing" (<https://developer.android.com/games/sdk/frame-pacing>) | Pacing against the display's refresh | Free |
 | L3-04 | Robert Nystrom, *Game Programming Patterns*, "Game loop" (<https://gameprogrammingpatterns.com/game-loop.html>) | Fixed and variable time steps, for animation and physics | Free online |
 
