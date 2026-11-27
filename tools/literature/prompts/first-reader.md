@@ -35,7 +35,7 @@ When done, run from the repository root:
 
 ```sh
 python3 tools/literature/check_anchors.py --strict <your inventory path>
-rumdl check <your inventory path>
+rumdl check --config .rumdl.toml <your inventory path>
 ```
 
 Fix every problem they report, until both report none. Do not edit the snapshot files or the script. Do not commit. Keep any helper scripts outside the repository.
