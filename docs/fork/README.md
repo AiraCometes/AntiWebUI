@@ -34,6 +34,7 @@ Documents owned by this fork. Upstream documents stay in [`docs/design/`](../des
 | [Benchmark A9: upstream baseline](performance/2026-11-26-upstream-baseline.md) | Build time cold and warm, binary size, headless frame cost on llvmpipe; windowed metrics pending a desktop run |
 | [Test oracle and model-checking evaluation](research/candidate-test-oracles-and-model-checking.md) | taffy as a differential layout oracle; proptest-state-machine, Quint + ITF, Stateright, Loom, and Shuttle for state transitions and concurrency |
 | [Phase 2 plan](research/phase-2-plan.md) | Workstreams R1–R6 of requirements engineering; the design literature review's source register and output format |
+| [Literature review L1: architecture, reactivity, and invalidation](research/literature-architecture.md) | 47 ideas from the 18 L1 sources compared with upstream, verdicts, principle conflicts, and 16 gap-analysis candidates (L1-C01 to L1-C16); the per-source inventories are in `research/literature/` |
 | [Templates](templates/) | Constitution, audit, literature review, competitor analysis, gap analysis, spike, benchmark report, ADR, handoff |
 
 ## Phase 0 outputs
