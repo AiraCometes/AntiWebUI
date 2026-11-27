@@ -148,6 +148,13 @@ class AnchorTest(unittest.TestCase):
         self.assertEqual(self.run_rows(ok), [])
         self.assertEqual([p.kind for p in self.run_rows(bad)], ["section-not-found"])
 
+    def test_introduction_locator_needs_the_anchor_before_the_first_heading(self):
+        md = "Opening words before any heading.\n\n# First Heading\n\nBody words.\n"
+        ok = ['| 1 | § (introduction) | "Opening words before any heading." | x | fact | none | |']
+        bad = ['| 1 | § (introduction) | "Body words." | x | fact | none | |']
+        self.assertEqual(self.run_rows(ok, marker=None, md=md), [])
+        self.assertEqual([p.kind for p in self.run_rows(bad, marker=None, md=md)], ["not-in-introduction"])
+
     def test_page_locator_without_marker_fails(self):
         rows = ['| 1 | p. 1 | "where they were needed" | x | fact | none | |']
         self.assertEqual([p.kind for p in self.run_rows(rows, marker=None)], ["no-page-marker"])

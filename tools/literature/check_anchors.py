@@ -23,6 +23,9 @@ REPO = Path(__file__).resolve().parents[2]
 INVENTORIES = REPO / "docs" / "fork" / "research" / "literature"
 SNAPSHOTS = REPO / ".literature"
 MAX_ANCHOR_CHARS = 300
+# The section locator for text before the first heading of a source that has no title heading.
+INTRODUCTION = "(introduction)"
+_HEADING = re.compile(r"^#{1,6}\s", re.M)
 
 # Bidirectional controls, zero-width characters, the soft hyphen, and the byte-order mark.
 _CONTROLS = re.compile("[­؜​-‏‪-‮⁠-⁤⁦-⁩﻿]")
@@ -128,6 +131,9 @@ class Snapshot:
 
     def __init__(self, raw: str, marker: re.Pattern[str] | None):
         self.text = ""
+        # The text before the first Markdown heading, for the locator `§ (introduction)`.
+        first_heading = _HEADING.search(raw)
+        self.introduction = normalise(raw[:first_heading.start()] if first_heading else raw)
         # (start, end, pages) in self.text. A segment runs from one running head to the next. When
         # the converter dropped heads in between (the next head is page N + 2 or later), the segment
         # may hold text of every page up to the next head, so it belongs to all of them.
@@ -221,11 +227,15 @@ def check_inventory(inventory: Path, snapshots: Path = SNAPSHOTS, strict: bool =
             if not any(snap.pages_of(s, s + len(anchor)) & wanted for s in starts):
                 found = sorted(set().union(*(snap.pages_of(s, s + len(anchor)) for s in starts)))
                 problem(row.number, "wrong-page", f"locator {locator}, anchor on page {found}")
+        elif sm and sm.group(1).strip() == INTRODUCTION:
+            if anchor not in snap.introduction:
+                problem(row.number, "not-in-introduction", "the anchor is not before the first heading")
         elif sm:
             if normalise(sm.group(1)) not in snap.text:
                 problem(row.number, "section-not-found", sm.group(1))
         elif not re.match(r"^\d{1,2}:\d{2}(:\d{2})?$", locator):
-            problem(row.number, "locator-format", f"{locator!r}: use 'p. N', 'pp. N–M', '§ heading', or 'mm:ss'")
+            problem(row.number, "locator-format",
+                    f"{locator!r}: use 'p. N', 'pp. N–M', '§ heading', '§ (introduction)', or 'mm:ss'")
     return problems
 
 
