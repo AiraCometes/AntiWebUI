@@ -17,7 +17,7 @@
 
 ## Remaining work
 
-1. R1, topic L1 (architecture, reactivity, and invalidation): L1-01 to L1-17 are done (inventories in `research/literature/`, each checked by a second reader, its blind-section misses appended; L1-17 has one inventory per reading: slides, crc, amulet, krasner-pope, kosbie, buxton). L1-11 (`L1-11-phases.md`, `L1-11-layering.md`) and L1-18 (`L1-18-05.md`, `L1-18-07.md`, `L1-18-08.md`) are first-read, not yet committed, and await their Pi second readers (at most three Pi runs at a time, because twelve at once hit its rate limit). Then the topic review `research/literature-architecture.md`; then L2–L8. Conversion methods are in the plan's step 2 (anydoc for PDF and slides, pandoc 3.14 for HTML, the maintainer's transcription for pages without a text layer).
+1. R1, topic L1 (architecture, reactivity, and invalidation): every source, L1-01 to L1-18, has its inventory in `research/literature/`, each checked by a Pi second reader, with partly-marked rows fixed against the source and blind-section misses appended (L1-11, L1-17, and L1-18 have one inventory per page or reading). Next the topic review `research/literature-architecture.md` from those inventories; then L2–L8, at most three Pi runs at a time (twelve at once hit its rate limit). Conversion methods are in the plan's step 2 (anydoc for PDF and slides, pandoc 3.14 for HTML cut to its main element, the maintainer's transcription for pages without a text layer).
 2. R2–R6 as the plan lists them.
 
 ## Modified files
@@ -26,7 +26,7 @@
 - `docs/fork/templates/literature-review.md` (new)
 - `.literature/.gitignore`, `tools/literature/` (new)
 - `mise.toml`, `hk.pkl`, `_typos.toml` (new)
-- `docs/fork/research/literature/L1-01.md` to `L1-17-*.md` (new)
+- `docs/fork/research/literature/L1-01.md` to `L1-18-*.md` (new)
 - `docs/fork/roadmap.md`, `docs/fork/decisions/README.md`, `docs/fork/README.md`, `docs/fork/documentation-policy.md`, `docs/fork/handoff.md`
 
 ## Verification
