@@ -55,10 +55,10 @@ Approved; the maintainer added L1-13 to L1-17, L2-11, L2-12, and the course mate
 |---|---|---|---|
 | L1-01 | Myers, Hudson, Pausch, "Past, present, and future of user interface software tools", ACM TOCHI 7(1), 2000, doi:10.1145/344949.344959 | Survey of toolkit architecture and why some approaches lasted | PDF from the maintainer; `dl.acm.org` answered 403 to `curl` |
 | L1-02 | Raph Levien, "Towards a unified theory of reactive UI", 2019 (<https://raphlinus.github.io/ui/druid/2019/11/22/reactive-ui.html>) | Taxonomy of reactive UI as a pipeline of tree transformations | Free |
-| L1-03 | Raph Levien, "Principled reactive UI", 2020 (<https://raphlinus.github.io/rust/druid/2020/09/25/principled-reactive-ui.html>) | Requirements for reactive UI in Rust | Free |
+| L1-03 | Raph Levien, "Towards principled reactive UI", 2020 (<https://raphlinus.github.io/rust/druid/2020/09/25/principled-reactive-ui.html>) | Requirements for reactive UI in Rust | Free |
 | L1-04 | Raph Levien, "Xilem: an architecture for UI in Rust", 2022 (<https://raphlinus.github.io/rust/gui/2022/05/07/ui-architecture.html>) | View trees, identity, and incremental update under Rust ownership | Free |
-| L1-05 | Raph Levien, "The next dozen GUIs", 2022 (<https://raphlinus.github.io/rust/gui/2022/07/15/next-dozen-guis.html>) | Problems every Rust GUI framework meets | Free |
-| L1-06 | Raph Levien, "ECS UI", 2018 (<https://raphlinus.github.io/personal/2018/05/08/ecs-ui.html>) | Entity-component storage for UI trees, and its limits | Free |
+| L1-05 | Raph Levien, "Advice for the next dozen Rust GUIs", 2022 (<https://raphlinus.github.io/rust/gui/2022/07/15/next-dozen-guis.html>) | Problems every Rust GUI framework meets | Free |
+| L1-06 | Raph Levien, "Entity-Component-System architecture for UI in Rust", 2018 (<https://raphlinus.github.io/personal/2018/05/08/ecs-ui.html>) | Entity-component storage for UI trees, and its limits | Free |
 | L1-07 | Ryan Carniato, "A hands-on introduction to fine-grained reactivity" (<https://dev.to/ryansolid/a-hands-on-introduction-to-fine-grained-reactivity-3ndf>) | Signals, memos, and effects as used by SolidJS, upstream's model | Free |
 | L1-08 | TC39 Signals proposal (<https://github.com/tc39/proposal-signals>) | Push-pull evaluation, glitch freedom, and auto-tracking, written as a specification | Free |
 | L1-09 | Elm guide, "The Elm Architecture" (<https://guide.elm-lang.org/architecture/>) | Model-update-view with one-way data flow | Free |
@@ -165,7 +165,7 @@ Agreed with the maintainer on 2026-11-27. The aim is that every statement "sourc
 #### Snapshots and text
 
 1. Each source is saved once, before reading, under `.literature/<source ID>/` in the repository. The folder holds a `.gitignore` that ignores everything but itself, so the snapshots, which are third-party works, are never committed. Each source folder keeps the original file, its URL, the retrieval date, its SHA-256, and the version where one exists (a commit, a revision date, a Wayback Machine capture). A page that changes later is saved again as a new snapshot, not edited in place.
-2. PDF, slide, and office files are converted to Markdown with [anydoc](https://github.com/firecrawl/anydoc), installed globally (not in `mise.toml`) at a pinned version, and always with its default `--ocr reject`: `--ocr hosted` would send the source to Firecrawl's service. A scanned PDF that anydoc rejects is reported to the maintainer. HTML pages are saved as fetched and converted to Markdown; video is read from its transcript, with timestamps. The anydoc version and the SHA-256 of each Markdown file are recorded beside the original.
+2. PDF, slide, and office files are converted to Markdown with [anydoc](https://github.com/firecrawl/anydoc), installed globally (not in `mise.toml`) at a pinned version, and always with its default `--ocr reject`: `--ocr hosted` would send the source to Firecrawl's service. A scanned PDF that anydoc rejects is reported to the maintainer. HTML pages are saved as fetched and converted to Markdown; when the author publishes the page's Markdown source (for example a GitHub Pages blog), that source is saved at a pinned commit and used instead of a conversion; video is read from its transcript, with timestamps. The anydoc version and the SHA-256 of each Markdown file are recorded beside the original.
 3. The anchor and the Markdown are normalised the same way before they are compared: Unicode NFKC (which also folds ligatures), bidirectional and zero-width control characters and soft hyphens removed, curly quotes made straight, Markdown links, emphasis, and underline tags reduced to their text, white space collapsed, and words split by a line-end hyphen joined. Confirmed need: anydoc 0.2.4 wraps every line of L1-14 in U+202D and U+202C, and leaves `applica- tions` and `*ubiquitous*` in L1-01.
 4. A claim that rests on a figure, table, or equation is checked against the original page, not the Markdown alone.
 
@@ -173,7 +173,7 @@ Agreed with the maintainer on 2026-11-27. The aim is that every statement "sourc
 
 5. Each source is read by its own subagent, which sees only that source. When one source is too long to read in one context without crowding out earlier parts, it is split at its own headings and each part goes to a separate subagent; a final pass joins the parts' inventories and removes duplicates.
 6. The reading subagent is not given the fork's goals, principles, or upstream audits. It is told only the topic's scope. It produces the inventory (step 7). The judgement against the fork (step 9) is made afterwards, by the main session.
-7. Inventory before analysis. The inventory lists the source's structure and every claim relevant to the topic, each with a locator (page, heading, or timestamp) and a verbatim anchor of one sentence at most.
+7. Inventory before analysis. The inventory lists the source's structure and every claim relevant to the topic, each with a locator (page, heading, or timestamp) and a verbatim anchor of one sentence at most. It includes the framing claims, where the author says why a section discusses its subject or what lesson it draws: the second reader's blind section of L1-01 found 4 claims of 55 missed, all of that kind.
 
 #### Checks
 
