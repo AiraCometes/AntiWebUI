@@ -17,7 +17,7 @@
 
 ## Remaining work
 
-1. R1, topic L1 (architecture, reactivity, and invalidation): L1-01 to L1-10 are done (inventories in `research/literature/`, each checked by a second reader, its blind-section misses appended). Next L1-11 to L1-18, one subagent per source (prompts: first reader blind to the fork, second reader Pi `default` with a blind section), then the topic review `research/literature-architecture.md`; then L2–L8. Pages with no published Markdown source (L1-11, L1-12, L1-16, and others) need an HTML-to-Markdown converter, not chosen yet: anydoc does not read HTML.
+1. R1, topic L1 (architecture, reactivity, and invalidation): L1-01 to L1-13, L1-15, and L1-16 are done; L1-14 (Hickson, 206 pages, 1,852 rows from twelve first readers) awaits its second readers (inventories in `research/literature/`, each checked by a second reader, its blind-section misses appended). Next L1-14's second readers, L1-17, then L1-11 and L1-18 (HTML only, through pandoc 3.14, added to the chezmoi mise config), one subagent per source (prompts: first reader blind to the fork, second reader Pi `default` with a blind section), then the topic review `research/literature-architecture.md`; then L2–L8. HTML pages with no Markdown source are converted with pandoc, chosen by the maintainer on 2026-11-27.
 2. R2–R6 as the plan lists them.
 
 ## Modified files
@@ -26,7 +26,7 @@
 - `docs/fork/templates/literature-review.md` (new)
 - `.literature/.gitignore`, `tools/literature/` (new)
 - `mise.toml`, `hk.pkl`, `_typos.toml` (new)
-- `docs/fork/research/literature/L1-01.md` to `L1-10.md` (new)
+- `docs/fork/research/literature/L1-01.md` to `L1-16.md` (new; L1-14 not yet second-read)
 - `docs/fork/roadmap.md`, `docs/fork/decisions/README.md`, `docs/fork/README.md`, `docs/fork/documentation-policy.md`, `docs/fork/handoff.md`
 
 ## Verification

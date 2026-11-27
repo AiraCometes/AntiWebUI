@@ -8,3 +8,4 @@ extend-ignore-re = ['\| "(?:[^"\\]|\\.)*" \|']
 # Names, not misspellings.
 relm = "relm"     # Rust GUI library (L1-03, L1-04, L1-06)
 Holliday = "Holliday" # Taylor Holliday, author of rui (L1-04)
+Canva = "Canva"       # the design company (L1-15)
