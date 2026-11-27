@@ -7,6 +7,7 @@ Instructions given to the subagents of the R1 [reading method](../../../docs/for
 | [`first-reader.md`](first-reader.md) | Builds the inventory of one source (step 7) |
 | [`second-reader.md`](second-reader.md) | Checks every row of an inventory and builds a blind list of one section (steps 10 and 11) |
 | [`digest.md`](digest.md) | Gathers a topic's ideas from inventories only, for the topic review |
+| [`topic-review.md`](topic-review.md) | Checks a finished topic review against its inventories, the audits, and the code, from a model of another family |
 | [`converted-pages.md`](converted-pages.md) | Notes for sources converted from HTML or slides, added to a task when they apply |
 
 Topic scopes:
