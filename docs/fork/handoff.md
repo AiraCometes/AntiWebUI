@@ -17,7 +17,7 @@
 
 ## Remaining work
 
-1. R1, topic L1 (architecture, reactivity, and invalidation): L1-01 to L1-13, L1-15, and L1-16 are done; L1-14 (Hickson, 206 pages, 1,852 rows from twelve first readers) awaits its second readers (inventories in `research/literature/`, each checked by a second reader, its blind-section misses appended). Next L1-14's second readers, L1-17, then L1-11 and L1-18 (HTML only, through pandoc 3.14, added to the chezmoi mise config), one subagent per source (prompts: first reader blind to the fork, second reader Pi `default` with a blind section), then the topic review `research/literature-architecture.md`; then L2–L8. HTML pages with no Markdown source are converted with pandoc, chosen by the maintainer on 2026-11-27.
+1. R1, topic L1 (architecture, reactivity, and invalidation): L1-01 to L1-16 are done (inventories in `research/literature/`, each checked by a second reader, its blind-section misses appended). L1-17 (the CMU course) has first-read inventories `L1-17-slides.md`, `L1-17-crc.md`, `L1-17-amulet.md`, and `L1-17-krasner-pope.md`, not yet committed, awaiting their Pi second readers; the Kosbie reading needs OCR on pages 5 and 17, and the maintainer decides between skipping those pages and dropping it; the Buxton reading is HTML only. Next L1-17's second readers, then L1-11, L1-18, and Buxton (HTML only, through pandoc 3.14, added to the chezmoi mise config; the maintainer installs it), one subagent per source (prompts: first reader blind to the fork, second reader Pi `default` with a blind section; at most three Pi runs at a time, because twelve at once hit its rate limit), then the topic review `research/literature-architecture.md`; then L2–L8. HTML pages with no Markdown source are converted with pandoc, chosen by the maintainer on 2026-11-27.
 2. R2–R6 as the plan lists them.
 
 ## Modified files
@@ -26,7 +26,7 @@
 - `docs/fork/templates/literature-review.md` (new)
 - `.literature/.gitignore`, `tools/literature/` (new)
 - `mise.toml`, `hk.pkl`, `_typos.toml` (new)
-- `docs/fork/research/literature/L1-01.md` to `L1-16.md` (new; L1-14 not yet second-read)
+- `docs/fork/research/literature/L1-01.md` to `L1-16.md` (new)
 - `docs/fork/roadmap.md`, `docs/fork/decisions/README.md`, `docs/fork/README.md`, `docs/fork/documentation-policy.md`, `docs/fork/handoff.md`
 
 ## Verification
