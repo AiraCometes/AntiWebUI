@@ -17,7 +17,7 @@
 
 ## Remaining work
 
-1. R1, topic L1 (architecture, reactivity, and invalidation): L1-01 is done ([inventory](research/literature/L1-01.md), 316 rows, checked by a second reader). Next L1-02 to L1-18, one subagent per source, then the topic review `research/literature-architecture.md`; then L2–L8.
+1. R1, topic L1 (architecture, reactivity, and invalidation): L1-01 to L1-06 are done (inventories in `research/literature/`, each checked by a second reader, its blind-section misses appended). Next L1-07 to L1-18, one subagent per source (prompts: first reader blind to the fork, second reader Pi `default` with a blind section), then the topic review `research/literature-architecture.md`; then L2–L8. Pages with no published Markdown source (L1-11, L1-12, L1-16, and others) need an HTML-to-Markdown converter, not chosen yet: anydoc does not read HTML.
 2. R2–R6 as the plan lists them.
 
 ## Modified files
@@ -25,7 +25,8 @@
 - `docs/fork/research/phase-2-plan.md` (new)
 - `docs/fork/templates/literature-review.md` (new)
 - `.literature/.gitignore`, `tools/literature/` (new)
-- `mise.toml`, `hk.pkl`
+- `mise.toml`, `hk.pkl`, `_typos.toml` (new)
+- `docs/fork/research/literature/L1-01.md` to `L1-06.md` (new)
 - `docs/fork/roadmap.md`, `docs/fork/decisions/README.md`, `docs/fork/README.md`, `docs/fork/documentation-policy.md`, `docs/fork/handoff.md`
 
 ## Verification

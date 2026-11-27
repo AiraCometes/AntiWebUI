@@ -1,0 +1,10 @@
+# typos settings for the fork-owned files.
+[default]
+# The anchor cell of a literature inventory row (docs/fork/research/literature/) quotes the
+# source verbatim, including the author's misspellings. Paraphrases are still checked.
+extend-ignore-re = ['\| "(?:[^"\\]|\\.)*" \|']
+
+[default.extend-words]
+# Names, not misspellings.
+relm = "relm"     # Rust GUI library (L1-03, L1-04, L1-06)
+Holliday = "Holliday" # Taylor Holliday, author of rui (L1-04)
