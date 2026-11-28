@@ -127,7 +127,7 @@ Approved; the maintainer added L1-13 to L1-17, L2-11, L2-12, and the course mate
 
 #### L6: accessibility and headless UI
 
-[L6 topic review draft](literature-accessibility.md)
+[L6 topic review and candidate evidence](literature-accessibility.md)
 
 | ID | Source | Why | Access |
 |---|---|---|---|

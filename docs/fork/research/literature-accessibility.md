@@ -4,7 +4,7 @@
 - Topic: [L6, accessibility and headless UI](phase-2-plan.md#l6-accessibility-and-headless-ui)
 - Upstream commit: `6908e3119db4ecf7080f57de59870e083f2cbc98`
 - Reviewer: Codex, GPT-6.2 Astra
-- Status: draft. All eleven inventories have completed independent checking. The independent topic reviewer reported nine must-fix items, 23 suggestions and six editorial findings. This revision incorporates the citation, coverage, candidate and evidence corrections. Core-AAM synthesis is pending. All candidates and verdicts are Proposed.
+- Status: ready for maintainer review. All eleven inventories have completed independent checking. The independent topic reviewer reported nine must-fix items, 23 suggestions and six editorial findings. This revision incorporates the citation, coverage, candidate and evidence corrections. The final synthesis checks all four Core-AAM extracts and records their platform-specific implications below. All candidates and verdicts are Proposed.
 
 ## Sources
 
@@ -60,6 +60,14 @@ Source claims are Confirmed by the inventory rows. The Label column qualifies th
 Inferred: the smallest end-to-end bridge experiment can reuse a named button in the existing accessibility tests. A native client should find the button, invoke it and observe the resulting state after the next update. That crosses the boundary left untested by the seven core accessibility tests. Measuring the cost of one changed leaf with a watcher attached would show whether a new incremental core interface is justified. The experiment costs a platform harness and access to the target OS. [A4c](audit-capabilities-platform.md#accessibility-api)
 
 Proposed: run the composite and modal scenarios with both the headless widget and a styled instance. Compare role, name, state, focused target and action outcome. For a delayed tab panel, arrow navigation should allow inspection of labels before Space or Enter activates the panel in the manual variant (APG patterns #196–197, #206, #214–216). For a dialog, check the next logical target when the invoker has disappeared. These scenarios require a fixture that records focus across updates and can remove the invoking element.
+
+### Platform-specific acceptance cases
+
+Confirmed: Core-AAM describes the AX mapping of a modal dialog by pruning background content from the accessible tree and restoring it when modality ends (properties #361, #366). Proposed for L6-C03: while the dialog is open, inspect what a native client can reach as well as where keyboard focus moves. After dismissal, verify that background controls are reachable again. This makes the observable outcome testable even when the native API has no corresponding Boolean property.
+
+Confirmed: the announcement algorithm stops for a node excluded from the accessibility tree (events #138). UIA ancestor or root fallback applies when an included node is outside the Control and Content views (events #147–148). Proposed for L6-C04: exercise each condition separately. Assert the resulting target and announcement. Allow the platform's documented event aggregation, including MSAA's optional container event for a bulk selection (events #120).
+
+Confirmed: group position distinguishes an unavailable or uncomputed value from an unknown set size. The mapping of an explicit set size of minus one has platform-specific behaviour (events #20–35, properties #529–533). Proposed for L6-C02: when exposing a partially materialised list, test position and total size independently. Capture what the native client reports before adopting a default for a missing total.
 
 ## Conflicts with principles
 
