@@ -17,3 +17,4 @@ Topic scopes:
 - L3: frame pacing and scheduling (how event loops, animation updates, rendering, swapchains, and display refresh interact; timing, buffering, latency, smoothness, resize, idle work, and platform constraints).
 - L4: layout (how containers measure, size, and position children, including flex and grid algorithms, intrinsic sizing, constraints, incremental layout, and the visual grouping and alignment that layout serves).
 - L5: text and input methods (shaping, font fallback, glyph rendering, line breaking, segmentation, bidirectional text, cursor movement, selection, input method composition, typography, and localisation).
+- L6: accessibility and headless UI (how widgets expose names, roles, states, values, relationships, focus, and actions independently of their visual presentation; keyboard interaction patterns, accessibility trees and updates, assistive technology, native platform mappings, and toolkit support for authors).
