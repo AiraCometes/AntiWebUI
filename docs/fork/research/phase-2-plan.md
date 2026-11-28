@@ -127,6 +127,8 @@ Approved; the maintainer added L1-13 to L1-17, L2-11, L2-12, and the course mate
 
 #### L6: accessibility and headless UI
 
+[L6 topic review draft](literature-accessibility.md)
+
 | ID | Source | Why | Access |
 |---|---|---|---|
 | L6-01 | W3C, *ARIA Authoring Practices Guide* (<https://www.w3.org/WAI/ARIA/apg/>) | Keyboard and state patterns for widgets, independent of looks | Free |

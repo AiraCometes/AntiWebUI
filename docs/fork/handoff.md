@@ -1,37 +1,47 @@
 # Handoff
 
-- Updated: 2026-11-28
-- Current phase: Phase 2, R1 literature review. L1 through L5 are ready for maintainer review.
+- Updated: 2026-11-29
+- Current phase: Phase 2, R1 literature review. L6 is in progress. L1 through L5 are ready for maintainer review.
 - Active change: none
-- Branch and commit: `phase-2-literature-plan`, L5 inventories `7dd52aa6f8136e0637f4fddd699150ee5e82bfbd`; the following commit contains the topic review and Rune scope, local only
+- Branch and commit: `phase-2-literature-plan`, `bbf5de356f4ad9e9aaee57df290bf4a8bf3a42ff`
 - Agent: Codex, GPT-6.2 Astra
 
 ## Completed in this session
 
-- All ten L5 inventories are independently checked and committed in `7dd52aa`. Their headers record corrections and blind-check outcomes.
-
-- The [L5 topic review](research/literature-text.md) reconciles all 44 independent findings and records 50 ideas and 11 proposed candidates. The review and plan link are recorded in the following commit.
-
-- Added Rune to the [framework comparison scope](project-brief.md#framework-comparisons) and the R3 competitor list at the maintainer’s request.
+- Saved local snapshots for the six L6 register entries, with separate MIT and CMU snapshots for L6-06. Added the L6 scope to the reader instructions.
+- Completed the [AccessKit inventory](research/literature/L6-03.md). The independent reader supported 45 rows and flagged six paraphrases, now corrected. One availability claim from the blind reading brings the total to 52.
+- Completed independent checks of both L6-06 inventories. MIT has 136 rows after five corrections and two additions. Its third blind finding was already covered in row 49. CMU has 137 rows after three corrections and no blind misses. The course digest records 62 ideas from all 273 rows.
+- Completed the APG keyboard interface inventory. The independent reader supported 214 rows and flagged 17, now corrected. All 12 blind claims about selection following focus were covered.
+- Completed the six APG widget patterns: 280 rows supported, seven corrected, one framing claim added from 27 blind claims, 288 final rows. The APG digest covers all 519 keyboard and pattern rows in 70 ideas.
+- Completed both platform inventories. Windows UI Automation has 182 rows after two corrections, with no misses among 38 blind claims. AppKit has 79 supported rows and no misses among 10 blind claims. The platform digest gathers 65 ideas from these inventories and AccessKit. Its comparisons distinguish differences in layer and scope.
+- Recovered the Core-AAM mapping table cells from the saved HTML after the default conversion emitted table placeholders. Prepared four consecutive extracts: model, roles, properties and events. First readers have been assigned all four extracts. The model inventory contains 149 independently checked claims. Six paraphrases were corrected and all 22 blind claims about Computed Role were covered.
+- The role inventory covers 97 mapping tables in 115 rows. The first reader compared 679 mapping entries against the original HTML. The strict anchor check passed. All 115 rows were supported. Two missing footnote references among 22 blind claims are now explicit in rows 27 and 28.
+- The Core-AAM events inventory covers section 3.6 through the end in 170 rows. The first reader checked 25 tables against the source HTML. Ten rows were corrected after independent checking. All 20 blind claims on Focus Changes were covered.
+- The properties inventory contains 573 rows. All rows were independently checked. Three were corrected and all 33 blind claims were covered.
+- Started the [L6 topic review](research/literature-accessibility.md) with 16 ideas and six proposed candidates after reconciling the independent topic review (9 must, 23 should, 6 nits).
 
 ## Remaining work
 
-1. Maintainer review of the L1–L5 verdicts and candidates. L6 is the next unread topic.
+1. Reconcile the pending Core-AAM digest against the revised topic review. All eleven inventories and the reader scope are committed in `bbf5de3`.
+2. Finish the topic review and present the candidates for maintainer review.
 
 ## Modified files
 
-- None after committing this handoff.
+- The topic review draft, Phase 2 plan link and this handoff.
 
 ## Verification
 
 | Command | Result |
 |---|---|
-| `python3 tools/literature/check_anchors.py --strict docs/fork/research/literature/L5*.md` | Ten inventories, zero problems |
-| `mise run check` | Passed, 67 inventories checked |
+| `python3 tools/literature/check_anchors.py --strict docs/fork/research/literature/L6-03.md` | Zero problems |
+| `mise run check` | Passed, 78 inventories checked |
+| `python3 tools/literature/check_anchors.py --strict docs/fork/research/literature/L6-06-*.md` | Both inventories passed |
+| Strict anchor check on both platform inventories | Zero problems |
+| Strict anchor check on APG patterns and Core-AAM model | Both passed, including the two previously unmatched APG anchors |
+| SHA-256 verification against local L6 source manifests | Seven snapshots verified |
 
 ## Unresolved issues
 
-- Child sessions reported host-side acceptance of the spelling configuration in `7dd52aa` was pending. The main session committed successfully with the pre-commit checks enabled.
 - The scratchpad scripts used to settle marks (`finalize.py` for a first second reading, `recheck.py` for a later one) are not in the repository; settling is done by the main session against the source, and the scripts only write the agreed cells.
 - The A6 handoff recorded `RUSTC_WRAPPER=""` in the agent sandbox; in the A7–A9 session it was `kache`. Check `env | rg RUSTC_WRAPPER` before relying on either.
 - `/home/airacometes/projects/.a6-mutants` (cargo-mutants output) is outside the repository; the agent cannot delete it.
@@ -47,4 +57,4 @@
 
 ## Recommended next action
 
-Review L5-C01 through L5-C11 before importing any candidate into R2.
+Incorporate any additional findings in the Core-AAM digest and finish the topic review.
