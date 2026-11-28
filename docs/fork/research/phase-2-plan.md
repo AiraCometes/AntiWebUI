@@ -103,6 +103,8 @@ Approved; the maintainer added L1-13 to L1-17, L2-11, L2-12, and the course mate
 
 #### L4: layout
 
+[L4 topic review and candidate evidence](literature-layout.md)
+
 | ID | Source | Why | Access |
 |---|---|---|---|
 | L4-01 | W3C, *CSS Flexible Box Layout Module Level 1* (<https://www.w3.org/TR/css-flexbox-1/>) | The flex algorithm upstream follows, and taffy's oracle | Free |
