@@ -14,6 +14,8 @@ Phase order and status. Moving to the next phase needs the maintainer's approval
 | 7 | Optimisation and stabilisation | not started | Release criteria met |
 | 8 | Independent design kits | not started | Separate repositories |
 
+Use the [framework comparison scope](project-brief.md#framework-comparisons) when researching alternatives or comparing results in each phase.
+
 ## Phase 0: project bootstrap
 
 Upstream commit pinning, repository and environment inspection, documentation conventions, templates, agent instructions, a minimal toolchain, and this roadmap. Outputs are listed in the [fork README](README.md).

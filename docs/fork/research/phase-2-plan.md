@@ -14,7 +14,7 @@ Run them in this order. A later workstream may send a finding back to an earlier
 |---|---|---|---|
 | R1 | Design literature review: textbook-grade documents and websites on UI framework design, by topic ([below](#r1-design-literature-review)) | `research/literature-<topic>.md`, one per topic | Phase 1 audits |
 | R2 | Gap analysis: one row per requirement candidate, classified REUSE … DROP | `research/gap-analysis.md` ([template](../templates/gap-analysis.md)) | R1; the "Inputs for gap analysis" of each audit; the A8 [open items of `07-roadmap.md`](audit-design-docs.md#open-items-in-07-roadmapmd) |
-| R3 | Competitor research: GPUI, egui, Iced, Slint, Xilem, Makepad | `research/competitor-<framework>.md` ([template](../templates/competitor-analysis.md)); new rows in R2 | R2 |
+| R3 | Competitor research: GPUI, egui, Iced, Slint, Xilem, Makepad and Rune ([comparison scope](../project-brief.md#framework-comparisons)) | `research/competitor-<framework>.md` ([template](../templates/competitor-analysis.md)); new rows in R2 | R2 |
 | R4 | Grilling sessions: settle the open choices R2 and R3 leave, one topic per session | Decisions written into R2, the decision log, or ADRs | R2, R3 |
 | R5 | Project constitution: principles with guarantee boundaries and checks; replaces [principles](../principles.md) | `constitution.md` ([template](../templates/project-constitution.md)) and its ADR | R4 |
 | R6 | Master requirements: functional and non-functional requirements and non-goals | OpenSpec specs under `openspec/specs/` | R5 |
@@ -33,7 +33,7 @@ R3 may start before R2 is finished, since each competitor file stands alone.
 
 R1 collects ideas from how UI frameworks are built in general: architecture, invalidation, rendering, scheduling, layout, text, accessibility, motion, and resource use. Each idea is compared with upstream, using the Phase 1 audits, and judged against the [project brief](../project-brief.md) and [principles](../principles.md). What applies becomes a candidate for R2.
 
-R1 is not competitor research. A source written about one framework is in R1 when it explains a general technique (for example Chromium's RenderingNG pipeline or Flutter's layout protocol). GPUI, egui, Iced, Slint, Xilem, and Makepad as products are R3; a design essay by one of their authors may still be R1.
+R1 is not competitor research. A source written about one framework is in R1 when it explains a general technique (for example Chromium's RenderingNG pipeline or Flutter's layout protocol). The frameworks in the R3 workstream are studied as products in R3; a design essay by one of their authors may still be R1.
 
 ### Source selection
 
@@ -113,6 +113,8 @@ Approved; the maintainer added L1-13 to L1-17, L2-11, L2-12, and the course mate
 | L4-04 | L1-17 lectures 10, 17, and 18; MIT 6.813 reading 14 (<https://web.mit.edu/6.813/www/sp18/classes/14-layout/>) | Geometry management and constraint solving as taught; reading 14 may be visual layout rather than layout engines, which the review checks first | Free |
 
 #### L5: text and input methods
+
+[L5 topic review and candidate evidence](literature-text.md)
 
 | ID | Source | Why | Access |
 |---|---|---|---|

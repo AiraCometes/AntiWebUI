@@ -16,6 +16,10 @@ A fork of [`bea4dev/AntiWebUI`](https://github.com/bea4dev/AntiWebUI), a Rust UI
 - Unused features cost nothing at run time.
 - Long-term OSS: tracking upstream, a stable public API, and bounded dependencies, code size, crate count, and maintenance load.
 
+## Framework comparisons
+
+Include [Rune (anomalyco/rune)](https://github.com/anomalyco/rune) alongside the frameworks named above whenever a phase investigates or compares approaches. This includes requirements research, architecture decisions, validation spikes, implementation trade-offs and comparable benchmark workloads.
+
 ## Scope now
 
 The framework itself. Design kits (HeroUI Kit, Fluent 2 Kit) come after the framework stabilises, each in its own repository. The framework never depends on them. Generic building blocks the kits need (drawing primitives, state machines, motion, accessibility, materials) are considered in the architecture from the start.
