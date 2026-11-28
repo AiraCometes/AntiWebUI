@@ -1,26 +1,25 @@
 # Handoff
 
 - Updated: 2026-11-28
-- Current phase: Phase 2, R1 literature review. L1 through L3 are ready for maintainer review.
+- Current phase: Phase 2, R1 literature review. L1 through L4 are ready for maintainer review.
 - Active change: none
-- Branch and commit: `phase-2-literature-plan`, last substantive commit `2d4acd6375f3c495e33c4a3cb9e1adf60e827012`, local only
+- Branch and commit: `phase-2-literature-plan`, last substantive commit `24e67c3757f4cf3fea8706a156c405df97978140`, local only
 - Agent: Codex, GPT-6.2 Astra
 
 ## Completed in this session
 
-- Five L3 inventories with 693 settled rows, DeepSeek first readings and Hy4 second readings (`06a1837`).
-- [L3 topic review](research/literature-frame-pacing.md), drafted in `e9a7405` and corrected in `2d4acd6`. It records 47 ideas, seven proposed R2 candidates and eight open questions, including the L2 carryovers. The independent review's 64 findings were addressed.
+- Settled all seven L4 inventories (1,891 rows). Each inventory records the first and second readers, corrected rows and blind-check outcome.
+- The [L4 topic review](research/literature-layout.md) synthesises four digests into 47 ideas, ten proposed candidates and 13 open questions. All 37 independent review findings were reconciled in `24e67c3`.
 
 ## Remaining work
 
-1. Maintainer review of the verdicts and candidates for L1 through L3.
-2. Topics L4 through L8, followed by R2 through R6 in the Phase 2 plan.
+1. Maintainer review of the L1–L4 verdicts and candidates.
+2. L5 through L8, followed by R2 through R6.
 
 ## Modified files
 
-- `docs/fork/research/literature/L3-*.md`
-- `docs/fork/research/literature-frame-pacing.md`
-- `docs/fork/research/phase-2-plan.md`
+- `docs/fork/research/literature/L4-01.md`, `L4-02.md`, `L4-03.md`, `L4-04-mit.md`, `L4-04-cmu-10.md`, `L4-04-cmu-17.md` and `L4-04-cmu-18.md`
+- `docs/fork/research/literature-layout.md` and `docs/fork/research/phase-2-plan.md`
 - `tools/literature/prompts/README.md`
 - `docs/fork/handoff.md`
 
@@ -28,8 +27,8 @@
 
 | Command | Result |
 |---|---|
-| `mise run check` | Passed, 50 inventories checked |
-| `python3 tools/literature/check_anchors.py --strict docs/fork/research/literature/L3*.md` | Five inventories, zero problems |
+| `python3 tools/literature/check_anchors.py --strict docs/fork/research/literature/L4*.md` | Seven inventories, zero problems |
+| `mise run check` | Passed, 57 inventories checked |
 
 ## Unresolved issues
 
@@ -48,4 +47,4 @@
 
 ## Recommended next action
 
-Review the proposed L3 candidates before importing any into R2. L4 is the next unread topic.
+Review the proposed L4 candidates before importing any into R2. L5 (text and input methods) is the next unread topic.
