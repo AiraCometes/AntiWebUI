@@ -1,35 +1,31 @@
 # Handoff
 
 - Updated: 2026-11-29
-- Current phase: Phase 2, R1 literature review. L1 through L6 are ready for maintainer review. L7 motion is in progress.
+- Current phase: Phase 2, R1 literature review. L1 through L7 are ready for maintainer review.
 - Active change: none
-- Branch and commit: `phase-2-literature-plan`, `9a9a0ae3859e9e358772649437309f7d32894331`.
+- Branch and commit: `phase-2-literature-plan`, synthesis draft `7b6fff2f3fbd8e77f2a14efd252fc5e41e0dc301`. The following commit reconciles independent review.
 - Agent: Codex, GPT-6.2 Astra
 
 ## Completed in this session
 
-- Saved the timestamped WWDC transcript and the Material motion overview (both tabs) under `.literature/L7-01/` and `.literature/L7-02/`. The Material page loads its content from a versioned JSON document. Each directory records source URLs and file hashes.
-- Committed both checked inventories in `9a9a0ae`. The Material conversion exposes captions and alternative text. Its embedded table placeholder does not supply table values.
-- Material L7-02 passed independent review. Four of 64 rows were corrected and two blind-section omissions added. All 66 anchors pass strict verification. The Material digest covers all 66 rows. The synthesis compares its scheme and spring claims with upstream.
-- Apple L7-01 has completed independent checking. Eleven of 339 rows were corrected and four blind omissions added. The 343-row digest is complete.
+- Committed the two independently checked motion inventories in `9a9a0ae` and the initial synthesis in `7b6fff2`.
+- Reconciled the independent topic review against inventory rows and upstream code. The [L7 review](research/literature-motion.md) records eight ideas and four proposed candidates.
 
 ## Remaining work
 
-1. Resolve the independent topic review of the eight ideas and four proposed candidates.
-2. Verify the revised topic review and present the candidates for maintainer review.
-3. Maintainer review of L6 candidates remains pending.
+1. Maintainer review of L7-C01 through L7-C04 before any R2 import. L6 candidates also await maintainer review.
+2. L8 is the next unread R1 topic.
 
 ## Modified files
 
-- `docs/fork/handoff.md`
-- `docs/fork/research/literature-motion.md`
+- The reconciliation updates this handoff and the L7 topic review.
 
 ## Verification
 
 | Command | Result |
 |---|---|
-| `sha256sum -c` on the checksum lines of each L7 source manifest | Both snapshot sets verified |
-| `mise run check` | Passed, including 80 inventories |
+| `python3 tools/literature/check_anchors.py --strict docs/fork/research/literature/L7*.md` | Two inventories, zero problems |
+| `mise run check` | Passed, 80 inventories checked |
 
 ## Unresolved issues
 
@@ -48,4 +44,4 @@
 
 ## Recommended next action
 
-Reconcile the independent topic review when it arrives.
+Review the four L7 candidates before importing any into R2.
