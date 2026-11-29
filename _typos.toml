@@ -13,3 +13,8 @@ STUF = "STUF"         # Olsen's 1986 UI system (L1-17)
 CLOS = "CLOS"         # the Common Lisp Object System (L1-17)
 BA = "BA"             # Unicode Line_Break class Break After (L5-05)
 espace = "espace"     # French “espace fine insécable” (L5-05)
+
+[type.fabian-relational]
+extend-glob = ["L8-01-03.md"]
+# Pandoc preserves the ordinal suffix as a superscript in this source heading.
+extend-ignore-re = ['2\^\(nd\) Normal Form', '\| "(?:[^"\\]|\\.)*" \|']
