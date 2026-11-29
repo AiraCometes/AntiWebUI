@@ -1,31 +1,35 @@
 # Handoff
 
 - Updated: 2026-11-29
-- Current phase: Phase 2, R1 literature review. L1 through L6 are ready for maintainer review.
+- Current phase: Phase 2, R1 literature review. L1 through L6 are ready for maintainer review. L7 motion is in progress.
 - Active change: none
-- Branch and commit: `phase-2-literature-plan`, independent review `64c464515abacc6bf2b33acc1b55ba21084fcda1`; the following commit finishes the Core-AAM synthesis.
+- Branch and commit: `phase-2-literature-plan`, `9a9a0ae3859e9e358772649437309f7d32894331`.
 - Agent: Codex, GPT-6.2 Astra
 
 ## Completed in this session
 
-- Committed eleven independently checked L6 inventories in `bbf5de3`.
-- Reconciled the independent topic review in `64c4645` and integrated the final Core-AAM digest. The [L6 review](research/literature-accessibility.md) records 16 ideas, six proposed candidates and platform-specific acceptance cases.
+- Saved the timestamped WWDC transcript and the Material motion overview (both tabs) under `.literature/L7-01/` and `.literature/L7-02/`. The Material page loads its content from a versioned JSON document. Each directory records source URLs and file hashes.
+- Committed both checked inventories in `9a9a0ae`. The Material conversion exposes captions and alternative text. Its embedded table placeholder does not supply table values.
+- Material L7-02 passed independent review. Four of 64 rows were corrected and two blind-section omissions added. All 66 anchors pass strict verification. The Material digest covers all 66 rows. The synthesis compares its scheme and spring claims with upstream.
+- Apple L7-01 has completed independent checking. Eleven of 339 rows were corrected and four blind omissions added. The 343-row digest is complete.
 
 ## Remaining work
 
-1. Maintainer review of L6-C01 through L6-C06 before import into R2.
-2. L7 is the next unread R1 topic.
+1. Resolve the independent topic review of the eight ideas and four proposed candidates.
+2. Verify the revised topic review and present the candidates for maintainer review.
+3. Maintainer review of L6 candidates remains pending.
 
 ## Modified files
 
-- None after committing this handoff.
+- `docs/fork/handoff.md`
+- `docs/fork/research/literature-motion.md`
 
 ## Verification
 
 | Command | Result |
 |---|---|
-| `python3 tools/literature/check_anchors.py --strict docs/fork/research/literature/L6*.md` | Eleven inventories, zero problems |
-| `mise run check` | Passed, 78 inventories checked |
+| `sha256sum -c` on the checksum lines of each L7 source manifest | Both snapshot sets verified |
+| `mise run check` | Passed, including 80 inventories |
 
 ## Unresolved issues
 
@@ -44,4 +48,4 @@
 
 ## Recommended next action
 
-Review the six L6 candidates and their evidence before importing any into R2.
+Reconcile the independent topic review when it arrives.
