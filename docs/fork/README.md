@@ -33,7 +33,16 @@ Documents owned by this fork. Upstream documents stay in [`docs/design/`](../des
 | [Audit A8: upstream design documents](research/audit-design-docs.md) | An English summary of each `docs/design` file, how far the code matches it, its limits and open items; the open items in `07-roadmap.md`; stale statements |
 | [Benchmark A9: upstream baseline](performance/2026-11-26-upstream-baseline.md) | Build time cold and warm, binary size, headless frame cost on llvmpipe; windowed metrics pending a desktop run |
 | [Test oracle and model-checking evaluation](research/candidate-test-oracles-and-model-checking.md) | taffy as a differential layout oracle; proptest-state-machine, Quint + ITF, Stateright, Loom, and Shuttle for state transitions and concurrency |
-| [Templates](templates/) | Constitution, audit, competitor analysis, gap analysis, spike, benchmark report, ADR, handoff |
+| [Phase 2 plan](research/phase-2-plan.md) | Workstreams R1–R6 of requirements engineering; the design literature review's source register and output format |
+| [Literature review L1: architecture, reactivity, and invalidation](research/literature-architecture.md) | 49 ideas from the 18 L1 sources compared with upstream, verdicts, principle conflicts, and 17 gap-analysis candidates (L1-C01 to L1-C17); the per-source inventories are in `research/literature/` |
+| [Literature review L2: rendering and compositing](research/literature-rendering.md) | 64 ideas from the L2 sources compared with upstream, 15 candidates (L2-C01 to L2-C15) |
+| [Literature review L3: frame pacing and scheduling](research/literature-frame-pacing.md) | 48 ideas from the L3 sources, 7 candidates (L3-C01 to L3-C07) |
+| [Literature review L4: layout](research/literature-layout.md) | 49 ideas from the seven L4 inventories, 10 candidates (L4-C01 to L4-C10) |
+| [Literature review L5: text and input methods](research/literature-text.md) | 50 ideas, 11 candidates (L5-C01 to L5-C11) |
+| [Literature review L6: accessibility and headless UI](research/literature-accessibility.md) | 17 ideas, 6 candidates (L6-C01 to L6-C06) |
+| [Literature review L7: motion](research/literature-motion.md) | 8 ideas from the two L7 sources, 4 candidates (L7-C01 to L7-C04) |
+| [Literature review L8: performance and resources](research/literature-performance.md) | 21 ideas from the 14 L8 inventories, 8 candidates (L8-C01 to L8-C08) |
+| [Templates](templates/) | Constitution, audit, literature review, competitor analysis, gap analysis, spike, benchmark report, ADR, handoff |
 
 ## Phase 0 outputs
 
