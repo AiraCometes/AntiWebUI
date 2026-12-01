@@ -122,7 +122,7 @@ The sources also disagree among themselves in ways the review keeps. Eager recom
 
 ## Candidates for gap analysis
 
-R2 imports these rows. Area is one of the eight areas in the [gap-analysis template](../templates/gap-analysis.md). All rows are Proposed; none is an accepted requirement. A candidate is partial if any required behaviour is partial.
+These rows are inputs to maintainer selection for R2. Area is one of the eight areas in the [gap-analysis template](../templates/gap-analysis.md). All rows are Proposed; none is an accepted requirement. A candidate is partial if any required behaviour is partial.
 
 | ID | Candidate | Area | From ideas | Upstream status |
 |---|---|---|---|---|
@@ -134,6 +134,23 @@ R2 imports these rows. Area is one of the eight areas in the [gap-analysis templ
 | L8-C06 | Measure event dispatch on a pointer-heavy scene, then replace the per-node `Option<Rc<dyn Fn>>` listener set with a typed handler table behind the same builders if the cost is visible. Acceptance: the same event behaviour and a measured reduction in dispatch time or allocations. | spatial and input | 5, 19 | partial |
 | L8-C07 | Measure `content-visibility` and damage culling against a full layout and paint on `bench_changes` at 20,000 rows: nodes visited, layout work skipped, estimated-size error, and the cost of returning a subtree. Acceptance: the measured skipped work justifies the estimation and repair paths, or the feature is simplified. | rendering | 10 | partial |
 | L8-C08 | Add a replay oracle for layout and paint: record the document state and inputs of a frame, rerun the pure passes, and compare the scene; use it to test idempotence and cache invalidation. Acceptance: a recorded frame reproduces byte-for-byte, and a deliberately broken invalidation fails the test. | testing and performance | 3, 16 (and 4) | partial |
+
+## Maintainer review of R2 options
+
+Proposed (2026-12-01): DeepSeek V4.1 Flash (max) reviewed the evidence and acceptance criteria. Hy4 Flash (high) reviewed overlap with earlier topics. The following synthesis preserves the original candidate IDs for traceability. Selection for R2 is pending.
+
+| Candidate | Proposed disposition | Evidence or decision still needed |
+|---|---|---|
+| C01 | Record the fields each frame pass reads and writes. Measure node storage, resolved-state copies and hot fields before proposing a split. | The layout timing in the [baseline](../performance/2026-11-26-upstream-baseline.md) does not isolate memory stalls. Compare the same workload and frame output before changing storage. |
+| C02 | Prioritise the write-path audit across layout, paint and accessibility. Share visit, hit and skip counters with L4-C02. | Verify that a deliberately missed invalidation fails the oracle, including a skipped subtree that returns. Reconcile the clean point with L1-C04 and specify how accessibility changes are observed. |
+| C03 | Fold damage-history bytes and workload reporting into L2-C01. Cross-reference L1-C11. | Attribute bytes to individual caches before setting a total. Process RSS includes allocations outside those caches. |
+| C04 | Reuse frame-tail reporting from L2-C11 and L3-C01. Add allocation counts, a true-idle workload and a procedure for recording regressions. | Frame statistics already report p95. Collect repeated runs on a named configuration before choosing tolerances or enabling a failure threshold. |
+| C05 | Retain a separate dependency-review criterion. Record comparable build times and binary sizes with the dependency or feature enabled and disabled. | Establish build variance and acceptable deltas with C04. Check disabled-feature runtime cost separately. |
+| C06 | Measure pointer-heavy dispatch, allocations and listener storage with the existing builders. Defer the handler-table decision. | Isolate event dispatch from layout and rendering. A replacement needs a reproducible benefit and equivalent event behaviour. |
+| C07 | Use L4-C09 as the decision row. Compare visibility estimation and culling against full work on the same 20,000-row scene. | Record visits, skipped work, estimation error and the cost of bringing a subtree back into view. |
+| C08 | Share scene comparison and invalidation fault checks with C02. Defer a standalone persisted-replay requirement. | DeepSeek proposed retaining input replay in the shared harness. Hy4 proposed waiting for a concrete reproduction case. Before selecting persisted replay, specify the inputs, clock and scene equality needed for that case. |
+
+Observed: the [incremental test](../../../src/anti-webui-core/tests/incremental.rs) already compares scenes after incremental and full updates. The [frame statistics reporter](../../../src/anti-webui-app/src/frame_stats.rs) already prints p95. These are starting points for C02, C04 and C08.
 
 ## Open questions
 

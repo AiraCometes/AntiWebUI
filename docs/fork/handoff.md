@@ -3,11 +3,12 @@
 - Updated: 2026-12-01
 - Current phase: Phase 2, R1 literature review. L1 through L8 are ready for maintainer review.
 - Active change: none
-- Branch and commit: `phase-2-literature-plan`, `dabcf2744af631021ad4eb9759c49e3958667c44`.
+- Branch and commit: `phase-2-literature-plan`, `4e7bd0156b57adcc71eb7e48dc3397ad1a0bb0fb`.
 - Agent: Codex, GPT-6.2 Astra
 
 ## Completed in this session
 
+- Reconciled the two Pi candidate reviews into the [L8 R2 options](research/literature-performance.md#maintainer-review-of-r2-options). Selection remains with the maintainer.
 - The [L8 review](research/literature-performance.md) compares 21 ideas with upstream and proposes eight candidates. The synthesis and final review used separate sessions of DeepSeek V4.1 Flash with maximum thinking. All 59 findings were reconciled.
 - All 14 L8 inventories have second readings. Fabian nodes 8–12 used the same model family for both readings under the maintainer's December 1 decision.
 
@@ -43,4 +44,4 @@
 
 ## Recommended next action
 
-Review L8-C01 through L8-C08 and their overlap with earlier candidates before selecting any for R2.
+Review the proposed L8 dispositions, starting with the C02 invalidation audit and the separate decision on persisted replay.
