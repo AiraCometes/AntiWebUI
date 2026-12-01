@@ -1,29 +1,28 @@
 # Handoff
 
-- Updated: 2026-12-01
-- Current phase: Phase 2, R1 complete. R2 candidate selection is pending.
+- Updated: 2026-12-02
+- Current phase: Phase 2, R1 and R2 complete. R3 competitor research is next.
 - Active change: none
-- Branch and commit: `integrate-engineering-blueprint`, based on `bdf837ba731eb1d444115a2d02cf8c06c10243dd`.
+- Branch and commit: `phase-2-r2-gap-analysis`, based on `be5a00e`.
 - Agent: Codex, GPT-6.2 Astra
 
 ## Completed in this session
 
-Added the [item-level blueprint intake](research/blueprint-intake.md) after the R1 merge. Source references share proposed destinations when the observable contract matches. The R2 gap analysis will record the evidence and disposition.
+The maintainer approved the [gap analysis](research/gap-analysis.md) and its [Phase 1 input table](research/gap-analysis-audit-inputs.md). Shared contracts use one candidate ID across both files.
 
 ## Remaining work
 
-Review L6–L8 dispositions and consolidate overlapping blueprint and literature candidates in R2.
+Carry the [unresolved choices](research/gap-analysis.md#unresolved-choices) into R3 comparisons and R4 decisions. Classes and phase assignments remain proposed.
 
 ## Modified files
 
-- [Blueprint intake](research/blueprint-intake.md)
-- [Blueprint source](research/engineering-blueprint-v2.md)
-- [Phase 2 plan](research/phase-2-plan.md)
-- [Roadmap](roadmap.md) and this handoff
+- [Gap analysis](research/gap-analysis.md) and [audit inputs](research/gap-analysis-audit-inputs.md)
+- [Implementation principles](principles.md)
+- [Phase 2 plan](research/phase-2-plan.md), [index](README.md) and this handoff
 
 ## Verification
 
-`mise run check` passed, including documentation lint, link checks and spelling. Independent review resolved 486 source items across 391 mapping rows. After review corrections, all 52 proposed intake candidates admit a prerequisite order.
+The tables contain 163 candidates. The crosswalk covers 78 literature candidates and 52 blueprint destinations. The audit mapping covers 46 audit inputs, 20 upstream roadmap entries and three carried-in items. The repository checks passed.
 
 ## Unresolved issues
 
@@ -40,4 +39,4 @@ Review L6–L8 dispositions and consolidate overlapping blueprint and literature
 
 ## Recommended next action
 
-Review the L8 C02 invalidation audit alongside blueprint sections 7, 9 and 19, and settle persisted replay separately.
+Define the R3 comparison criteria for the seven frameworks in the Phase 2 plan and link each comparison to the R2 candidates it informs.
