@@ -16,6 +16,20 @@ Phase order and status. Moving to the next phase needs the maintainer's approval
 
 Use the [framework comparison scope](project-brief.md#framework-comparisons) when researching alternatives or comparing results in each phase.
 
+## Engineering blueprint across phases
+
+The [blueprint intake](research/blueprint-intake.md) records proposed destinations for the [R2 gap analysis](research/phase-2-plan.md#r2-intake-after-the-literature-review). Its implementation stages F0–F6 describe dependencies within future work. The existing phase gates above govern when that work starts.
+
+| Fork phase | Planned use of accepted candidates |
+|---|---|
+| 2 | Use the Phase 1 evidence for F0. Resolve gaps, scope, non-goals and verification scenarios through R2–R6. |
+| 3 | Specify identity and completion semantics (F1), CPU/GPU budgets and surface ownership (F2), and color and sampling contracts (F3). Trace virtualization and extension boundaries to these contracts. |
+| 4 | Exercise uncertain contracts with representative workloads, including stale async results, in-flight GPU retirement, color fidelity, scrolling and idle/resume. Record conditions and untested platforms. |
+| 5 | Carry validated oracles, workloads, feature combinations and baselines into repeatable checks. Record dependencies in implementation epics. |
+| 6 | Deliver foundations with their first consumers. Visible ranges, stable IDs and anchors (F4) precede adaptive tiles and texture retirement (F5) where required. Verify behavior, resource cost and upstream impact per change. |
+| 7 | Compare cache policies, data layouts, hashing and specialization against representative baselines (F6). Document correctness and latency, memory, power and fidelity trade-offs on measured platforms. |
+| 8 | External design kits consume the framework contracts. The framework scope covers generic primitives and extension points. |
+
 ## Phase 0: project bootstrap
 
 Upstream commit pinning, repository and environment inspection, documentation conventions, templates, agent instructions, a minimal toolchain, and this roadmap. Outputs are listed in the [fork README](README.md).
