@@ -1,6 +1,6 @@
 # Phase 2 plan
 
-- Status: R1 completed by 2026-12-01. Its method was approved by the maintainer on 2026-11-27 (sources, output format, reading method). R2–R6 are planned in outline and are detailed before each starts. Phase 2 started on 2026-11-27 (maintainer).
+- Status: R1 completed by 2026-12-01. Its method was approved by the maintainer on 2026-11-27 (sources, output format, reading method). The maintainer approved the [R2 gap analysis](gap-analysis.md) on 2026-12-02. R3–R6 are planned in outline and are detailed before each starts. Phase 2 started on 2026-11-27 (maintainer).
 - Baseline: upstream `6908e3119db4ecf7080f57de59870e083f2cbc98`, the commit the Phase 1 audits describe ([ADR-0002](../decisions/0002-track-upstream-as-a-soft-fork.md)).
 - Exit condition: the constitution and the master requirements are accepted ([roadmap](../roadmap.md#phase-2-requirements-engineering)).
 
@@ -30,6 +30,8 @@ Use the [blueprint intake](blueprint-intake.md) to follow each source item to it
 1. Review L6–L8 dispositions with the maintainer. For each distinct observable behavior, reuse the matching gap row and cite its intake references. Preserve differences in workload, platform, failure behavior and acceptance conditions on that row. Where the same topic requires independent decisions, give each decision its own row.
 2. Apply the [gap-analysis template](../templates/gap-analysis.md), including dependencies, upstream evidence and the rationale for deferral or exclusion. A proposed API name, optimization or library alone supplies no evidence of a gap.
 3. Use R3 for comparisons and R4 for unresolved trade-offs. Route accepted principles and their checks to R5 and accepted behaviors, non-goals and measurable scenarios to R6. Keep structural choices for ADRs and measurement-dependent choices for spikes.
+
+R2 is ready for maintainer review when each literature candidate, blueprint destination and Phase 1 gap input maps to a row or a documented disposition. Check dependency references and classification totals against the table. Record remaining decisions alongside the affected candidates.
 
 ## Carried in from Phase 1
 
