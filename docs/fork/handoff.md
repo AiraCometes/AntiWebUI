@@ -1,31 +1,30 @@
 # Handoff
 
-- Updated: 2026-11-29
-- Current phase: Phase 2, R1 literature review. L1 through L7 are ready for maintainer review.
+- Updated: 2026-12-01
+- Current phase: Phase 2, R1 literature review. L1 through L8 are ready for maintainer review.
 - Active change: none
-- Branch and commit: `phase-2-literature-plan`, synthesis draft `7b6fff2f3fbd8e77f2a14efd252fc5e41e0dc301`. The following commit reconciles independent review.
+- Branch and commit: `phase-2-literature-plan`, `dabcf2744af631021ad4eb9759c49e3958667c44`.
 - Agent: Codex, GPT-6.2 Astra
 
 ## Completed in this session
 
-- Committed the two independently checked motion inventories in `9a9a0ae` and the initial synthesis in `7b6fff2`.
-- Reconciled the independent topic review against inventory rows and upstream code. The [L7 review](research/literature-motion.md) records eight ideas and four proposed candidates.
+- The [L8 review](research/literature-performance.md) compares 21 ideas with upstream and proposes eight candidates. The synthesis and final review used separate sessions of DeepSeek V4.1 Flash with maximum thinking. All 59 findings were reconciled.
+- All 14 L8 inventories have second readings. Fabian nodes 8–12 used the same model family for both readings under the maintainer's December 1 decision.
 
 ## Remaining work
 
-1. Maintainer review of L7-C01 through L7-C04 before any R2 import. L6 candidates also await maintainer review.
-2. L8 is the next unread R1 topic.
+- Maintainer review of L6, L7 and L8 candidates before R2 import. Use the L8 cross-topic mapping to consolidate overlapping candidates.
 
 ## Modified files
 
-- The reconciliation updates this handoff and the L7 topic review.
+- L8 inventories and topic review, fork index, Phase 2 reader assignment and this handoff.
 
 ## Verification
 
-| Command | Result |
+| Check | Result |
 |---|---|
-| `python3 tools/literature/check_anchors.py --strict docs/fork/research/literature/L7*.md` | Two inventories, zero problems |
-| `mise run check` | Passed, 80 inventories checked |
+| Strict anchor verification | 94 inventories, zero problems |
+| Final reconciliation checks | 873 inventory references resolved. The reconciliation and main sessions passed `mise run check`. |
 
 ## Unresolved issues
 
@@ -44,4 +43,4 @@
 
 ## Recommended next action
 
-Review the four L7 candidates before importing any into R2.
+Review L8-C01 through L8-C08 and their overlap with earlier candidates before selecting any for R2.
