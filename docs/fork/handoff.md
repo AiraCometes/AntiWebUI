@@ -1,27 +1,23 @@
 # Handoff
 
 - Updated: 2026-12-02
-- Current phase: Phase 2, R1–R3 complete; R4 in progress (sessions 1–3 done)
+- Current phase: Phase 2, R1–R3 complete; R4 in progress (sessions 1–4 done)
 - Active change: none
-- Branch and commit: `phase-2-r4-supported-platforms`, based on `cd94cc1` (PR #12 merged)
+- Branch and commit: `phase-2-r4-writing-direction`, based on `e6a283f` (PR #13 merged)
 - Agent: Claude Code, Claude Opus 5.5
 
 ## Completed in this session
 
-- R4 session 3 with the maintainer: [supported platform decisions P1–P10](research/gap-analysis.md#supported-platforms-2026-12-02), which settle G-149 for R5. Only Windows has a real device; macOS and Linux are Tier 2 (CI only) until one exists, and 1.0 needs all three at Tier 1.
-- G-136 and G-161 point to the decisions; G-161 is not scheduled because the desktop shell is a by-product.
+- R4 session 4 with the maintainer: [writing direction decisions W1–W7](research/gap-analysis.md#writing-direction-2026-12-02), which settle unresolved choice 5. Logical names in the contract and API now, left-to-right only for now, no vertical writing before 1.0, and paragraph base direction (G-080) required on its own.
 
 ## Remaining work
 
-- Further R4 sessions, one topic each, from the [R4-owned unresolved choices](research/gap-analysis.md#unresolved-choices) (3, 5, 6, 7, 10; 4 after its Phase 4 spike) and the rows marked for R4 grilling (G-099, G-079, G-123).
+- Further R4 sessions, one topic each, from the [R4-owned unresolved choices](research/gap-analysis.md#unresolved-choices) (3, 6, 7, 10; 4 after its Phase 4 spike) and the rows marked for R4 grilling (G-099, G-079, G-123).
 - Decide the development workflow before R6, since R6's output location depends on it.
 
 ## Modified files
 
 - `docs/fork/research/gap-analysis.md`
-- `docs/fork/research/gap-analysis-audit-inputs.md`
-- `docs/fork/research/phase-2-plan.md`
-- `docs/fork/decisions/README.md`
 - `docs/fork/handoff.md`
 
 ## Verification
@@ -45,4 +41,4 @@
 
 ## Recommended next action
 
-Start R4 session 4 on unresolved choice 5, writing modes and base direction: logical axes or a recorded left-to-right limitation. It blocks G-029 and G-080 and 51 taffy fixtures. Load the `grilling` skill.
+Start R4 session 5 on unresolved choice 6, font bundling: whether a font set is bundled and the binary-size budget it must fit (G-081, G-088). It follows from W6 and the language half of G-081. Load the `grilling` skill.
