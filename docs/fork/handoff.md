@@ -1,25 +1,24 @@
 # Handoff
 
 - Updated: 2026-12-02
-- Current phase: Phase 2, R1–R3 complete; R4 in progress (session 1 of several done)
+- Current phase: Phase 2, R1–R3 complete; R4 in progress (sessions 1 and 2 done)
 - Active change: none
-- Branch and commit: `phase-2-r4-virtualization-and-licences`, based on `cdc7afc6da89bcfd9b07c45f9bc76ba9da3be623`
+- Branch and commit: `phase-2-r4-effect-scheduling`, based on `70af074` (PR #11 merged)
 - Agent: Claude Code, Claude Opus 5.5
 
 ## Completed in this session
 
-- R4 session 1 with the maintainer: [virtualization decisions V1–V10](research/gap-analysis.md#virtualization-2026-12-02), which settle unresolved choice 8 for G-045.
-- [ADR-0008](decisions/0008-licence-classes-for-ideas-and-code-from-other-frameworks.md): per-file licence classes for ideas and code from other frameworks, and crediting every idea taken.
-- Decision log: the possible move from OpenSpec to a t3-pstack workflow is recorded as awaiting confirmation, to settle before R6.
+- R4 session 2 with the maintainer: [effect scheduling decisions E1–E7](research/gap-analysis.md#effect-scheduling-2026-12-02), which settle G-046.
+- [ADR-0009](decisions/0009-signal-writes-only-mark-and-effects-run-at-the-frame-update.md): signal writes only mark, and effects run at the start of the frame's update. Where it is built waits for unresolved choice 11.
 
 ## Remaining work
 
-- Further R4 sessions, one topic each, from the [R4-owned unresolved choices](research/gap-analysis.md#unresolved-choices) and the rows marked for R4 grilling (G-046, G-099, G-079, G-123, G-149).
+- Further R4 sessions, one topic each, from the [R4-owned unresolved choices](research/gap-analysis.md#unresolved-choices) (3, 5, 6, 7, 10; 4 after its Phase 4 spike) and the rows marked for R4 grilling (G-099, G-079, G-123, G-149).
 - Decide the development workflow before R6, since R6's output location depends on it.
 
 ## Modified files
 
-- `docs/fork/decisions/0008-licence-classes-for-ideas-and-code-from-other-frameworks.md` (new)
+- `docs/fork/decisions/0009-signal-writes-only-mark-and-effects-run-at-the-frame-update.md` (new)
 - `docs/fork/decisions/README.md`
 - `docs/fork/research/gap-analysis.md`
 - `docs/fork/research/phase-2-plan.md`
@@ -29,7 +28,7 @@
 
 | Command | Result |
 |---|---|
-| `mise run check` | Passed: links, Markdown lint, spelling, TOML, literature anchors (94 inventories) |
+| `mise run check` | Passed: links with fragments, Markdown lint, spelling, TOML, literature anchors |
 
 ## Unresolved issues
 
@@ -46,4 +45,4 @@
 
 ## Recommended next action
 
-Start R4 session 2 on G-046, effect scheduling: whether a signal write only marks and effects run at the frame's update. It is the first R4-owned row in the master-architecture blockers. Load the `grilling` skill.
+Start R4 session 3 on G-149, officially supported platforms and the order of manual verification. It is carried in from Phase 1 and feeds R5 directly. Load the `grilling` skill.
