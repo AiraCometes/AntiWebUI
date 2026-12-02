@@ -11,6 +11,7 @@ Each row is one MADR file in this folder ([ADR-0001](0001-record-decisions-as-ma
 | [0005](0005-minimal-phase-0-toolchain.md) | Start with a documentation-only toolchain in Phase 0 | accepted | 2026-11-24 |
 | [0006](0006-repository-as-the-source-of-truth-for-sessions.md) | Keep agent instructions and session state in the repository | accepted | 2026-11-24 |
 | [0007](0007-upstream-design-documents-across-the-fork-lifecycle.md) | Leave upstream design documents unchanged while soft-forked, take them over at the hard fork, and keep adopting upstream features after it | accepted | 2026-11-26 |
+| [0008](0008-licence-classes-for-ideas-and-code-from-other-frameworks.md) | Classify every source file by licence before taking ideas or code from other frameworks, and credit every idea taken | accepted | 2026-12-02 |
 
 ## Decisions awaiting confirmation
 
@@ -31,3 +32,4 @@ Smaller decisions made in conversation, which are not ADRs yet. Each one becomes
 | taffy | Used only as a differential-testing oracle, never as the layout engine | Maintainer, 2026-11-25 conversation | Phase 4 spike, then ADR |
 | State-transition and concurrency testing | Quint Connect is not used. Candidates: proptest-state-machine, Quint + ITF or Stateright, Loom, Shuttle ([evaluation](../research/candidate-test-oracles-and-model-checking.md)) | Maintainer, 2026-11-25 conversation | Phase 4 spikes, then ADR |
 | Upstream wgpu fork | Kept as-is until Phase 1 audits it | Phase 0 inspection | Phase 1 audit, then ADR |
+| Development workflow and specification system | The maintainer plans to move to a development flow built around t3-pstack, and OpenSpec may stop being used. If so, [ADR-0003](0003-openspec-as-the-single-specification-system.md) and the R6 output location (`openspec/specs/`) are revisited. Until then, ADR-0003 stands | Maintainer, 2026-12-02 conversation | Before R6 |
