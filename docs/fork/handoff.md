@@ -1,28 +1,26 @@
 # Handoff
 
 - Updated: 2026-12-02
-- Current phase: Phase 2, R1 and R2 complete. R3 competitor research is next.
+- Current phase: Phase 2, R1 and R2 complete. R3 competitor source research is complete and approved by the maintainer.
 - Active change: none
-- Branch and commit: `phase-2-r2-gap-analysis`, based on `be5a00e`.
+- Branch and commit: `phase-2-r3-competitor-research`, based on `145e2bb70cb3c9b798517705d74ad234c6803284`.
 - Agent: Codex, GPT-6.2 Astra
 
 ## Completed in this session
 
-The maintainer approved the [gap analysis](research/gap-analysis.md) and its [Phase 1 input table](research/gap-analysis-audit-inputs.md). Shared contracts use one candidate ID across both files.
+Seven dedicated source investigations, four Hy4 reinvestigations and three DeepSeek cross-checks are integrated. The [research index](README.md) links the seven reports. [R3 evidence for open choices](research/gap-analysis.md#r3-evidence-for-open-choices) records the proposed fork checks.
 
 ## Remaining work
 
-Carry the [unresolved choices](research/gap-analysis.md#unresolved-choices) into R3 comparisons and R4 decisions. Classes and phase assignments remain proposed.
+Discuss the open choices in R4.
 
 ## Modified files
 
-- [Gap analysis](research/gap-analysis.md) and [audit inputs](research/gap-analysis-audit-inputs.md)
-- [Implementation principles](principles.md)
-- [Phase 2 plan](research/phase-2-plan.md), [index](README.md) and this handoff
+Seven competitor reports, the gap analysis, Phase 2 plan, research index and this handoff.
 
 ## Verification
 
-The tables contain 163 candidates. The crosswalk covers 78 literature candidates and 52 blueprint destinations. The audit mapping covers 46 audit inputs, 20 upstream roadmap entries and three carried-in items. The repository checks passed.
+Pinned source anchors and referenced R2 IDs were checked locally. Repository checks passed. Runtime, hardware and comparative performance remain unverified.
 
 ## Unresolved issues
 
@@ -39,4 +37,4 @@ The tables contain 163 candidates. The crosswalk covers 78 literature candidates
 
 ## Recommended next action
 
-Define the R3 comparison criteria for the seven frameworks in the Phase 2 plan and link each comparison to the R2 candidates it informs.
+Start the R4 discussion with which rows a virtual list must preserve across scrolling.

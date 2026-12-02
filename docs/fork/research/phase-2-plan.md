@@ -1,6 +1,6 @@
 # Phase 2 plan
 
-- Status: R1 completed by 2026-12-01. Its method was approved by the maintainer on 2026-11-27 (sources, output format, reading method). The maintainer approved the [R2 gap analysis](gap-analysis.md) on 2026-12-02. R3–R6 are planned in outline and are detailed before each starts. Phase 2 started on 2026-11-27 (maintainer).
+- Status: R1 completed by 2026-12-01. Its method was approved by the maintainer on 2026-11-27 (sources, output format, reading method). The maintainer approved the [R2 gap analysis](gap-analysis.md) on 2026-12-02. The maintainer approved the R3 source research. See the [R2 comparison findings](gap-analysis.md#r3-evidence-for-open-choices). R4–R6 are planned in outline. Phase 2 started on 2026-11-27 (maintainer).
 - Baseline: upstream `6908e3119db4ecf7080f57de59870e083f2cbc98`, the commit the Phase 1 audits describe ([ADR-0002](../decisions/0002-track-upstream-as-a-soft-fork.md)).
 - Exit condition: the constitution and the master requirements are accepted ([roadmap](../roadmap.md#phase-2-requirements-engineering)).
 
@@ -19,7 +19,13 @@ Run them in this order. A later workstream may send a finding back to an earlier
 | R5 | Project constitution: principles with guarantee boundaries and checks; replaces [principles](../principles.md) | `constitution.md` ([template](../templates/project-constitution.md)) and its ADR | R4 |
 | R6 | Master requirements: functional and non-functional requirements and non-goals | OpenSpec specs under `openspec/specs/` | R5 |
 
-R3 may start before R2 is finished, since each competitor file stands alone.
+## R3 comparison criteria
+
+Use the [competitor analysis template](../templates/competitor-analysis.md) for all seven frameworks. Pin each comparison to a commit and cite the implementation that demonstrates the behavior. For platform support, distinguish a backend present in source from behavior verified on a device. For idle behavior, trace what requests a frame and what wakes the event loop. Keep runtime costs unmeasured until a benchmark with a comparable workload exists.
+
+Connect findings to the [R2 open choices](gap-analysis.md#unresolved-choices). For example, distinguish skipping paint from skipping child construction for G-045 and G-100, and distinguish an accessibility bridge from its default feature configuration for G-070. Identify which choice the evidence informs and what a fork-specific test or R4 decision must still settle.
+
+R3 is ready for review when all seven reports cover the template, source limitations are explicit, and each proposed behavior maps to an existing R2 candidate or a distinct new gap. Record the source license for adoption ideas.
 
 ## R2 intake after the literature review
 
