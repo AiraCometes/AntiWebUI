@@ -42,7 +42,7 @@ R2 is ready for maintainer review when each literature candidate, blueprint dest
 ## Carried in from Phase 1
 
 - Oracle-first verification from Kuniwak, "バイブ形式手法のハマりどころ2選" (<https://blog.kuniwak.com/entry/vibe-fm>): state the oracle at the start of each change, before specs, design, and tests; check it with examples, counterexample search, and mutation testing; check model fidelity; grill which failures matter before the oracle is written. R5 and the OpenSpec change workflow decide how; the tool-level checks are Phase 4 spikes.
-- "Officially supported platforms" from the [decision log](../decisions/README.md#decisions-awaiting-confirmation), settled in R4 and written into R5.
+- "Officially supported platforms" from the [decision log](../decisions/README.md#decisions-awaiting-confirmation), settled in R4 ([P1–P10](gap-analysis.md#supported-platforms-2026-12-02)) and written into R5.
 - A true idle measurement needs an example that asks for nothing ([A9](../performance/2026-11-26-upstream-baseline.md#windowed-wslg-llvmpipe-and-the-igpu)). R2 records it as a candidate.
 
 ## R1: design literature review

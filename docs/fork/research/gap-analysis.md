@@ -331,7 +331,7 @@ A future REPLACE or DROP needs an ADR in [the decision log](../decisions/README.
 The [plan](phase-2-plan.md#carried-in-from-phase-1) carried three items into R2:
 
 - **Oracle-first verification** (Kuniwak): routed to R5 as a constitution clause with a check, and to the OpenSpec change workflow. The tool-level checks are Phase 4 spikes named in the [oracle evaluation](candidate-test-oracles-and-model-checking.md), with the change-level obligation recorded in G-148.
-- **Officially supported platforms**: G-149 goes to R4 for a decision and then to R5, per the plan. This file only marks the rows that need a device (G-094, G-096, G-101).
+- **Officially supported platforms**: G-149 was settled in R4 ([P1–P10](#supported-platforms-2026-12-02)) and goes to R5, per the plan. This file only marks the rows that need a device (G-094, G-096, G-101).
 - **A true idle measurement**: recorded as G-087, a precondition for G-086's idle-wakeup budget.
 
 ## R3 evidence for open choices
@@ -381,6 +381,23 @@ Settles G-046. [ADR-0009](../decisions/0009-signal-writes-only-mark-and-effects-
 | E6 | A thread with no window drains its effects when the outermost runtime call returns, as `batch` does now. | Upstream `batch` |
 | E7 | Acceptance: N writes between frames run each affected effect once at the next update; no effect runs inside a write, counted in debug builds; the outcomes of upstream's ten reactive tests hold when checked after `update`; an idle window wakes once per clean-to-dirty change; a write from a post-layout report shows in the same frame; and a channel-burst workload records effect runs and time per frame before and after. The first five become tests; the last goes to R6 and a Phase 4 measurement. | — |
 
+### Supported platforms (2026-12-02)
+
+Settles G-149 for R5. The maintainer's devices are one Windows 11 laptop and WSL2 on it, with limited storage. No Mac and no native Linux machine are available.
+
+| # | Decision |
+|---|---|
+| P1 | Support has two tiers. Tier 1: CI builds and tests with a software GPU, and a fixed real-device check at each phase completion and before each release. Tier 2: CI only. Windows, macOS and Linux all aim at Tier 1, and each platform's current tier is recorded. |
+| P2 | Current tiers: Windows can reach Tier 1 on the maintainer's laptop. macOS and Linux are Tier 2 until a device is available ([unresolved choice 16](#unresolved-choices)). |
+| P3 | Linux Tier 1 targets, once a device exists: Wayland on GNOME (Mutter), KDE (KWin) and one wlroots compositor (Sway), and plain Xorg. XWayland and other compositors are Tier 2. |
+| P4 | WSLg runs are recorded as smoke checks and never count as Linux Tier 1 evidence: they have no `/dev/dri`, so the dmabuf path and real compositors are not exercised ([A5](audit-platform-matrix.md#the-matrix)). Heavy matrix checks run in CI, not in local WSL. |
+| P5 | Tier 2 includes running upstream's harness-free real-window programs on GitHub runners in Phase 5: `macos` and `macos_spawn` on macOS, `windows` on Windows. Whether a runner session can open windows is Unverified until the first job. This does not replace Tier 1: no real display, trackpad or Japanese input is exercised. |
+| P6 | Minimums: Windows 11 only, x86_64 Tier 1 and aarch64 Tier 2. macOS, the latest three major versions on Apple Silicon only. Linux, x86_64 Tier 1 and aarch64 Tier 2, from a stated glibc version chosen in Phase 5 from the CI image. |
+| P7 | Releases before 1.0 and phase boundaries are not blocked by a missing Tier 1 check. Release notes state each platform's verification level instead. 1.0 ships only when all three platforms are Tier 1. |
+| P8 | The Windows real-device check: run `cargo test -p anti-webui-app --test windows` and open `showcase` with `ANTIWEBUI_PERF_OVERLAY=1`, recording the adapter, the display scale and the presenter. G-094's resize check and G-101's accessibility check join the list when they exist. |
+| P9 | `anti-webui-wayland-shell` is a by-product. It is outside the support promise, the fork adds no requirements or tests for it, and CI only keeps it building. |
+| P10 | iOS, Android and the web (wasm) are out of scope. R6 records them as non-goals. |
+
 ## Unresolved choices
 
 Each item needs a decision this file cannot make. The owner is the workstream or session that settles it.
@@ -402,7 +419,7 @@ Each item needs a decision this file cannot make. The owner is the workstream or
 | 13 | Whether the §20.3 workload list is a required benchmark menu or a candidate set | R6, with G-111 | Workload IDs W01–W20 stay proposals in the intake. |
 | 14 | Whether the machine-readable API requirement covers internal crates or public crates only | R5, with G-118 | G-119's scope is unknown. |
 | 15 | Which PC-01–PC-22 contracts become Phase 5 gates and which stay R6 scenarios | R6, then Phase 5 | G-086's budget set is undefined. |
-| 16 | Which platform and HDR capabilities can be verified on real hardware, and by whom | Phase 4, with the handoff's device gaps | G-014, G-016, G-094, G-096, G-101 stay Unverified beyond software rendering. |
+| 16 | Which platform and HDR capabilities can be verified on real hardware, and by whom. Only Windows has a device ([P2](#supported-platforms-2026-12-02)); a Mac and a native Linux machine would move those platforms to Tier 1 | Maintainer, when a device is available | G-014, G-016, G-094, G-096, G-101 stay Unverified beyond software rendering. |
 
 ## Summary
 
