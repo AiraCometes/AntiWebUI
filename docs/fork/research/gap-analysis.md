@@ -334,6 +334,18 @@ The [plan](phase-2-plan.md#carried-in-from-phase-1) carried three items into R2:
 - **Officially supported platforms**: G-149 goes to R4 for a decision and then to R5, per the plan. This file only marks the rows that need a device (G-094, G-096, G-101).
 - **A true idle measurement**: recorded as G-087, a precondition for G-086's idle-wakeup budget.
 
+## R3 evidence for open choices
+
+The following checks are Proposed. The linked comparisons trace the mechanisms at pinned revisions. Performance and device acceptance require fork measurements.
+
+| Existing candidates | Evidence and proposed acceptance check |
+|---|---|
+| G-045, G-100 | Count row construction, mounting, reuse, layout and painting independently. Scroll a focused field and a selection endpoint outside the viewport and back. Record overscan and recycling settings. [Rune](competitor-rune.md), [Makepad](competitor-makepad.md), [Slint](competitor-slint.md), [Xilem](competitor-xilem.md) |
+| G-001, G-002, G-046, G-065 | Change an explicit cache version, a tracked state value and a context input separately. Check which subtree rebuilds and compare its output with a fresh render. [Rune](competitor-rune.md), [GPUI](competitor-gpui.md) |
+| G-027, G-087 | Submit an earlier deadline during a pending wait, then a later deadline. Record OS wakeups, frame requests and actual draws per backend, including an idle window. [Iced](competitor-iced.md), [GPUI](competitor-gpui.md) |
+| G-042, G-094 | Record the scale received from the host, application zoom, input coordinates and physical paint bounds on a fractional-scale display. [egui](competitor-egui.md), [Slint](competitor-slint.md) |
+| G-070, G-101, G-102 | Check build defaults, tree creation on client activation, action delivery and deactivation separately on each supported desktop. [Xilem](competitor-xilem.md), [Rune](competitor-rune.md), [Slint](competitor-slint.md) |
+
 ## Unresolved choices
 
 Each item needs a decision this file cannot make. The owner is the workstream or session that settles it.
