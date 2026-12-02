@@ -12,6 +12,7 @@ Each row is one MADR file in this folder ([ADR-0001](0001-record-decisions-as-ma
 | [0006](0006-repository-as-the-source-of-truth-for-sessions.md) | Keep agent instructions and session state in the repository | accepted | 2026-11-24 |
 | [0007](0007-upstream-design-documents-across-the-fork-lifecycle.md) | Leave upstream design documents unchanged while soft-forked, take them over at the hard fork, and keep adopting upstream features after it | accepted | 2026-11-26 |
 | [0008](0008-licence-classes-for-ideas-and-code-from-other-frameworks.md) | Classify every source file by licence before taking ideas or code from other frameworks, and credit every idea taken | accepted | 2026-12-02 |
+| [0009](0009-signal-writes-only-mark-and-effects-run-at-the-frame-update.md) | Signal writes only mark, and effects run at the start of the frame's update | accepted | 2026-12-02 |
 
 ## Decisions awaiting confirmation
 

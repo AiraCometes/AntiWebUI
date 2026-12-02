@@ -114,7 +114,7 @@ Rows are grouped by requirement area and ordered so that a row follows the contr
 
 | ID | Candidate | Area | Upstream status | Evidence | Class | Rationale | Upstreamable | Depends on | Phase |
 |---|---|---|---|---|---|---|---|---|---|
-| G-046 | L1-C04 — Effects that only affect the UI run at the frame's update, and a write only marks | lifecycle and resources | absent | [A4a signals](audit-capabilities-core.md#signals-and-reactivity): effects run synchronously inside the write; `batch` (`reactive.rs:365`), `flush` (`:335`) | NEW | There is no scheduling point between a write and an effect. Conflicts Reuse Before Rewrite: it reorders an upstream-owned module, so R4 grills it and an ADR follows. | no | — | 3 |
+| G-046 | L1-C04 — Effects that only affect the UI run at the frame's update, and a write only marks | lifecycle and resources | absent | [A4a signals](audit-capabilities-core.md#signals-and-reactivity): effects run synchronously inside the write; `batch` (`reactive.rs:365`), `flush` (`:335`) | NEW | There is no scheduling point between a write and an effect. R4 chose to mark on write and drain at the frame's update ([R4 decisions](#effect-scheduling-2026-12-02), [ADR-0009](../decisions/0009-signal-writes-only-mark-and-effects-run-at-the-frame-update.md)); where it is built waits for unresolved choice 11. | no | — | 3 |
 | G-047 | L1-C05 — Reactive failures reported instead of panicked: an error value, a diagnosed cycle, membership in the message | lifecycle and resources | absent | [A4a signals](audit-capabilities-core.md#signals-and-reactivity): a stale handle panics with "accessed a reactive value after its owner was disposed" (`reactive.rs:483`); 1,000,000-iteration guard | EXTEND | Adds an error path to the hottest module. Conflict Bounded Complexity; upstream-owned `reactive.rs`. | maybe | G-046 | 6 |
 | G-048 | L1-C06 — Keyed child reconciliation specified and tested against a brute-force oracle, with an O(N) move | lifecycle and resources | partial | [A4a node tree](audit-capabilities-core.md#node-tree): `Document::remove` (`tree.rs:1204`), `children: Vec<NodeId>`; moves re-append every child | EXTEND | State survives within a list; a move re-appends all children. The oracle is what makes the rule checkable. | maybe | G-091 | 6 |
 | G-049 | L1-C12 — Attach and detach hooks so a detached node pauses its timers and animations and resumes on attach | lifecycle and resources | partial | [A4a node tree](audit-capabilities-core.md#node-tree): animation state on the node (`transitions`, `presence`, `moving`) | EXTEND | Disposal exists; pause and resume do not, so an off-screen animation keeps scheduling frames. | maybe | G-059 | 6 |
@@ -366,6 +366,20 @@ Settles [unresolved choice 8](#unresolved-choices) for G-045 and narrows G-100.
 | V8 | Assistive technology receives the total row count and each row's position, unmaterialized rows included. A request to scroll to a row materializes it. | Xilem leaves virtual-list accessibility undesigned (B) |
 | V9 | The provider is synchronous: count, key, and a row builder. Asynchronous loading is expressed by the application returning keyed placeholder rows. No framework fetch protocol is added until a user needs one. | Xilem's single in-flight fetch (B) |
 | V10 | Acceptance for G-045 and G-100: on the 20,000-row scene, count row construction, mounting, layout and painting separately, and scroll a focused field and a selection endpoint out of the viewport and back with their state kept. Record overscan and recycling settings with the result. R6 takes this as a scenario. | Proposed check in [R3 evidence](#r3-evidence-for-open-choices) |
+
+### Effect scheduling (2026-12-02)
+
+Settles G-046. [ADR-0009](../decisions/0009-signal-writes-only-mark-and-effects-run-at-the-frame-update.md) records the choice and its alternatives.
+
+| # | Decision | Informed by (class) |
+|---|---|---|
+| E1 | A signal write only marks. Every effect, whether it updates the document or reaches outside it, runs in one queue at the start of `Ui::update`, in upstream's depth order and without glitches. | L1-C04; GPUI flushes effects after `App::update` (B) |
+| E2 | No public synchronous flush. Imperative requests that depend on a fresh write, such as `scroll_into_view` and focus moves, are queued and applied in the update after the drain, as upstream already does for focus and accessibility actions. Tests advance by calling `update`. | Upstream `apply_pending_focus`, `do_access_actions` |
+| E3 | Effects run before layout. Work that reads layout goes in post-layout reports such as `on_resized` and `on_scrolled`. Writes made there are drained in the same update within upstream's four-round bound, so no frame shows stale state. | Upstream `update_layout_and_reports` (`ui.rs:347`) |
+| E4 | A write wakes an idle window only when it marks the window's first effect, a clean-to-dirty change. Further writes before that frame, writes during the drain, and writes with no observer do not wake it. | GPUI's wake hook (B) |
+| E5 | Writes inside an effect are drained in the same pass, in depth order, until it settles. The iteration bound stays. What happens at the bound belongs to G-047, and detecting a write to a value an earlier stage read belongs to G-090. | Upstream `flush` |
+| E6 | A thread with no window drains its effects when the outermost runtime call returns, as `batch` does now. | Upstream `batch` |
+| E7 | Acceptance: N writes between frames run each affected effect once at the next update; no effect runs inside a write, counted in debug builds; the outcomes of upstream's ten reactive tests hold when checked after `update`; an idle window wakes once per clean-to-dirty change; a write from a post-layout report shows in the same frame; and a channel-burst workload records effect runs and time per frame before and after. The first five become tests; the last goes to R6 and a Phase 4 measurement. | — |
 
 ## Unresolved choices
 
