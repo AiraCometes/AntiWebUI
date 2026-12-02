@@ -1,23 +1,24 @@
 # Handoff
 
 - Updated: 2026-12-02
-- Current phase: Phase 2, R1–R3 complete; R4 in progress (sessions 1–5 done)
+- Current phase: Phase 2, R1–R3 complete; R4 in progress (sessions 1–6 done)
 - Active change: none
-- Branch and commit: `phase-2-r4-fonts`, based on `be3ec47` (PR #14 merged)
+- Branch and commit: `phase-2-r4-image-io`, based on the merge of PR #15
 - Agent: Claude Code, Claude Opus 5.5
 
 ## Completed in this session
 
-- R4 session 5 with the maintainer: [font decisions F1–F11](research/gap-analysis.md#fonts-2026-12-02). They settle the size half of unresolved choice 6: core and app embed no font, fonts come from design kits behind features, size deltas are recorded per pull request, tests use pinned fonts, and CJK is supported natively. Whether the framework ships an official font moved to unresolved choice 17.
+- R4 session 6 with the maintainer: [image I/O and external frame decisions I1–I10](research/gap-analysis.md#image-io-and-external-frames-2026-12-02), which settle unresolved choice 10 and G-126's default. The framework owns the display layer; decoding, typesetting and parsing belong to first-party components and applications, which reach the screen only through the public API.
 
 ## Remaining work
 
-- Further R4 sessions, one topic each, from the [R4-owned unresolved choices](research/gap-analysis.md#unresolved-choices) (3, 7, 10; 4 and 17 after Phase 4 measurements) and the rows marked for R4 grilling (G-099, G-079, G-123).
+- Further R4 sessions, one topic each, from the [R4-owned unresolved choices](research/gap-analysis.md#unresolved-choices) (3, 7; 4 and 17 after Phase 4 measurements) and the rows marked for R4 grilling (G-099, G-079, G-123).
 - Decide the development workflow before R6, since R6's output location depends on it.
 
 ## Modified files
 
 - `docs/fork/research/gap-analysis.md`
+- `docs/fork/research/gap-analysis-audit-inputs.md`
 - `docs/fork/handoff.md`
 
 ## Verification
@@ -41,4 +42,4 @@
 
 ## Recommended next action
 
-Start R4 session 6 on unresolved choice 10: whether image I/O and external frames are in-tree optional features or separate extension crates (G-018, G-020, G-021, G-013). F2 and F5 give a precedent for feature-gated assets and size deltas. Load the `grilling` skill.
+Start R4 session 7 on unresolved choice 7: whether command objects get a second real user (G-117). Load the `grilling` skill.
