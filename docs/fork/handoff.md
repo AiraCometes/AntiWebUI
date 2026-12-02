@@ -1,18 +1,18 @@
 # Handoff
 
 - Updated: 2026-12-02
-- Current phase: Phase 2, R1–R3 complete; R4 in progress (sessions 1–4 done)
+- Current phase: Phase 2, R1–R3 complete; R4 in progress (sessions 1–5 done)
 - Active change: none
-- Branch and commit: `phase-2-r4-writing-direction`, based on `e6a283f` (PR #13 merged)
+- Branch and commit: `phase-2-r4-fonts`, based on `be3ec47` (PR #14 merged)
 - Agent: Claude Code, Claude Opus 5.5
 
 ## Completed in this session
 
-- R4 session 4 with the maintainer: [writing direction decisions W1–W7](research/gap-analysis.md#writing-direction-2026-12-02), which settle unresolved choice 5. Logical names in the contract and API now, left-to-right only for now, no vertical writing before 1.0, and paragraph base direction (G-080) required on its own.
+- R4 session 5 with the maintainer: [font decisions F1–F11](research/gap-analysis.md#fonts-2026-12-02). They settle the size half of unresolved choice 6: core and app embed no font, fonts come from design kits behind features, size deltas are recorded per pull request, tests use pinned fonts, and CJK is supported natively. Whether the framework ships an official font moved to unresolved choice 17.
 
 ## Remaining work
 
-- Further R4 sessions, one topic each, from the [R4-owned unresolved choices](research/gap-analysis.md#unresolved-choices) (3, 6, 7, 10; 4 after its Phase 4 spike) and the rows marked for R4 grilling (G-099, G-079, G-123).
+- Further R4 sessions, one topic each, from the [R4-owned unresolved choices](research/gap-analysis.md#unresolved-choices) (3, 7, 10; 4 and 17 after Phase 4 measurements) and the rows marked for R4 grilling (G-099, G-079, G-123).
 - Decide the development workflow before R6, since R6's output location depends on it.
 
 ## Modified files
@@ -41,4 +41,4 @@
 
 ## Recommended next action
 
-Start R4 session 5 on unresolved choice 6, font bundling: whether a font set is bundled and the binary-size budget it must fit (G-081, G-088). It follows from W6 and the language half of G-081. Load the `grilling` skill.
+Start R4 session 6 on unresolved choice 10: whether image I/O and external frames are in-tree optional features or separate extension crates (G-018, G-020, G-021, G-013). F2 and F5 give a precedent for feature-gated assets and size deltas. Load the `grilling` skill.
