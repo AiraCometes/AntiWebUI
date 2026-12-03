@@ -1,9 +1,9 @@
 // Fork-owned git hooks. Each step checks only fork-owned files; upstream files (src/, docs/design/,
 // README.md, Cargo manifests) are left to upstream conventions. Rust steps (rustfmt, clippy,
-// cargo-deny) are added after the Phase 1 baseline (docs/fork/decisions/0005-minimal-phase-0-toolchain.md).
+// cargo-deny) are added after the Phase 1 baseline.
 amends "package://github.com/jdx/hk/releases/download/v2.13.0/hk@2.13.0#/Config.pkl"
 
-local forkMarkdown = List("AGENTS.md", "CLAUDE.md", "docs/fork/**/*.md", "openspec/**/*.md")
+local forkMarkdown = List("AGENTS.md", "CLAUDE.md")
 local forkToml = List("mise.toml", ".rumdl.toml", ".taplo.toml")
 
 local linters = new Mapping<String, Step> {
@@ -16,24 +16,12 @@ local linters = new Mapping<String, Step> {
     check = "lychee --offline --no-progress --include-fragments {{files}}"
   }
   ["typos"] {
-    glob = forkMarkdown + forkToml + List("hk.pkl", "tools/**")
+    glob = forkMarkdown + forkToml + List("hk.pkl", "rust-toolchain.toml")
     check = "typos --force-exclude {{files}}"
   }
   ["taplo"] {
     glob = forkToml
     check = "taplo fmt --check {{files}}"
-  }
-  ["openspec"] {
-    glob = List("openspec/**")
-    check = "openspec validate --all --strict --no-interactive"
-  }
-  ["literature-tests"] {
-    glob = List("tools/literature/**")
-    check = "python3 -m unittest discover -s tools/literature"
-  }
-  ["literature-anchors"] {
-    glob = List("docs/fork/research/literature/*.md")
-    check = "python3 tools/literature/check_anchors.py {{files}}"
   }
 }
 
