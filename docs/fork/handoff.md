@@ -1,29 +1,27 @@
 # Handoff
 
 - Updated: 2026-12-03
-- Current phase: Phase 2, R1–R3 complete; R4 in progress (sessions 1–9 done)
+- Current phase: Phase 2, R1–R3 complete; R4 in progress (sessions 1–10 done)
 - Active change: none
-- Branch and commit: `roadmap-build-strategy-gate`, based on the merge of PR #20
+- Branch and commit: `phase-2-r4-build-time`, based on the merge of PR #21
 - Agent: Claude Code, Claude Opus 5.5
 
 ## Completed in this session
 
-- R4 session 9 with the maintainer: [relayout-boundary decisions B1–B10](research/gap-analysis.md#relayout-boundaries-2026-12-03) settle G-099. G-033 merged into G-099; there is no public declaration, and one rule stops relayout when a child's outputs are unchanged, with style-inferred boundaries as the case known without computing. Implementation waits for G-098's counters.
-- Competitor evidence for layout invalidation was added to each `competitor-*.md` report.
-- The maintainer added the [build strategy gate](roadmap.md#build-strategy-gate): soft fork, hard fork or a new codebase is decided at the Phase 4 exit, with switch criteria written in R5.
+- R4 session 10 with the maintainer: [build-time decisions T1–T8](research/gap-analysis.md#build-time-work-2026-12-03) settle G-123. I-31 splits into G-123 (built-in shaders shipped precompiled, EXTEND, after G-024's measurement), G-165 (recommended release profile, NEW; PGO DEFER) and G-166 (build-time UI description, DEFER).
+- Competitor evidence for build-time work was added to each `competitor-*.md` report.
 
 ## Remaining work
 
-- Further R4 sessions, one topic each, from the [R4-owned unresolved choices](research/gap-analysis.md#unresolved-choices) (3; 4 and 17 after Phase 4 measurements) and the remaining row marked for R4 grilling (G-123).
+- R4 session on [unresolved choice 3](research/gap-analysis.md#unresolved-choices) (persisted replay). Choices 4 and 17 wait for Phase 4 measurements. No row is marked for R4 grilling any more.
 - Decide the development workflow before R6, since R6's output location depends on it.
-- In R5, write the switch criteria for the build strategy gate when Reuse Before Rewrite is rewritten.
+- Before R5: the maintainer's decisions on unresolved choices 1 (accept the R1 reviews) and 2 (L6–L8 dispositions).
+- In R5, write the switch criteria for the [build strategy gate](roadmap.md#build-strategy-gate) when Reuse Before Rewrite is rewritten.
 
 ## Modified files
 
 - `docs/fork/research/gap-analysis.md`
 - `docs/fork/research/competitor-{gpui,slint,iced,egui,xilem,makepad,rune}.md`
-- `docs/fork/roadmap.md`
-- `docs/fork/research/phase-2-plan.md`
 - `docs/fork/handoff.md`
 
 ## Verification
@@ -47,4 +45,4 @@
 
 ## Recommended next action
 
-Start R4 session 10 on G-123 (marked for R4 grilling). Check the existing competitor reports for evidence first, and dispatch read-only research for what they lack. Load the `grilling` skill.
+Start R4 session 11 on unresolved choice 3 (persisted replay), with G-065 and G-089. Check the existing competitor reports for evidence first, and dispatch read-only research for what they lack. Load the `grilling` skill.
