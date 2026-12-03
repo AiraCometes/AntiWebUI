@@ -1,16 +1,14 @@
-# Fork-owned development tools and tasks. See docs/fork/quality/tool-adoption-matrix.md for why each
-# tool is here, and docs/fork/decisions/0005-minimal-phase-0-toolchain.md for the scope.
+# Fork-owned development tools and tasks.
 # Tools here are development-only. None of them is a runtime dependency of any crate.
 
 [tools]
 # hk matches the version the user-level hk config amends, so the bundled Pkl package is reused.
 hk = "2.13.0"
-"npm:@fission-ai/openspec" = "2.0.0"
 typos = "1.52.2"
 rumdl = "0.3.5"
 taplo = "0.10.0"
 lychee = "0.24.2"
-# Phase 1 audit tools (docs/fork/research/phase-1-audit-plan.md). cargo: backends use cargo-binstall,
+# Audit tools. cargo: backends use cargo-binstall,
 # which fetches prebuilt binaries where they exist.
 cargo-binstall = "1.28.0"
 "cargo:cargo-modules" = "0.28.0"
@@ -19,7 +17,7 @@ cargo-nextest = "0.9.152"
 "aqua:taiki-e/cargo-llvm-cov" = "0.9.2"
 "cargo:cargo-bloat" = "0.12.1"
 "aqua:mstange/samply" = "0.13.1"
-# Report-only Rust checks: their tasks print findings and never fail (tool-adoption-matrix.md).
+# Report-only Rust checks: their tasks print findings and never fail.
 "github:Boshen/cargo-shear" = "1.14.1"
 # cargo-gevatter downloads its matching gevatter_driver and a Rust toolchain into ~/.gevatter on first run.
 "cargo:cargo-gevatter" = "0.1.5"
@@ -28,41 +26,23 @@ cargo-nextest = "0.9.152"
 
 [tasks."docs:lint"]
 description = "Lint fork-owned Markdown"
-run = "rumdl check AGENTS.md CLAUDE.md docs/fork openspec"
+run = "rumdl check AGENTS.md CLAUDE.md"
 
 [tasks."docs:links"]
 description = "Check links in fork-owned Markdown, local targets only"
-run = "lychee --offline --no-progress --include-fragments AGENTS.md CLAUDE.md 'docs/fork/**/*.md'"
+run = "lychee --offline --no-progress --include-fragments AGENTS.md CLAUDE.md"
 
 [tasks."docs:links-online"]
 description = "Check links in fork-owned Markdown, including external URLs (network)"
-run = "lychee --no-progress AGENTS.md CLAUDE.md 'docs/fork/**/*.md'"
+run = "lychee --no-progress AGENTS.md CLAUDE.md"
 
 [tasks.spell]
 description = "Check spelling in fork-owned files"
-run = "typos AGENTS.md CLAUDE.md docs/fork openspec tools mise.toml hk.pkl .rumdl.toml .taplo.toml"
-
-# Literature review (docs/fork/research/phase-2-plan.md#reading-method). The scripts use only the
-# Python standard library and need Python 3.10 or later; snapshots stay in the ignored .literature/.
-[tasks."literature:test"]
-description = "Test the literature anchor check"
-run = "python3 -m unittest discover -s tools/literature"
-
-[tasks."literature:check"]
-description = "Check inventory anchors and locators against the local snapshots (skips missing snapshots)"
-run = "python3 tools/literature/check_anchors.py"
-
-[tasks."literature:check-strict"]
-description = "As literature:check, but a missing snapshot fails; run before committing an inventory"
-run = "python3 tools/literature/check_anchors.py --strict"
+run = "typos AGENTS.md CLAUDE.md mise.toml hk.pkl .rumdl.toml .taplo.toml rust-toolchain.toml"
 
 [tasks."toml:check"]
 description = "Check formatting of fork-owned TOML"
 run = "taplo fmt --check"
-
-[tasks."spec:validate"]
-description = "Validate all OpenSpec specs and changes"
-run = "openspec validate --all --strict --no-interactive"
 
 # Report-only tasks: they print findings but never fail, and stay out of `check` and the hk hooks.
 [tasks."quality:unused-deps"]
@@ -79,12 +59,4 @@ run = ["test -f .openlore/config.json || openlore init", "openlore analyze --no-
 
 [tasks.check]
 description = "Run every fast fork check (no network)"
-depends = [
-  "docs:lint",
-  "docs:links",
-  "spell",
-  "toml:check",
-  "spec:validate",
-  "literature:test",
-  "literature:check",
-]
+depends = ["docs:lint", "docs:links", "spell", "toml:check"]
