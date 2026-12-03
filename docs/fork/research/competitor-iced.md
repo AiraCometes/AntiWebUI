@@ -129,3 +129,9 @@ Added for R4 session 7 (2026-12-03) on G-117, at the same pinned commit. The for
 - Confirmed: no command type; the application's `Message` plays that role. Enabled state is per widget, such as `Button::on_press_maybe(None)` ([button.rs](https://github.com/iced-rs/iced/blob/280cd8f8a6e6478417872597800131e8cbd2bfa6/widget/src/button.rs#L156-L160)).
 - Confirmed: `Modifiers::COMMAND` abstracts the primary modifier ([modifiers.rs](https://github.com/iced-rs/iced/blob/280cd8f8a6e6478417872597800131e8cbd2bfa6/core/src/keyboard/modifiers.rs#L35-L43)). Global shortcuts are matched by the application in a `keyboard::listen()` subscription ([keyboard.rs](https://github.com/iced-rs/iced/blob/280cd8f8a6e6478417872597800131e8cbd2bfa6/futures/src/keyboard.rs#L1-L19)); no keymap or focus-chain command dispatch exists.
 - Confirmed: undo exists only inside the text editor ([editor.rs](https://github.com/iced-rs/iced/blob/280cd8f8a6e6478417872597800131e8cbd2bfa6/graphics/src/text/editor.rs#L998-L1020)). No menu bar, palette or AccessKit.
+
+## Line breaking
+
+Added for R4 session 8 (2026-12-03) on G-079, at the same pinned commit. The fork's decisions are in [gap-analysis.md](gap-analysis.md#line-breaking-2026-12-03).
+
+- Confirmed: `Wrapping { None, Word, Glyph, WordOrGlyph }` plus `Ellipsis` ([text.rs](https://github.com/iced-rs/iced/blob/280cd8f8a6e6478417872597800131e8cbd2bfa6/core/src/text.rs#L190-L212)), mapped to cosmic-text's `Wrap` ([layout.rs](https://github.com/hecrj/cosmic-text/blob/6adc2364289fd241daed751948a03d0aea5a31ca/src/layout.rs#L160-L171)). Breaks come from `unicode_linebreak` with no tailoring ([shape.rs](https://github.com/hecrj/cosmic-text/blob/6adc2364289fd241daed751948a03d0aea5a31ca/src/shape.rs#L1172)). `Word` lets an overlong word overflow according to the doc comments (code Unverified). No UAX #14 test file runs.

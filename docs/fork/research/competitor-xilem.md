@@ -130,3 +130,9 @@ Added for R4 session 7 (2026-12-03) on G-117, at the same pinned commit. The for
 - Confirmed: no command type. Masonry "actions" are type-erased widget outputs that bubble to the driver, with no name, binding or enabled state ([widget.rs](https://github.com/linebender/xilem/blob/935260e93aeafa7724727d4d85c7f0d413d28fca/masonry_core/src/core/widget.rs#L218-L229)). Disabled widgets are skipped while events bubble ([event.rs](https://github.com/linebender/xilem/blob/935260e93aeafa7724727d4d85c7f0d413d28fca/masonry_core/src/passes/event.rs#L99)).
 - Confirmed: no keymap or shortcut registry. `TextArea` hard-codes its shortcuts with a widget-local `cfg!` for the primary modifier ([text_area.rs](https://github.com/linebender/xilem/blob/935260e93aeafa7724727d4d85c7f0d413d28fca/masonry/src/widgets/text_area.rs#L528-L563)).
 - Confirmed: no menu bar, no undo (not even in text), no palette. Accessibility requests bubble through `on_access_event`, separate from widget actions ([widget.rs](https://github.com/linebender/xilem/blob/935260e93aeafa7724727d4d85c7f0d413d28fca/masonry_core/src/core/widget.rs#L177-L186)).
+
+## Line breaking
+
+Added for R4 session 8 (2026-12-03) on G-079, at the same pinned commit. The fork's decisions are in [gap-analysis.md](gap-analysis.md#line-breaking-2026-12-03).
+
+- Confirmed: Masonry's `LineBreaking { WordWrap, Clip, Overflow }`, default `Overflow` ([line_breaking.rs](https://github.com/linebender/xilem/blob/935260e93aeafa7724727d4d85c7f0d413d28fca/masonry/src/properties/line_breaking.rs#L8-L22)). `Label::with_style` accepts parley's `StyleProperty` directly, so parley's `WordBreak`, `LineBreak`, `OverflowWrap` and `Locale` pass through unchanged ([label.rs](https://github.com/linebender/xilem/blob/935260e93aeafa7724727d4d85c7f0d413d28fca/masonry/src/widgets/label.rs#L209-L218)). Inferred: an overlong word overflows under parley's default.
