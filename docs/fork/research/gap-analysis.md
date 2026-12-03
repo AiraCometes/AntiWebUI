@@ -82,7 +82,7 @@ Rows are grouped by requirement area and ordered so that a row follows the contr
 | G-021 | I-43 — Texture and staging pools, async upload, streaming and level of detail; GPU compression only with measured benefit | rendering | absent | [A4b wgpu renderer](audit-capabilities-rendering.md#wgpu-renderer): per-frame instance upload; no pool, no compression | NEW | Pools and streaming do not exist. Compression is measurement-dependent and stays conditional. | no | G-020 | 6 |
 | G-022 | L2-C03 — Measure overdraw and add an opaque front-to-back pass if it pays | rendering | partial | [A4b wgpu renderer](audit-capabilities-rendering.md#wgpu-renderer): `opaque` pipelines exist (`renderer.rs:648`), no measurement | OPTIMIZE | The opaque path exists for single primitives; scene-level overdraw is unmeasured, so the pass cannot be justified yet. | maybe | I-51 | 7 |
 | G-023 | L2-C04 — Merge batches across primitives whose bounds do not overlap, measured as draw calls per frame | rendering | partial | [A4b wgpu renderer](audit-capabilities-rendering.md#wgpu-renderer): `push_batch` (`renderer.rs:3363`), per-instance clips (`clip_coverage`) | OPTIMIZE | Batching is a run of the same kind. Merging across kinds or order breaks is a cost improvement only. | maybe | G-006 | 7 |
-| G-024 | L2-C06 — Cache pipelines on every backend that offers one, and measure first use of each shader | rendering | partial | [A4b renderer](audit-capabilities-rendering.md#code-against-the-design-documents): `shader_cache.rs` saves a `PipelineCache` on DX12 only | EXTEND | The DX12 disk cache exists. Other backends neither cache nor record first-use cost. | maybe | I-31 | 6 |
+| G-024 | L2-C06 — Cache pipelines on every backend that offers one, and measure first use of each shader | rendering | partial | [A4b renderer](audit-capabilities-rendering.md#code-against-the-design-documents): `shader_cache.rs` saves a `PipelineCache` on DX12 only | EXTEND | The DX12 disk cache exists. Other backends neither cache nor record first-use cost. Its first-use measurement decides G-123. | maybe | — | 6 |
 | G-025 | L2-C10 — OS backdrop materials (Mica, acrylic, vibrancy, `ext-background-effect-v1`) with detection and a drawn fallback | rendering | absent | [A8 open items](audit-design-docs.md#open-items-in-07-roadmapmd): "Blur behind the window" absent, `rg -ni 'background.effect' src/` finds nothing | NEW | Absent by inspection, and it is an OS-composition feature that must degrade to a drawn fallback. | no | I-27 | 6 |
 | G-026 | L3-C06 — Callback-paced commit (render-ahead) on the Windows and macOS paths, or a recorded reason it cannot pay | rendering | partial | [A4b frame pacing](audit-capabilities-rendering.md#frame-pacing): `can_hold_back` returns `false` on IOSurface (`present/iosurface.rs:86`), Windows uses the uninhabited fallback | EXTEND | Only the Linux dmabuf path can hold a commit. The row asks for the other two or for the recorded reason. | no | L3-C02 | 6 |
 | G-027 | L3-C07 — Keep the pacing path: callback-paced commits on Linux, `Auto`'s trial, layout before paint, refresh-paced frames, idle-free frames, refresh-grid timebase | rendering | present | [A4b frame pacing](audit-capabilities-rendering.md#frame-pacing): `Pacing::begin_frame` (`pacing.rs:399`), `end_frame` (`:451`), `AutoAdvance` (`:128`), `FrameClock` (`vsync.rs:36`) | REUSE | A working path with 40 unit tests. It becomes a guarantee with a regression check, not a rewrite. | no | — | 3 |
@@ -216,8 +216,10 @@ Rows are grouped by requirement area and ordered so that a row follows the contr
 | G-120 | I-27 — Platform capability contract and matrix: verified capability, exposure, and a correct fallback per OS | extensibility | partial | [A5 matrix](audit-platform-matrix.md#the-matrix), [A4c abstraction](audit-capabilities-platform.md#the-platform-abstraction): `PlatformRequest` (22), `WindowEvent` (22), `Host` 52 methods, `Platform` 14 | NEW | Features are compiled per backend, not detected and reported. A capability contract costs one request, one event, and up to four backends. | maybe | G-009 | 3 |
 | G-121 | I-28 — Multi-window positioning, child windows, embedding, clipboard, drag and drop across windows, and power states | extensibility | partial | [A4c multi-window](audit-capabilities-platform.md#multi-window): `open_window` (`window.rs:966`), `spawn_window` (`:999`); no position API, no arbitrary child windows; [A4c DnD](audit-capabilities-platform.md#drag-and-drop): Windows has no OS DnD | DEFER | New work per backend with no requirement behind it yet. The typed cross-window drag is the part G-043 needs. | maybe | G-120 | 6 |
 | G-122 | I-30 — Feature matrix and exclusion guarantees: unused features cost nothing at run time or in the artifact | extensibility | partial | [A1 features](audit-dependencies.md#features-and-optional-dependencies); `Cargo.toml` features per crate | EXTEND | Features exist; the guarantee and its per-configuration test do not. Account for Cargo's additive unification. | maybe | G-118 | 5 |
-| G-123 | I-31 — Build-time specialisation and AOT: static style resolution, preconstructed subtrees, shader precompilation, LTO, PGO | extensibility | absent | [A4b renderer](audit-capabilities-rendering.md#code-against-the-design-documents): `shader_cache.rs` precompiles on DX12 only | DEFER | Statically decidable work moving to build time is a design change with no measurement yet. Uses the P4 build-time spike. | no | G-122 | 4 |
+| G-123 | I-31 — Built-in shaders shipped precompiled: DXIL for DX12 and a metallib for Metal, loaded by passthrough, with a hash check that falls back to compiling at run time | extensibility | absent | [A4b renderer](audit-capabilities-rendering.md#code-against-the-design-documents): `shader_cache.rs` keeps a disk cache on DX12 only; every built-in shader is WGSL compiled by naga at run time | EXTEND | R4 split I-31 into this row, G-165 and G-166 ([R4 decisions](#build-time-work-2026-12-03)). Adoption waits for G-024's first-use measurement per backend. | maybe | G-024 | 6 |
 | G-124 | I-33 — External asset and tool integration contracts: styles and tokens, primitives, states, events, accessibility, motion through public APIs | extensibility | partial | [A8 design documents](audit-design-docs.md#open-items-in-07-roadmapmd); extension crates `anti-webui-code`, `anti-webui-markdown`, `anti-webui-pdf` exist | EXTEND | Extension crates exist and use public APIs; a contract that generated code and kits can rely on does not. | no | G-118, G-119 | 6 |
+| G-165 | R4 — A recommended release profile, documented for applications and used by the fork's examples, benchmarks and size measurements; PGO and BOLT are DEFER inside this row | extensibility | absent | The workspace `Cargo.toml` sets no `[profile.release]`; Cargo ignores a dependency's profiles | NEW | The library cannot set an application's profile, so the recommendation is documentation backed by measurement. Measured in Phase 4; editing `Cargo.toml` waits for [unresolved choice 11](#unresolved-choices). | no | G-088 | 4 |
+| G-166 | R4 — Build-time UI description: static style resolution and preconstructed subtrees | extensibility | absent | Upstream builds trees and resolves styles at run time (`resolve_styles`, `layout.rs:308`); the only proc macro is `#[derive(ShaderParams)]` | DEFER | Only Slint does this, with its own language and compiler. Revisit only if the Phase 4 startup profile shows tree construction or style resolution as a large share of startup. | no | G-086 | 7 |
 
 ## Merges and shared contracts
 
@@ -230,6 +232,7 @@ Seven sources were merged into a row that owns the whole contract. Each merge is
 | G-075 | L2-C02, I-26 | Retention on spill, sharing across windows, paging, and R8 coverage are one capacity policy. Two rows would set two budgets for one atlas. |
 | G-070 | L6-C01, I-29 | One native bridge. I-29's other half (accessibility on by default) is a constitution clause and routes to R5, so it is not in this row. |
 | G-100 | L4-C09, L8-C07 | Maintainer review C07 names L4-C09 as the decision row for the `content-visibility` measurement. |
+| G-123 | I-31 alone | No merge: R4 split I-31 into G-123 (shader precompilation), G-165 (release profile) and G-166 (build-time UI description). The crosswalk keeps I-31 on G-123. |
 | G-099 | L4-C04, L1-C02, I-19 | Layout boundaries, cut-offs and static-subtree fast paths are one invalidation rule. R4 folded L1-C02, formerly G-033, into this row. |
 | G-041 | L8-C06 alone | No merge: the measurement is kept and the handler-table replacement is deferred inside the same row, per C06. |
 
@@ -504,6 +507,23 @@ Across the ten, only Flutter, Blink, GPUI's `.cached` and, by inference, Slint's
 | B9 | The contract and its tests are settled in R4 and Phase 3. Implementation waits until G-098's counters show that ancestor relayout costs time on the long-document scene: since [V1](#virtualization-2026-12-02), lists no longer have 20,000 children, so upstream's 3 ms figure may not hold. The class stays EXTEND. | Same treatment as V5 |
 | B10 | Acceptance: B7's three checks; on the long-document scene, an edit that keeps a text's height re-runs zero ancestors by B8's counters; and an edit that changes a height matches the full run. The first and third become Phase 4 or later tests; the second becomes an R6 scenario. | — |
 
+### Build-time work (2026-12-03)
+
+Settles G-123, the last row marked for R4 grilling, by splitting I-31 into G-123, G-165 and G-166. The evidence is the "Build-time work" section added to each competitor report ([GPUI](competitor-gpui.md#build-time-work), [Slint](competitor-slint.md#build-time-work), [Iced](competitor-iced.md#build-time-work), [egui](competitor-egui.md#build-time-work), [Xilem](competitor-xilem.md#build-time-work), [Makepad](competitor-makepad.md#build-time-work), [Rune](competitor-rune.md#build-time-work)). Of the seven, only Slint compiles a UI description ahead of time, and only Rune records a build-time against run-time comparison: on DX12, `Renderer::new` takes 2 ms instead of 250–330 ms with a precompiled shader, for about 540 KB of binary.
+
+Upstream and its dependencies, Confirmed: built-in and custom shaders are WGSL compiled by naga at run time, and naga is 12.6% of `showcase`'s `.text` ([A9](../performance/2026-11-26-upstream-baseline.md#binary-size)). wgpu-core and wgpu-hal depend on naga unconditionally, and upstream calls naga's WGSL front end itself (`custom_shader.rs:75`), so naga cannot leave the binary. wgpu 30 offers `create_shader_module_passthrough` on Vulkan, DX12, Metal and GL. Upstream wgpu's `PipelineCache` works on Vulkan only; the DX12 cache comes from the `bea4dev/wgpu` fork. Cargo ignores `[profile]` sections in a dependency, so LTO and PGO are the application's choice ([Cargo reference](https://doc.rust-lang.org/cargo/reference/profiles.html)), and no surveyed framework documents PGO.
+
+| # | Decision | Informed by (class) |
+|---|---|---|
+| T1 | I-31 splits into three rows: built-in shader precompilation (G-123), a recommended release profile (G-165), and a build-time UI description (G-166). Their owners and build mechanisms differ. | — |
+| T2 | G-166 is DEFER. A build-time UI description needs a DSL or macro compiler that upstream's Rust builders do not have. It is revisited only if the Phase 4 startup profile shows tree construction or style resolution as a large share of startup (A9: 152 ms). | Slint compiles `.slint` to const arrays and keeps an interpreter (C); the other six build trees at run time |
+| T3 | Candidate for G-123: built-in shaders ship as DXIL for DX12 and a metallib for Metal, committed to the repository and loaded through passthrough. Vulkan uses G-024's disk cache, and GL keeps compiling at run time. A CI job generates the artifacts, so no contributor needs DXC or `xcrun`. Adoption waits for G-024's first-use measurement per backend. | Rune commits DXBC and a metallib with a hash check (A); GPUI compiles Metal and release DX12 shaders in a build script (B) |
+| T4 | Application shaders (`ShaderSource`, WGSL `fn paint`) keep compiling at run time. Removing naga from the binary is not a goal, and no precompilation path for application shaders is added. | Rune, Iced, egui and Makepad compile application shaders at run time (A) |
+| T5 | G-165: the fork documents a recommended release profile and uses it for its examples, benchmarks and G-088's size measurements. The values (thin or fat LTO, `codegen-units = 1`, `opt-level` 3, `s` or `z`, `panic`, `strip`) are measured in Phase 4. Adding `[profile.release]` to the upstream-owned `Cargo.toml` waits for [unresolved choice 11](#unresolved-choices). | GPUI's size profile, measured at −33% on macOS (B); [Tauri](https://github.com/tauri-apps/tauri-docs/blob/f4c459dd2cab2749d9abdccbcda2ad456386dbec/src/content/docs/concept/size.mdx#L14-L31) and [Bevy](https://github.com/bevyengine/bevy-website/blob/55d698a34d6f325885f5998667b3402d93acd55f/content/learn/quick-start/getting-started/setup.md#L152-L189) document recommended profiles |
+| T6 | PGO and BOLT are DEFER inside G-165. Whether Phase 7 tries them on the fork's own benchmarks is decided then. | Slint's maintainers note that interactive UIs lack a training workload ([slint#3909](https://github.com/slint-ui/slint/issues/3909)); wgpu leaves build settings to applications ([wgpu#4692](https://github.com/gfx-rs/wgpu/discussions/4692)) |
+| T7 | When a committed artifact's source hash does not match the current WGSL, a build warns and compiles at run time. CI regenerates the artifacts and fails when the committed ones differ, so a stale artifact never ships. | Rune's hash fallback (A) |
+| T8 | Acceptance. G-123: on DX12 and Metal, `Renderer::new` and the first use of each built-in shader are measured with and without the artifacts; a test shows a hash mismatch warns and falls back; CI fails on a stale artifact; the binary-size delta is recorded under G-088. Metal is measured on a GitHub macOS runner until macOS reaches Tier 1 ([P2](#supported-platforms-2026-12-02)). G-165: each candidate profile is measured on `showcase` for binary size, cold release build time, startup and CPU per frame; the chosen profile is documented and applied to the examples, and the documentation states that a library's profile does not reach applications. G-166: the Phase 4 startup profile reports the share of tree construction and style resolution. | — |
+
 ## Unresolved choices
 
 Each item needs a decision this file cannot make. The owner is the workstream or session that settles it.
@@ -530,18 +550,18 @@ Each item needs a decision this file cannot make. The owner is the workstream or
 
 ## Summary
 
-Across both tables there are 163 distinct candidates (90 EXTEND, 36 NEW, 22 DEFER, 9 OPTIMIZE, 6 REUSE). The breakdown below covers G-001 through G-124, plus G-164, which R4 added, and less G-033, which R4 merged into G-099.
+Across both tables there are 165 distinct candidates (91 EXTEND, 37 NEW, 22 DEFER, 9 OPTIMIZE, 6 REUSE). The breakdown below covers G-001 through G-124, plus G-164 to G-166, which R4 added, and less G-033, which R4 merged into G-099.
 
 | Class | Rows |
 |---|---:|
 | REUSE | 3 |
-| EXTEND | 74 |
+| EXTEND | 75 |
 | OPTIMIZE | 9 |
-| NEW | 27 |
+| NEW | 28 |
 | DEFER | 11 |
 | REPLACE | 0 |
 | DROP | 0 |
-| **Total** | **124** |
+| **Total** | **126** |
 
 Source coverage: 78 of 78 R1 candidates and 52 of 52 blueprint-intake rows resolve to a row above, seven of them as merges. One further row (G-087) comes from the plan's carried-in list and has no source candidate, and G-164 comes from an R4 session. The [crosswalk](#crosswalk) is the check.
 
@@ -554,15 +574,15 @@ Source coverage: 78 of 78 R1 candidates and 52 of 52 blueprint-intake rows resol
 | headless UI and accessibility | 5 | 2 | 0 |
 | typography and effects | 12 | 1 | 0 |
 | testing and performance | 27 | 4 | 2 |
-| extensibility | 12 | 4 | 2 |
+| extensibility | 14 | 5 | 2 |
 
 ### What the counts mean
 
 EXTEND dominates because upstream is a working framework: 62 of the 78 R1 candidates report "partial", and most of them add a contract, a verifier, or a policy to a mechanism that exists. That is the shape Reuse Before Rewrite predicts, and it is why no row is REPLACE.
 
-The 27 NEW rows fall into four groups: 14 contracts the fork would own and upstream does not (G-010, G-014, G-016, G-053, G-055, G-059, G-062, G-063, G-069, G-074, G-117, G-118, G-119, G-120), verification infrastructure (G-087, G-090, G-104, G-111), the accessibility bridge (G-070), and eight behaviours that are genuinely absent (G-013, G-020, G-021, G-025, G-028, G-046, G-056, G-164).
+The 28 NEW rows fall into four groups: 15 contracts the fork would own and upstream does not (G-010, G-014, G-016, G-053, G-055, G-059, G-062, G-063, G-069, G-074, G-117, G-118, G-119, G-120, G-165), verification infrastructure (G-087, G-090, G-104, G-111), the accessibility bridge (G-070), and eight behaviours that are genuinely absent (G-013, G-020, G-021, G-025, G-028, G-046, G-056, G-164).
 
-The 11 DEFER rows are not rejections. Six wait for a measured comparison (G-015, G-017, G-019, G-044, G-054, G-112), two wait for a product decision (G-029, G-030), two wait for a contract (G-110 on G-063, G-121 on G-120), and one waits on the R4 grilling (G-123).
+The 11 DEFER rows are not rejections. Seven wait for a measurement (G-015, G-017, G-019, G-044, G-054, G-112, G-166), two wait for a product decision (G-029, G-030), and two wait for a contract (G-110 on G-063, G-121 on G-120).
 
 ### Rows that block the master architecture
 
