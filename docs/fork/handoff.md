@@ -1,26 +1,28 @@
 # Handoff
 
 - Updated: 2026-12-03
-- Current phase: Phase 2, R1–R3 complete; R4 in progress (sessions 1–10 done)
+- Current phase: Phase 2, R1–R3 complete; R4 in progress (sessions 1–11 done)
 - Active change: none
-- Branch and commit: `phase-2-r4-build-time`, based on the merge of PR #21
+- Branch and commit: `phase-2-r4-replay`, based on the merge of PR #22
 - Agent: Claude Code, Claude Opus 5.5
 
 ## Completed in this session
 
-- R4 session 10 with the maintainer: [build-time decisions T1–T8](research/gap-analysis.md#build-time-work-2026-12-03) settle G-123. I-31 splits into G-123 (built-in shaders shipped precompiled, EXTEND, after G-024's measurement), G-165 (recommended release profile, NEW; PGO DEFER) and G-166 (build-time UI description, DEFER).
-- Competitor evidence for build-time work was added to each `competitor-*.md` report.
+- R4 session 11 with the maintainer: [input replay decisions Y1–Y8](research/gap-analysis.md#input-replay-2026-12-03) settle unresolved choice 3. The determinism seams (virtual clock, seed, window size and scale, pinned fonts) and the definitions of what a replay records and when it reproduces are required; the file format and recorder wait for the trigger in Y6.
+- Competitor evidence for input replay was added to each `competitor-*.md` report.
+- The maintainer decided that the fork uses t3-pstack instead of OpenSpec across the whole fork ([decision log](decisions/README.md#decisions-awaiting-confirmation)). The migration is not done yet.
 
 ## Remaining work
 
-- R4 session on [unresolved choice 3](research/gap-analysis.md#unresolved-choices) (persisted replay). Choices 4 and 17 wait for Phase 4 measurements. No row is marked for R4 grilling any more.
-- Decide the development workflow before R6, since R6's output location depends on it.
+- Migrate from OpenSpec to t3-pstack: an ADR that supersedes ADR-0003, the R6 output location, `openspec/` and its checks in `mise.toml` and `hk.pkl`, `AGENTS.md`, `documentation-policy.md`, `roadmap.md` (Phases 5 and 6), `phase-2-plan.md` (R6 row) and the templates. Grill the open points first.
+- R4: unresolved choices 4 and 17 wait for Phase 4 measurements, so R4 has no session-ready topic left. Decide with the maintainer whether R4 is complete.
 - Before R5: the maintainer's decisions on unresolved choices 1 (accept the R1 reviews) and 2 (L6–L8 dispositions).
 - In R5, write the switch criteria for the [build strategy gate](roadmap.md#build-strategy-gate) when Reuse Before Rewrite is rewritten.
 
 ## Modified files
 
 - `docs/fork/research/gap-analysis.md`
+- `docs/fork/decisions/README.md`
 - `docs/fork/research/competitor-{gpui,slint,iced,egui,xilem,makepad,rune}.md`
 - `docs/fork/handoff.md`
 
@@ -45,4 +47,4 @@
 
 ## Recommended next action
 
-Start R4 session 11 on unresolved choice 3 (persisted replay), with G-065 and G-089. Check the existing competitor reports for evidence first, and dispatch read-only research for what they lack. Load the `grilling` skill.
+Run a grilling session on the OpenSpec to t3-pstack migration: where R6's requirements live, the unit of change in Phase 6, and what happens to `openspec/` and its checks. Then write the ADR that supersedes ADR-0003 and apply it in one pull request. Load the `grilling` skill.
