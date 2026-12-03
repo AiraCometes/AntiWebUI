@@ -1,19 +1,19 @@
 # Handoff
 
 - Updated: 2026-12-03
-- Current phase: Phase 2, R1–R3 complete; R4 in progress (sessions 1–7 done)
+- Current phase: Phase 2, R1–R3 complete; R4 in progress (sessions 1–8 done)
 - Active change: none
-- Branch and commit: `phase-2-r4-commands`, based on the merge of PR #16
+- Branch and commit: `phase-2-r4-line-break`, based on the merge of PR #18
 - Agent: Claude Code, Claude Opus 5.5
 
 ## Completed in this session
 
-- R4 session 7 with the maintainer: [command and key binding decisions C1–C10](research/gap-analysis.md#commands-and-key-bindings-2026-12-03), which settle unresolved choice 7. Key bindings are shortcut values on nodes with an enabled signal, and one value feeds menus, tooltips and assistive technology. Undo history, remapping and palettes are the application's. G-117 moved from DEFER to NEW.
-- Competitor evidence for commands and key bindings, gathered at the R3 pinned commits, was added to each `competitor-*.md` report.
+- R4 session 8 with the maintainer: [line-breaking decisions L1–L8](research/gap-analysis.md#line-breaking-2026-12-03) settle G-079. Wrapping is one setting with three values, CJK breaking is fixed at `Strict`, overlong words break as a last resort, and soft hyphens draw a visible hyphen. G-079 moved from DEFER to EXTEND, and G-164 (ellipsis and line clamp) was added as NEW.
+- Competitor evidence for line breaking was added to each `competitor-*.md` report.
 
 ## Remaining work
 
-- Further R4 sessions, one topic each, from the [R4-owned unresolved choices](research/gap-analysis.md#unresolved-choices) (3; 4 and 17 after Phase 4 measurements) and the rows marked for R4 grilling (G-099, G-079, G-123).
+- Further R4 sessions, one topic each, from the [R4-owned unresolved choices](research/gap-analysis.md#unresolved-choices) (3; 4 and 17 after Phase 4 measurements) and the rows marked for R4 grilling (G-099, G-123).
 - Decide the development workflow before R6, since R6's output location depends on it.
 
 ## Modified files
@@ -43,4 +43,4 @@
 
 ## Recommended next action
 
-Start R4 session 8 on G-079, the line-break policy surface (DEFER, marked for R4 grilling). F9 already requires default UAX #14 breaking for CJK, so the session decides only the configurable surface. Load the `grilling` skill.
+Start R4 session 9 on G-099 (marked for R4 grilling). Check the existing competitor reports for evidence first, and dispatch read-only research for what they lack. Load the `grilling` skill.

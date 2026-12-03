@@ -162,13 +162,14 @@ Rows are grouped by requirement area and ordered so that a row follows the contr
 | G-076 | L2-C12 — Blurred rounded-rectangle shadows match a reference within a tolerance, and the method's cost is measured | typography and effects | partial | [A4b renderer](audit-capabilities-rendering.md#code-against-the-design-documents): Dual Kawase levels, `σ ≤ 1.68`; `effects.rs` | EXTEND | The method exists with no reference test. The reference is the acceptance criterion. | yes | G-104 | 5 |
 | G-077 | I-14 — GlyphKey completeness: font, size, DPI, subpixel position, variable-font settings, decorations | typography and effects | partial | [A4b glyph atlas](audit-capabilities-rendering.md#glyph-atlas-and-subpixel-positioning): `GlyphKey` (`glyph_cache.rs:19`) holds font id, index, glyph, size in 1/64 px, `subpixel: u8`, embolden, skew, stroke, instance | EXTEND | A missing key component misrenders rather than missing the cache. DPI is covered by the size field; decorations are not. | maybe | G-075 | 6 |
 | G-078 | I-25 — Shaping and text-layout cache reuse keyed by font, DPI, text, and shaping inputs | typography and effects | partial | [A4a text](audit-capabilities-core.md#text-shaping): `ShapeKey { version, fonts, style, rich }`, `TextLayout::shape` (`text/mod.rs:668`), `prepare_fallbacks` (`:147`) | OPTIMIZE | Shaping is cached per version and style. Measurement and reuse across equal inputs are the improvement. | maybe | G-081 | 7 |
-| G-079 | L5-C04 — Line-break policy surface: `line-break`, `word-break`, emergency wrapping, soft hyphen, per-inline-box suppression | typography and effects | partial | [A4a text](audit-capabilities-core.md#text-shaping); `text/rich.rs` inline boxes; parley's line breaking | DEFER | Conflicts Controlled Public API and Pay for What You Use: a CSS-shaped surface with no second user. R4 decides. | no | G-081 | 4 |
+| G-079 | L5-C04 — One wrap setting with three values (no wrap, wrap at words, wrap anywhere), CJK breaking fixed at `Strict`, breaking an overlong word as a last resort, and a visible hyphen at a soft-hyphen break | typography and effects | partial | [A4a text](audit-capabilities-core.md#text-shaping): `WhiteSpace` `PreWrap`/`Pre` only (`types.rs:427`), no parley line-break property set, so parley's default `Strict` applies and overlong words overflow (Inferred); [literature 24–25](literature-text.md) | EXTEND | R4 kept the surface to one setting, as all seven competitors do, and fixed strictness rather than exposing CSS's controls ([R4 decisions](#line-breaking-2026-12-03)). | maybe | G-081 | 6 |
 | G-080 | L5-C05 — Paragraph base direction (auto, LTR, RTL) with the UAX #9 L1 gap recorded | typography and effects | partial | [A4a text](audit-capabilities-core.md#text-shaping): parley bidi; no base-direction style field; [A4a fixtures](audit-capabilities-core.md#taffy-test-fixtures): `direction` blocks 51 fixtures | EXTEND | Shaping already reorders bidi runs. The paragraph base direction is a style field plus a conformance case. R4 made it a requirement independent of G-029 ([R4 decisions](#writing-direction-2026-12-02)). | maybe | — | 6 |
 | G-081 | L5-C06 — Feed the run's language into shaping and fallback, measure the fallback path, and decide bundling or system fonts | typography and effects | partial | [A4a text](audit-capabilities-core.md#text-shaping): `user_locale` (`text/mod.rs:269`), `prepare_fallbacks` (`:147`), `STAND_INS` (`:39`); no per-run language | EXTEND | Locale reaches parley per thread, not per run, so Han glyphs cannot follow a run's language, which native CJK needs. R4 settled the size rules and left shipping a font open ([R4 decisions](#fonts-2026-12-02)). | maybe | — | 6 |
 | G-082 | L5-C08 — Expose the font metrics the reading names and decide whether the style gains `ex` and `ch` | typography and effects | partial | [A4a text](audit-capabilities-core.md#text-shaping): `baselines_of` (`text/mod.rs:481`), `average_letter` (`:515`) | EXTEND | Metrics are computed internally. Exposing them adds a public surface, so it needs the second user Minimal Abstraction asks for. | maybe | G-081 | 6 |
 | G-083 | L5-C09 — Write down and test the emoji and colour-glyph policy: variation selectors, modifiers, multi-colour ligatures, synthetic bold and skew, missing glyphs | typography and effects | partial | [A4b glyph atlas](audit-capabilities-rendering.md#glyph-atlas-and-subpixel-positioning): colour-outline-then-bitmap-then-outline order, synthetic embolden at `size / 24`, no stroke on colour glyphs | EXTEND | The behaviours exist as code paths; the policy and its tests do not. | maybe | G-075 | 6 |
 | G-084 | L5-C10 — Keep the text stack: parley, fontique, `harfrust`, ICU, logical selection, affinity in `TextEdit`, brush spans, the IME apply order, 140% line height, UTF-8 | typography and effects | present | [A4a text](audit-capabilities-core.md#text-shaping) (parley 0.12, `complex-scripts`), [A4a selection](audit-capabilities-core.md#selection-editing-and-ime) | REUSE | A working stack with conformance risk concentrated in the cases the other rows add. Rewriting it has no evidence. | no | — | 3 |
 | G-085 | L5-C11 — Rendering preferences surface: subpixel and antialiasing switches, hinting, smoothing, variation, gamma, with a documented default | typography and effects | partial | [A4a settings](audit-capabilities-core.md#scrolling-and-settings): `RenderingSettings`, `DebugSettings` in `settings.rs`; [A4b glyph atlas](audit-capabilities-rendering.md#glyph-atlas-and-subpixel-positioning): grayscale only, `Nearest` sampler | EXTEND | Some switches exist. Which belong to the app, the theme, or the framework is undecided, and the default is undocumented. | maybe | G-014 | 6 |
+| G-164 | R4 — Truncation with an ellipsis and a maximum line count | typography and effects | absent | No ellipsis, `text-overflow` or line clamp in `anti-webui-style`, core text or widgets (search; Confirmed); GPUI, Slint, Iced, egui and Makepad have one ([R4 decisions](#line-breaking-2026-12-03)) | NEW | Lists and cards need it; it was outside G-079's scope, so R4 added it as its own row. | maybe | G-079 | 6 |
 
 ### Testing and performance
 
@@ -466,6 +467,21 @@ Settles [unresolved choice 7](#unresolved-choices) for G-117. The evidence is th
 | C9 | Enabled-state changes travel as signal writes under [E1](#effect-scheduling-2026-12-02): the next update disables the binding, greys the menu item and hides the action from assistive technology together. | — |
 | C10 | Acceptance. One binding value yields the same text in a menu item, a tooltip and the accessibility tree: `Ctrl+S` on Linux and Windows, `⌘S` on macOS. Toggling the enabled signal makes the binding inert, greys the menu item and removes the action from assistive technology at the next update. With the focus in a text field, `Ctrl+Z` undoes the field and an outer binding on the same keys does not run; with the same keys on an inner and an outer node, only the inner one runs. Two enabled bindings with the same keys on one node are reported in a debug build. A shortcut parsed from its settings string and rendered back round-trips. The first four become R6 scenarios; the last two are unit tests. | — |
 
+### Line breaking (2026-12-03)
+
+Settles G-079, a row marked for R4 grilling. The evidence is the "Line breaking" section added to each competitor report ([GPUI](competitor-gpui.md#line-breaking), [Slint](competitor-slint.md#line-breaking), [Iced](competitor-iced.md#line-breaking), [egui](competitor-egui.md#line-breaking), [Xilem](competitor-xilem.md#line-breaking), [Makepad](competitor-makepad.md#line-breaking), [Rune](competitor-rune.md#line-breaking)) and parley 0.12.0 (tag `v0.12.0`, commit `6e1143d`; Confirmed): `WordBreak`, `LineBreak` (`Loose`, `Normal`, `Strict` by default, `Anywhere`), `OverflowWrap` and `TextWrapMode` are all per-range `StyleProperty` values; the `ja`/`zh` tailoring applies only to `Normal` and `Loose` with a matching `Locale`; `OverflowWrap::Normal` lets an overlong word overflow; `InlineBox` has no break control; soft hyphens are zero-width, and whether a visible hyphen is drawn at a soft-hyphen break is Unverified. Upstream offers only `WhiteSpace::PreWrap` and `Pre` and sets no parley line-break property (Confirmed).
+
+| # | Decision | Informed by (class) |
+|---|---|---|
+| L1 | CSS's separate controls (`line-break`, `word-break`, `overflow-wrap`, `hyphens`) are not exposed. Wrapping is one setting with three values: no wrap, wrap at words (the default), and wrap anywhere for code, URLs and identifiers. Naming and its relation to `WhiteSpace` are Phase 3 API design. | All seven frameworks collapse wrapping to one enum or flag; Slint `CharWrap` (C), Iced `Glyph` (A), egui `break_anywhere` (A), Rune `wrap_anywhere` (A) |
+| L2 | CJK breaking is fixed at parley's `Strict` and not user-selectable: small kana, `ー`, closing brackets and punctuation never start a line. `Strict` does not depend on the run's language, so it holds before G-081's per-run language exists. | Rune fixes `Strict` after JIS X 4051 (A); egui and Makepad fix their kinsoku (A); no surveyed framework exposes strictness |
+| L3 | With wrap at words, a word wider than the line breaks between graphemes as a last resort instead of overflowing (`OverflowWrap::Anywhere`). Min-content measurement does not break and uses the longest word. This changes upstream behaviour, so it waits for [unresolved choice 11](#unresolved-choices). | GPUI, egui, Makepad break (B, A, A); Slint's min-content exception (C) |
+| L4 | A soft hyphen (U+00AD) draws a visible hyphen when the line breaks there and nothing when it does not. Whether parley already does is checked in Phase 4. Dictionary hyphenation is DEFER until after 1.0. | Makepad draws the hyphen (A); no framework hyphenates by dictionary |
+| L5 | No break control on inline boxes. Applications keep text together with U+00A0 or U+2060 WORD JOINER, which UAX #14 already honours. DEFER. | No surveyed framework has one; Rune `no_wrap_range` is the nearest (A) |
+| L6 | `LineBreakTest.txt`, pinned to a Unicode version in the repository, runs in CI on every build as part of G-109, never skipped when a variable is unset. Known differences between parley, ICU and the file are listed. | Makepad's harness passes silently without its variable (A) |
+| L7 | Truncation with an ellipsis and a maximum line count is a separate row, G-164. | GPUI, Slint, Iced, egui, Makepad (B, C, A, A, A) |
+| L8 | Acceptance. Each wrap value gives a fixed line split for the same text and width, checked by snapshot. Japanese text laid out at widths that put small kana, `ー`, closing brackets and punctuation at a line boundary never starts a line with them. An overlong URL under wrap at words stays inside its box, and min-content equals the longest word. A line broken at a soft hyphen ends with a hyphen; an unbroken one shows none. `LineBreakTest.txt` runs in CI with its failures counted against the known-difference list. The first four become R6 scenarios or Phase 4 tests; the fifth joins G-109. G-164 carries its own criteria. | — |
+
 ## Unresolved choices
 
 Each item needs a decision this file cannot make. The owner is the workstream or session that settles it.
@@ -492,20 +508,20 @@ Each item needs a decision this file cannot make. The owner is the workstream or
 
 ## Summary
 
-Across both tables there are 163 distinct candidates (90 EXTEND, 35 NEW, 23 DEFER, 9 OPTIMIZE, 6 REUSE). The breakdown below covers G-001 through G-124.
+Across both tables there are 164 distinct candidates (91 EXTEND, 36 NEW, 22 DEFER, 9 OPTIMIZE, 6 REUSE). The breakdown below covers G-001 through G-124, plus G-164, which R4 added.
 
 | Class | Rows |
 |---|---:|
 | REUSE | 3 |
-| EXTEND | 74 |
+| EXTEND | 75 |
 | OPTIMIZE | 9 |
-| NEW | 26 |
-| DEFER | 12 |
+| NEW | 27 |
+| DEFER | 11 |
 | REPLACE | 0 |
 | DROP | 0 |
-| **Total** | **124** |
+| **Total** | **125** |
 
-Source coverage: 78 of 78 R1 candidates and 52 of 52 blueprint-intake rows resolve to a row above, seven of them as merges. One further row (G-087) comes from the plan's carried-in list and has no source candidate. The [crosswalk](#crosswalk) is the check.
+Source coverage: 78 of 78 R1 candidates and 52 of 52 blueprint-intake rows resolve to a row above, seven of them as merges. One further row (G-087) comes from the plan's carried-in list and has no source candidate, and G-164 comes from an R4 session. The [crosswalk](#crosswalk) is the check.
 
 | Area | Rows | of which NEW | of which DEFER |
 |---|---:|---:|---:|
@@ -514,7 +530,7 @@ Source coverage: 78 of 78 R1 candidates and 52 of 52 blueprint-intake rows resol
 | lifecycle and resources | 20 | 7 | 1 |
 | motion | 4 | 1 | 0 |
 | headless UI and accessibility | 5 | 2 | 0 |
-| typography and effects | 11 | 0 | 1 |
+| typography and effects | 12 | 1 | 0 |
 | testing and performance | 27 | 4 | 2 |
 | extensibility | 12 | 4 | 2 |
 
@@ -522,9 +538,9 @@ Source coverage: 78 of 78 R1 candidates and 52 of 52 blueprint-intake rows resol
 
 EXTEND dominates because upstream is a working framework: 62 of the 78 R1 candidates report "partial", and most of them add a contract, a verifier, or a policy to a mechanism that exists. That is the shape Reuse Before Rewrite predicts, and it is why no row is REPLACE.
 
-The 26 NEW rows fall into four groups: 14 contracts the fork would own and upstream does not (G-010, G-014, G-016, G-053, G-055, G-059, G-062, G-063, G-069, G-074, G-117, G-118, G-119, G-120), verification infrastructure (G-087, G-090, G-104, G-111), the accessibility bridge (G-070), and seven behaviours that are genuinely absent (G-013, G-020, G-021, G-025, G-028, G-046, G-056).
+The 27 NEW rows fall into four groups: 14 contracts the fork would own and upstream does not (G-010, G-014, G-016, G-053, G-055, G-059, G-062, G-063, G-069, G-074, G-117, G-118, G-119, G-120), verification infrastructure (G-087, G-090, G-104, G-111), the accessibility bridge (G-070), and eight behaviours that are genuinely absent (G-013, G-020, G-021, G-025, G-028, G-046, G-056, G-164).
 
-The 12 DEFER rows are not rejections. Six wait for a measured comparison (G-015, G-017, G-019, G-044, G-054, G-112), three wait for a product decision (G-029, G-030, G-079), two wait for a contract (G-110 on G-063, G-121 on G-120), and one waits on the R4 grilling (G-123).
+The 11 DEFER rows are not rejections. Six wait for a measured comparison (G-015, G-017, G-019, G-044, G-054, G-112), two wait for a product decision (G-029, G-030), two wait for a contract (G-110 on G-063, G-121 on G-120), and one waits on the R4 grilling (G-123).
 
 ### Rows that block the master architecture
 

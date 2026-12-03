@@ -87,3 +87,10 @@ Added for R4 session 7 (2026-12-03) on G-117, at the same pinned commit. The for
 - Confirmed: `Keys` remaps Control to Command on Apple and prints native text ([input.rs](https://github.com/slint-ui/slint/blob/d13fa6e3e1b873380a09e5bc2bfe5f0f6f84acbf/internal/core/input.rs#L1014-L1056)). No keymap registry or remapping API.
 - Confirmed: `MenuBar` items carry `enabled` and a `shortcut` turned into a native accelerator through `muda` ([muda.rs](https://github.com/slint-ui/slint/blob/d13fa6e3e1b873380a09e5bc2bfe5f0f6f84acbf/internal/backends/winit/muda.rs#L121-L161)). Unverified: no link between a `KeyBinding` and a menu item was found, so an application declares the keys twice.
 - Confirmed: undo exists only in `TextInput` ([text.rs](https://github.com/slint-ui/slint/blob/d13fa6e3e1b873380a09e5bc2bfe5f0f6f84acbf/internal/core/items/text.rs#L1093-L1148)). Licence: `GPL-3.0-only OR LicenseRef-Slint-Royalty-free-2.0 OR LicenseRef-Slint-Software-3.0` on every file read; ideas only.
+
+## Line breaking
+
+Added for R4 session 8 (2026-12-03) on G-079, at the same pinned commit. The fork's decisions are in [gap-analysis.md](gap-analysis.md#line-breaking-2026-12-03).
+
+- Confirmed: `TextWrap { NoWrap, WordWrap, CharWrap }` and `TextOverflow { Clip, Elide }` ([enums.rs](https://github.com/slint-ui/slint/blob/d13fa6e3e1b873380a09e5bc2bfe5f0f6f84acbf/internal/common/enums.rs#L55-L72)), mapped onto parley with `OverflowWrap::Anywhere` whenever wrapping, except while measuring min-content, which uses the longest word ([shaping.rs](https://github.com/slint-ui/slint/blob/d13fa6e3e1b873380a09e5bc2bfe5f0f6f84acbf/internal/core/textlayout/sharedparley/shaping.rs#L133-L154), [min-content](https://github.com/slint-ui/slint/blob/d13fa6e3e1b873380a09e5bc2bfe5f0f6f84acbf/internal/core/textlayout/sharedparley/shaping.rs#L362-L379)).
+- Confirmed for the file read: no `LineBreak` or `Locale` is pushed, so strictness is parley's default `Strict` without CJK tailoring. No UAX #14 test file runs. Ideas only (class C).
