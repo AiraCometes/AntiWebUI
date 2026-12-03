@@ -121,3 +121,11 @@ No new gap row is proposed: every behaviour worth carrying forward maps to an ex
 - [Confirmed] The pinned `winit` fork (`48116469f15d3bc52b5e56bb516694be8882870d`) was not separately cloned; statements about winit internals are limited to how this tree calls it and to feature flags in this tree.
 - [Confirmed] Licence findings cover the Iced workspace files read here, not the full transitive dependency licence graph. The flex resolver is Apache-2.0-derived; scrollable constants are BSD-3-Clause-derived; `test/src/instruction.rs` contains MIT-licensed copied code. ([flex header](https://github.com/iced-rs/iced/blob/280cd8f8a6e6478417872597800131e8cbd2bfa6/core/src/layout/flex.rs#L1-L18), [scrollable notices](https://github.com/iced-rs/iced/blob/280cd8f8a6e6478417872597800131e8cbd2bfa6/widget/src/scrollable.rs#L1730-L1735), [copied parser](https://github.com/iced-rs/iced/blob/280cd8f8a6e6478417872597800131e8cbd2bfa6/test/src/instruction.rs#L623-L640))
 - [Confirmed] The stale README and the absence of an accessibility bridge are recorded as source facts; neither was inferred from a previous competitor report.
+
+## Commands and key bindings
+
+Added for R4 session 7 (2026-12-03) on G-117, at the same pinned commit. The fork's decisions are in [gap-analysis.md](gap-analysis.md#commands-and-key-bindings-2026-12-03).
+
+- Confirmed: no command type; the application's `Message` plays that role. Enabled state is per widget, such as `Button::on_press_maybe(None)` ([button.rs](https://github.com/iced-rs/iced/blob/280cd8f8a6e6478417872597800131e8cbd2bfa6/widget/src/button.rs#L156-L160)).
+- Confirmed: `Modifiers::COMMAND` abstracts the primary modifier ([modifiers.rs](https://github.com/iced-rs/iced/blob/280cd8f8a6e6478417872597800131e8cbd2bfa6/core/src/keyboard/modifiers.rs#L35-L43)). Global shortcuts are matched by the application in a `keyboard::listen()` subscription ([keyboard.rs](https://github.com/iced-rs/iced/blob/280cd8f8a6e6478417872597800131e8cbd2bfa6/futures/src/keyboard.rs#L1-L19)); no keymap or focus-chain command dispatch exists.
+- Confirmed: undo exists only inside the text editor ([editor.rs](https://github.com/iced-rs/iced/blob/280cd8f8a6e6478417872597800131e8cbd2bfa6/graphics/src/text/editor.rs#L998-L1020)). No menu bar, palette or AccessKit.

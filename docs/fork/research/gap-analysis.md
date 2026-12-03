@@ -210,7 +210,7 @@ Rows are grouped by requirement area and ordered so that a row follows the contr
 | G-114 | L1-C09 — The reactive runtime behind its own boundary, with no dependency on the node tree, enforced by a check | extensibility | partial | [A1 module cycles](audit-dependencies.md#module-cycles); `reactive.rs` lives in core beside `tree.rs` | EXTEND | The rule is stated as a fitness function; the boundary is not there yet. | no | — | 3 |
 | G-115 | L1-C10 — Layers use only the public API of the layer below; the core module cycle is a baseline that may not grow | extensibility | partial | [A1 crate layers](audit-dependencies.md#crate-layers), [A1 violations](audit-dependencies.md#upstream-layer-rules-against-the-code), [A1 module cycles](audit-dependencies.md#module-cycles) | EXTEND | The baseline is recorded; the ratchet is not. Architecture as Code needs the check. | maybe | — | 5 |
 | G-116 | L1-C15 — A documented default application architecture (state in signals, logic in the model, one-way binding) in templates and the first examples | extensibility | partial | [A8 `02-reactivity-and-view.md`](audit-design-docs.md#02-reactivity-and-viewmd-the-reactive-system-and-the-view-builders) | EXTEND | Documentation and examples, no runtime change. It is the on-ramp that keeps the public API small. | maybe | G-118 | 6 |
-| G-117 | L1-C16 — Command objects carrying do, undo, redo, and enabled state beyond text editing | extensibility | partial | [A4a selection](audit-capabilities-core.md#selection-editing-and-ime): `Step`/`UNDO_STEPS` (`editor.rs:1008`), `Snapshot` (`edit.rs:40`); no general command | DEFER | Conflicts Minimal Abstraction: text editing is the only user. Needs a second real user first. | maybe | — | 4 |
+| G-117 | L1-C16 — Key bindings as shortcut values attached to nodes, with enabled state, and one source for the shortcut text shown in menus, tooltips and assistive technology. Undo history is the application's | extensibility | partial | [A4a selection](audit-capabilities-core.md#selection-editing-and-ime): `Step`/`UNDO_STEPS` (`editor.rs:1008`), `Snapshot` (`edit.rs:40`); key events bubble from the focused node (`ui.rs:1807`) and `Modifiers::primary` exists (`event.rs:61`), but md3e menu shortcut text is a free string (`menu.rs:49`) | NEW | R4 split the row: bindings and enabled state are the framework's, undo is not ([R4 decisions](#commands-and-key-bindings-2026-12-03)). Four users already handle shortcuts on their own: text editing, code, PDF and md3e menus. | maybe | — | 6 |
 | G-118 | I-17 — Public API tiers (high-level, extension, low-level, private), stability categories, and update contracts | extensibility | partial | [A4a node tree](audit-capabilities-core.md#node-tree) and [A4a layout](audit-capabilities-core.md#layout-engine): public Rust APIs only; no tier map; `doc(hidden)` is not privacy | NEW | Controlled Public API has no machine-readable tiers, and an extension story needs them before design kits exist. | no | — | 3 |
 | G-119 | I-18 — Machine-readable API specification generated from rustdoc, kept in step with the public API in CI | extensibility | absent | [A1 counts](audit-dependencies.md#external-dependency-counts); rustdoc and doctest only | NEW | Nothing generated. Only worth building after G-118 defines the tiers. | no | G-118 | 5 |
 | G-120 | I-27 — Platform capability contract and matrix: verified capability, exposure, and a correct fallback per OS | extensibility | partial | [A5 matrix](audit-platform-matrix.md#the-matrix), [A4c abstraction](audit-capabilities-platform.md#the-platform-abstraction): `PlatformRequest` (22), `WindowEvent` (22), `Host` 52 methods, `Platform` 14 | NEW | Features are compiled per backend, not detected and reported. A capability contract costs one request, one event, and up to four backends. | maybe | G-009 | 3 |
@@ -449,6 +449,23 @@ Settles [unresolved choice 10](#unresolved-choices) for G-018, G-013 and G-126, 
 
 G-020 and G-021 are renderer internals with no distribution choice, so this session does not change them.
 
+### Commands and key bindings (2026-12-03)
+
+Settles [unresolved choice 7](#unresolved-choices) for G-117. The evidence is the "Commands and key bindings" section added to each competitor report: [GPUI](competitor-gpui.md#commands-and-key-bindings), [Slint](competitor-slint.md#commands-and-key-bindings), [Iced](competitor-iced.md#commands-and-key-bindings), [egui](competitor-egui.md#commands-and-key-bindings), [Xilem](competitor-xilem.md#commands-and-key-bindings), [Makepad](competitor-makepad.md#commands-and-key-bindings), [Rune](competitor-rune.md#commands-and-key-bindings). Across the seven, the framework nearly always owns the primary modifier, native shortcut text, focus-path key dispatch and enabled state on menu items, and nearly always leaves undo history, remapping, command palettes and command registries to the application. Upstream is retained mode: key listeners sit on nodes and run from the focused node outwards, skipping disabled nodes (`src/anti-webui-core/src/ui.rs:1807`; Confirmed). Every decision below assumes that model.
+
+| # | Decision | Informed by (class) |
+|---|---|---|
+| C1 | G-117 splits in two: key bindings with enabled state belong to the framework; undo history does not. | — |
+| C2 | No general undo manager. Text editing keeps its history inside core and the PDF component keeps its own; grouping edits into one undo step follows the application's data (G-116), so undo is the application's responsibility. No row is added for it. | Six of seven frameworks have none; egui's `Undoer` snapshots whole states, an immediate-mode design (A) |
+| C3 | The framework owns a shortcut value type: written with the primary modifier, rendered as each platform's text (`Ctrl+S`, `⌘S`), and parsed from a settings string such as `mod+shift+p`. A key binding is attached to a node and holds keys, an enabled state held in a signal, and a handler. No named action type and no application-wide registry are added. | Slint `KeyBinding` (C, ideas only); Rune `Keybind` (A) |
+| C4 | Menu items, tooltips and the shortcut text exposed to assistive technology are derived from the same binding value, never a separate string. A menu item refers to the binding's value and enabled state. | GPUI menus look shortcuts up from the keymap (B); Makepad documents the string split as a problem (A); Rune `shortcut_hint` (A) |
+| C5 | Remapping shortcuts and command palettes are the application's. The framework stops at C3's parsing and rendering and ships no recorder or palette component. | Only Makepad ships them, as opt-in widgets (A) |
+| C6 | Key capture from the outside in is DEFER until a user needs it. Bubbling lets the innermost node win, which already gives a focused text field its own `Ctrl+Z`. | GPUI, Slint and Rune have capture (B, C, A) |
+| C7 | A native macOS application menu bar is the framework's responsibility, built once macOS reaches Tier 1 ([P2](#supported-platforms-2026-12-02)). C4's shape lets menus be added later without rework. | GPUI, Slint, Makepad and Rune have one (B, C, A, A) |
+| C8 | Overlapping bindings: between different nodes the one nearer the focus wins, as bubbling does today. Two enabled bindings with the same keys on one node are reported as an error in debug builds; release builds use the first. Keys the OS reserves (`⌘Q`, `Alt+F4`) are documented, not blocked. A cross-scope conflict report needs a registry, so it stays with applications that build one (C5). | Slint rejects duplicates per scope at compile time (C); Makepad `conflicts` (A) |
+| C9 | Enabled-state changes travel as signal writes under [E1](#effect-scheduling-2026-12-02): the next update disables the binding, greys the menu item and hides the action from assistive technology together. | — |
+| C10 | Acceptance. One binding value yields the same text in a menu item, a tooltip and the accessibility tree: `Ctrl+S` on Linux and Windows, `⌘S` on macOS. Toggling the enabled signal makes the binding inert, greys the menu item and removes the action from assistive technology at the next update. With the focus in a text field, `Ctrl+Z` undoes the field and an outer binding on the same keys does not run; with the same keys on an inner and an outer node, only the inner one runs. Two enabled bindings with the same keys on one node are reported in a debug build. A shortcut parsed from its settings string and rendered back round-trips. The first four become R6 scenarios; the last two are unit tests. | — |
+
 ## Unresolved choices
 
 Each item needs a decision this file cannot make. The owner is the workstream or session that settles it.
@@ -461,7 +478,7 @@ Each item needs a decision this file cannot make. The owner is the workstream or
 | 4 | Grid: implement behind a feature gate or record a decision not to | R4 after the Phase 4 spike | G-030 stays DEFER, and 628 taffy fixtures stay unusable. |
 | 5 | ~~Writing modes and base direction: logical axes or a recorded left-to-right limitation~~ Settled by R4 on 2026-12-02 ([R4 decisions](#writing-direction-2026-12-02)) | R4 | — |
 | 6 | ~~Whether a font set is bundled, and the binary-size budget it must fit~~ Size rules settled by R4 on 2026-12-02 ([R4 decisions](#fonts-2026-12-02)); whether to ship a font moved to item 17 | R4 | — |
-| 7 | Whether command objects get a second real user | R4 or the first design kit | G-117 stays DEFER (Minimal Abstraction). |
+| 7 | ~~Whether command objects get a second real user~~ Settled by R4 on 2026-12-03 ([R4 decisions](#commands-and-key-bindings-2026-12-03)) | R4 | — |
 | 8 | ~~Whether `content-visibility` estimation is enough, or layout must build only visible children~~ Settled by R4 on 2026-12-02 for G-045; G-100's measurement still decides long documents ([R4 decisions](#virtualization-2026-12-02)) | R4 | — |
 | 9 | Accessibility default-on: constitution clause, desktop-profile requirement, or both | R5, then R6 | G-070's bridge is unaffected; the obligation is not written anywhere until R5 decides. |
 | 10 | ~~Image I/O and external frames: in-tree optional features or separate extension crates~~ Settled by R4 on 2026-12-02 ([R4 decisions](#image-io-and-external-frames-2026-12-02)) | R4 | — |
@@ -475,15 +492,15 @@ Each item needs a decision this file cannot make. The owner is the workstream or
 
 ## Summary
 
-Across both tables there are 163 distinct candidates (90 EXTEND, 34 NEW, 24 DEFER, 9 OPTIMIZE, 6 REUSE). The breakdown below covers G-001 through G-124.
+Across both tables there are 163 distinct candidates (90 EXTEND, 35 NEW, 23 DEFER, 9 OPTIMIZE, 6 REUSE). The breakdown below covers G-001 through G-124.
 
 | Class | Rows |
 |---|---:|
 | REUSE | 3 |
 | EXTEND | 74 |
 | OPTIMIZE | 9 |
-| NEW | 25 |
-| DEFER | 13 |
+| NEW | 26 |
+| DEFER | 12 |
 | REPLACE | 0 |
 | DROP | 0 |
 | **Total** | **124** |
@@ -499,15 +516,15 @@ Source coverage: 78 of 78 R1 candidates and 52 of 52 blueprint-intake rows resol
 | headless UI and accessibility | 5 | 2 | 0 |
 | typography and effects | 11 | 0 | 1 |
 | testing and performance | 27 | 4 | 2 |
-| extensibility | 12 | 3 | 3 |
+| extensibility | 12 | 4 | 2 |
 
 ### What the counts mean
 
 EXTEND dominates because upstream is a working framework: 62 of the 78 R1 candidates report "partial", and most of them add a contract, a verifier, or a policy to a mechanism that exists. That is the shape Reuse Before Rewrite predicts, and it is why no row is REPLACE.
 
-The 25 NEW rows fall into four groups: 13 contracts the fork would own and upstream does not (G-010, G-014, G-016, G-053, G-055, G-059, G-062, G-063, G-069, G-074, G-118, G-119, G-120), verification infrastructure (G-087, G-090, G-104, G-111), the accessibility bridge (G-070), and seven behaviours that are genuinely absent (G-013, G-020, G-021, G-025, G-028, G-046, G-056).
+The 26 NEW rows fall into four groups: 14 contracts the fork would own and upstream does not (G-010, G-014, G-016, G-053, G-055, G-059, G-062, G-063, G-069, G-074, G-117, G-118, G-119, G-120), verification infrastructure (G-087, G-090, G-104, G-111), the accessibility bridge (G-070), and seven behaviours that are genuinely absent (G-013, G-020, G-021, G-025, G-028, G-046, G-056).
 
-The 13 DEFER rows are not rejections. Six wait for a measured comparison (G-015, G-017, G-019, G-044, G-054, G-112), four wait for a product decision (G-029, G-030, G-079, G-117), two wait for a contract (G-110 on G-063, G-121 on G-120), and one waits on the R4 grilling (G-123).
+The 12 DEFER rows are not rejections. Six wait for a measured comparison (G-015, G-017, G-019, G-044, G-054, G-112), three wait for a product decision (G-029, G-030, G-079), two wait for a contract (G-110 on G-063, G-121 on G-120), and one waits on the R4 grilling (G-123).
 
 ### Rows that block the master architecture
 

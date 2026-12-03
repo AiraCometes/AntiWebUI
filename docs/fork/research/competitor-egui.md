@@ -134,3 +134,11 @@ Unverified: `not measured`. No benchmark with a comparable workload was run in t
 | `G-151` (hybrid-GPU frame advance) | Not informed by this pass: no frame-advance measurement or hybrid-GPU scenario exists in the traced source. Unverified. | Remains a named workload and measurement task. |
 
 Companion IDs not named above were not investigated in this source pass. Their omission is not a disposition or a DROP recommendation.
+
+## Commands and key bindings
+
+Added for R4 session 7 (2026-12-03) on G-117, at the same pinned commit. The fork's decisions are in [gap-analysis.md](gap-analysis.md#commands-and-key-bindings-2026-12-03).
+
+- Confirmed: no command type or keymap. Applications poll `consume_shortcut` each frame, matched globally ([input_state](https://github.com/emilk/egui/blob/0375845b489581f3d520071792e9091600b91f55/crates/egui/src/input_state/mod.rs#L747-L760)); `Modifiers::COMMAND` abstracts the primary modifier ([modifiers.rs](https://github.com/emilk/egui/blob/0375845b489581f3d520071792e9091600b91f55/crates/egui/src/data/input/modifiers.rs#L114-L121)).
+- Confirmed: in-window menus only. A button's shortcut text is a string the application passes by hand from `format_shortcut` ([button.rs](https://github.com/emilk/egui/blob/0375845b489581f3d520071792e9091600b91f55/crates/egui/src/widgets/button.rs#L247-L253), [context.rs](https://github.com/emilk/egui/blob/0375845b489581f3d520071792e9091600b91f55/crates/egui/src/context.rs#L2057-L2069)).
+- Confirmed: the only general undo among the seven frameworks: `Undoer<State>` snapshots whole states, suited to immediate mode, with no command log ([undoer.rs](https://github.com/emilk/egui/blob/0375845b489581f3d520071792e9091600b91f55/crates/egui/src/util/undoer.rs#L40-L52)). Accessibility requests are separate from shortcuts.

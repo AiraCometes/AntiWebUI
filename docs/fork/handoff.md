@@ -1,24 +1,25 @@
 # Handoff
 
-- Updated: 2026-12-02
-- Current phase: Phase 2, R1–R3 complete; R4 in progress (sessions 1–6 done)
+- Updated: 2026-12-03
+- Current phase: Phase 2, R1–R3 complete; R4 in progress (sessions 1–7 done)
 - Active change: none
-- Branch and commit: `phase-2-r4-image-io`, based on the merge of PR #15
+- Branch and commit: `phase-2-r4-commands`, based on the merge of PR #16
 - Agent: Claude Code, Claude Opus 5.5
 
 ## Completed in this session
 
-- R4 session 6 with the maintainer: [image I/O and external frame decisions I1–I10](research/gap-analysis.md#image-io-and-external-frames-2026-12-02), which settle unresolved choice 10 and G-126's default. The framework owns the display layer; decoding, typesetting and parsing belong to first-party components and applications, which reach the screen only through the public API.
+- R4 session 7 with the maintainer: [command and key binding decisions C1–C10](research/gap-analysis.md#commands-and-key-bindings-2026-12-03), which settle unresolved choice 7. Key bindings are shortcut values on nodes with an enabled signal, and one value feeds menus, tooltips and assistive technology. Undo history, remapping and palettes are the application's. G-117 moved from DEFER to NEW.
+- Competitor evidence for commands and key bindings, gathered at the R3 pinned commits, was added to each `competitor-*.md` report.
 
 ## Remaining work
 
-- Further R4 sessions, one topic each, from the [R4-owned unresolved choices](research/gap-analysis.md#unresolved-choices) (3, 7; 4 and 17 after Phase 4 measurements) and the rows marked for R4 grilling (G-099, G-079, G-123).
+- Further R4 sessions, one topic each, from the [R4-owned unresolved choices](research/gap-analysis.md#unresolved-choices) (3; 4 and 17 after Phase 4 measurements) and the rows marked for R4 grilling (G-099, G-079, G-123).
 - Decide the development workflow before R6, since R6's output location depends on it.
 
 ## Modified files
 
 - `docs/fork/research/gap-analysis.md`
-- `docs/fork/research/gap-analysis-audit-inputs.md`
+- `docs/fork/research/competitor-{gpui,slint,iced,egui,xilem,makepad,rune}.md`
 - `docs/fork/handoff.md`
 
 ## Verification
@@ -42,4 +43,4 @@
 
 ## Recommended next action
 
-Start R4 session 7 on unresolved choice 7: whether command objects get a second real user (G-117). Load the `grilling` skill.
+Start R4 session 8 on G-079, the line-break policy surface (DEFER, marked for R4 grilling). F9 already requires default UAX #14 breaking for CJK, so the session decides only the configurable surface. Load the `grilling` skill.
