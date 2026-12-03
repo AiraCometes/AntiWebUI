@@ -8,7 +8,7 @@ Phase order and status. Moving to the next phase needs the maintainer's approval
 | 1 | Upstream audit | done (2026-11-27) | [Audit plan](research/phase-1-audit-plan.md) exit criteria met |
 | 2 | Requirements engineering | in progress (started 2026-11-27; [plan](research/phase-2-plan.md)) | Constitution and master requirements accepted |
 | 3 | Master architecture | not started | arc42 architecture and core ADRs accepted |
-| 4 | Technical validation | not started | Spikes answered; ADRs final |
+| 4 | Technical validation | not started | Spikes answered; ADRs final; [build strategy](#build-strategy-gate) decided |
 | 5 | Engineering infrastructure | not started | Baseline specs, fitness functions, CI, and benchmark infrastructure in place |
 | 6 | Incremental implementation | not started | Per OpenSpec change |
 | 7 | Optimisation and stabilisation | not started | Release criteria met |
@@ -46,11 +46,24 @@ Competitor research, the [gap analysis](templates/gap-analysis.md) (REUSE, EXTEN
 
 ## Phase 3: master architecture
 
-arc42 architecture, subsystem boundaries, dependency rules, coordinate systems, ownership and lifecycle, rendering and invalidation, GPU resource management, threading and platform abstraction, testing strategy, and performance budgets. Platform-specific materials such as Windows Mica stay in OS backends. Design kits get generic primitives (drawing, state machines, motion, accessibility, materials), never kit-specific code.
+arc42 architecture, subsystem boundaries, dependency rules, coordinate systems, ownership and lifecycle, rendering and invalidation, GPU resource management, threading and platform abstraction, testing strategy, and performance budgets. The architecture is written from the requirements without assuming upstream's module structure, and the phase ends with the fit map for the [build strategy gate](#build-strategy-gate). Platform-specific materials such as Windows Mica stay in OS backends. Design kits get generic primitives (drawing, state machines, motion, accessibility, materials), never kit-specific code.
 
 ## Phase 4: technical validation
 
 Spikes, proofs of concept, architecture review, performance experiments, cross-platform feasibility, final ADRs, the policy on editing upstream-owned files and on pull requests to upstream, the build-cache spike (Kache with its GHCR remote and cleanup, measured against incremental builds), and the [test oracle and model-checking spikes](research/candidate-test-oracles-and-model-checking.md) (taffy differential layout tests, proptest-state-machine, Quint or Stateright, Loom and Shuttle).
+
+## Build strategy gate
+
+Added by the maintainer on 2026-12-03. Whether the fork keeps extending upstream or starts again is decided once, with evidence, at the end of Phase 4. Before then, the current answer is a soft fork ([ADR-0002](decisions/0002-track-upstream-as-a-soft-fork.md)). The R2 gap analysis has no REPLACE row, but it judged candidates one at a time, so it does not answer whether the architecture as a whole fits.
+
+| Step | When | Output |
+|---|---|---|
+| Switch criteria | R5, when the constitution rewrites Reuse Before Rewrite | Measurable conditions for each option, written before any evidence is collected |
+| Fit map | End of Phase 3 | Each arc42 building block mapped to the upstream modules it reuses, extends or conflicts with |
+| Paired spike | Phase 4 | The core contract with the most conflict in the fit map (candidates: G-042, G-003, G-046), built once as an extension and once fresh, and measured |
+| Decision | Phase 4 exit, together with the policy on editing upstream-owned files | An ADR choosing a soft fork, a hard fork that stops tracking upstream, or a new codebase that uses upstream as a dependency or a reference. A change supersedes ADR-0002 |
+
+Phase 5 builds infrastructure that depends on the repository's shape, such as upstream sync automation, so it does not start before the decision.
 
 ## Phase 5: engineering infrastructure
 

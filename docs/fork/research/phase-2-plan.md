@@ -16,7 +16,7 @@ Run them in this order. A later workstream may send a finding back to an earlier
 | R2 | Gap analysis: one row per requirement candidate, classified REUSE … DROP | `research/gap-analysis.md` ([template](../templates/gap-analysis.md)) | R1; the "Inputs for gap analysis" of each audit; the A8 [open items of `07-roadmap.md`](audit-design-docs.md#open-items-in-07-roadmapmd) |
 | R3 | Competitor research: GPUI, egui, Iced, Slint, Xilem, Makepad and Rune ([comparison scope](../project-brief.md#framework-comparisons)) | `research/competitor-<framework>.md` ([template](../templates/competitor-analysis.md)); new rows in R2 | R2 |
 | R4 | Grilling sessions: settle the open choices R2 and R3 leave, one topic per session | Decisions written into R2, the decision log, or ADRs | R2, R3 |
-| R5 | Project constitution: principles with guarantee boundaries and checks; replaces [principles](../principles.md) | `constitution.md` ([template](../templates/project-constitution.md)) and its ADR | R4 |
+| R5 | Project constitution: principles with guarantee boundaries and checks; replaces [principles](../principles.md), and writes the switch criteria for the [build strategy gate](../roadmap.md#build-strategy-gate) | `constitution.md` ([template](../templates/project-constitution.md)) and its ADR | R4 |
 | R6 | Master requirements: functional and non-functional requirements and non-goals | OpenSpec specs under `openspec/specs/` | R5 |
 
 ## R3 comparison criteria
