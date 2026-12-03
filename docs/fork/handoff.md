@@ -1,19 +1,19 @@
 # Handoff
 
 - Updated: 2026-12-03
-- Current phase: Phase 2, R1–R3 complete; R4 in progress (sessions 1–8 done)
+- Current phase: Phase 2, R1–R3 complete; R4 in progress (sessions 1–9 done)
 - Active change: none
-- Branch and commit: `phase-2-r4-line-break`, based on the merge of PR #18
+- Branch and commit: `phase-2-r4-relayout-boundary`, based on the merge of PR #19
 - Agent: Claude Code, Claude Opus 5.5
 
 ## Completed in this session
 
-- R4 session 8 with the maintainer: [line-breaking decisions L1–L8](research/gap-analysis.md#line-breaking-2026-12-03) settle G-079. Wrapping is one setting with three values, CJK breaking is fixed at `Strict`, overlong words break as a last resort, and soft hyphens draw a visible hyphen. G-079 moved from DEFER to EXTEND, and G-164 (ellipsis and line clamp) was added as NEW.
-- Competitor evidence for line breaking was added to each `competitor-*.md` report.
+- R4 session 9 with the maintainer: [relayout-boundary decisions B1–B10](research/gap-analysis.md#relayout-boundaries-2026-12-03) settle G-099. G-033 merged into G-099; there is no public declaration, and one rule stops relayout when a child's outputs are unchanged, with style-inferred boundaries as the case known without computing. Implementation waits for G-098's counters.
+- Competitor evidence for layout invalidation was added to each `competitor-*.md` report.
 
 ## Remaining work
 
-- Further R4 sessions, one topic each, from the [R4-owned unresolved choices](research/gap-analysis.md#unresolved-choices) (3; 4 and 17 after Phase 4 measurements) and the rows marked for R4 grilling (G-099, G-123).
+- Further R4 sessions, one topic each, from the [R4-owned unresolved choices](research/gap-analysis.md#unresolved-choices) (3; 4 and 17 after Phase 4 measurements) and the remaining row marked for R4 grilling (G-123).
 - Decide the development workflow before R6, since R6's output location depends on it.
 
 ## Modified files
@@ -43,4 +43,4 @@
 
 ## Recommended next action
 
-Start R4 session 9 on G-099 (marked for R4 grilling). Check the existing competitor reports for evidence first, and dispatch read-only research for what they lack. Load the `grilling` skill.
+Start R4 session 10 on G-123 (marked for R4 grilling). Check the existing competitor reports for evidence first, and dispatch read-only research for what they lack. Load the `grilling` skill.

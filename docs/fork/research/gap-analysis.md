@@ -96,7 +96,6 @@ Rows are grouped by requirement area and ordered so that a row follows the contr
 
 | ID | Candidate | Area | Upstream status | Evidence | Class | Rationale | Upstreamable | Depends on | Phase |
 |---|---|---|---|---|---|---|---|---|---|
-| G-033 | L1-C02 — Layout cut-offs: a dirty node does not dirty its parent when its constraints are tight or the parent does not use its size | spatial and input | partial | [A4a layout](audit-capabilities-core.md#layout-engine): `Engine::compute` (`layout.rs:1422`), `last_perform`, `same_layout` (`:270`) | EXTEND | Caches return a previous result, but dirtiness still walks to the root. The declaration needs a test per case. | maybe | G-099 | 6 |
 | G-034 | L1-C13 — Reusable interaction behaviours as explicit state machines (press, drag, tap, long press, double tap) | spatial and input | partial | [A4a input](audit-capabilities-core.md#input): `Gesture` (`drag.rs:493`), `GestureConfig` (`:397`); "no tap, long-press, or double-tap recognizer" | EXTEND | Press and drag are state machines; the other three recognizers are absent, which is why L7-C01 cannot pass today. | maybe | — | 6 |
 | G-035 | L6-C03 — Composite focus versus selection, and modal focus entry, confinement, and return | spatial and input | partial | [A4a input](audit-capabilities-core.md#input): `set_focus` (`ui.rs:1680`), `apply_pending_focus` (`:1737`), `focus_next` (`:1749`); [A4c multi-window](audit-capabilities-platform.md#multi-window): modal test | EXTEND | Focus is tracked and modal windows exist. Confinement and return targets are not verified, and a composite's selected item is not distinguished from focus. | maybe | G-070 | 6 |
 | G-036 | L5-C01 — Text-position conformance suite (wrap affinity, short-line moves, paragraph drags, CJK and URL double-click, ligature caret, opposite-direction selection) | spatial and input | partial | [A4a selection](audit-capabilities-core.md#selection-editing-and-ime): `text/selection.rs` (`hit_text_point`, `node_range`), `tests/interaction.rs::japanese_double_click_selects_a_word` | EXTEND | The behaviours exist and are tested as examples. The row turns them into one conformance suite with an oracle per case. | yes | — | 5 |
@@ -188,7 +187,7 @@ Rows are grouped by requirement area and ordered so that a row follows the contr
 | G-096 | L3-C05 — Per-platform presentation trace: direct scanout versus composited, and input-to-photon latency | testing and performance | partial | [A4b frame pacing](audit-capabilities-rendering.md#frame-pacing): `FrameRecord.flags`, `wp_presentation` timestamps | EXTEND | The flag is set where a platform reports it; no report distinguishes scanout from composited frames per platform. | yes | G-093 | 5 |
 | G-097 | L4-C01 — Differential geometry cases for the supported flex features first, then block, percentage, and absolute placement, with a pixel-rounding allowance | testing and performance | partial | [A4a fixtures](audit-capabilities-core.md#taffy-test-fixtures): 813 usable fixtures, 749 without a font; `tests/flex_wrap.rs::same_as_chromium` (82 cases) | EXTEND | The harness and one oracle exist; block, percentage, and absolute layout have no oracle. | yes | — | 5 |
 | G-098 | L4-C02 — Measure incremental layout work: visited nodes, real measurements, cache hits, reused placements per edit sequence | testing and performance | partial | [A4a layout](audit-capabilities-core.md#layout-engine): `Engine::compute` (`layout.rs:1422`), `MeasureCache`, `last_perform` | EXTEND | Equality with a full pass is proven; the work skipped is not measured. This row owns the visit, hit, and skip counters that G-065 reads. | yes | — | 5 |
-| G-099 | L4-C04, I-19 — Relayout boundaries: a node declares whether its parent uses its size, whether constraints are tight, or whether it uses constraints only for its own geometry; static subtrees are fast paths | testing and performance | partial | [A4a layout](audit-capabilities-core.md#layout-engine): `same_layout` (`layout.rs:270`), `MeasureCache`, `last_perform` | EXTEND | The two candidates describe one mechanism. Conflicts Bounded Complexity: a new flag and invalidation rule per node, so R4 grills it with tests as the proof. | maybe | G-098 | 6 |
+| G-099 | L4-C04, L1-C02, I-19 — Relayout cut-offs: an ancestor re-runs layout only when an output of its child that it read changed; style-inferred boundaries are the case where the output cannot change | testing and performance | partial | [A4a layout](audit-capabilities-core.md#layout-engine): `invalidate_layout` (`tree.rs:1064`) stops only at a popup, `same_layout` (`layout.rs:270`), `MeasureCache`, `last_perform` | EXTEND | R4 settled the rule, the boundaries and the proof, with no public declaration ([R4 decisions](#relayout-boundaries-2026-12-03)). Implementation waits for G-098's counters to show that ancestor relayout costs time on the long-document scene. | maybe | G-098 | 6 |
 | G-100 | L4-C09, L8-C07 — Decide viewport-aware layout: build only visible children, or record that `content-visibility` plus renderer culling meets the requirement | testing and performance | partial | [A4b content visibility](audit-capabilities-rendering.md#content-visibility): `Visibility::check` (`visibility.rs:39`), `WAITS = 8`, scroll anchoring; `29`'s future work | EXTEND | The decision row for C07 for long documents: compare estimation and culling against full work on the 20,000-row scene. R4 moved lists, tables, trees and uniform grids to G-045 ([R4 decisions](#virtualization-2026-12-02)). | yes | G-065 | 4 |
 | G-101 | L6-C04 — Verify accessibility event targets and user-visible results with keyboard and assistive technology on a native backend | testing and performance | absent | [A4c accessibility](audit-capabilities-platform.md#accessibility-api): no OS consumer; `tests/accessibility.rs` (7 tests) | EXTEND | Cannot exist before G-070. Then it is the end-to-end oracle for the bridge. | no | G-070 | 6 |
 | G-102 | L6-C05 — Measure idle and active-watcher cost for a one-node change in a large tree | testing and performance | partial | [A4c accessibility](audit-capabilities-platform.md#accessibility-api): `tell_watchers` (`access.rs:371`), whole tree rebuilt and compared while watched | EXTEND | The cost is a known design choice with no measurement, and Pay for What You Use needs one. | yes | G-070 | 6 |
@@ -231,7 +230,7 @@ Seven sources were merged into a row that owns the whole contract. Each merge is
 | G-075 | L2-C02, I-26 | Retention on spill, sharing across windows, paging, and R8 coverage are one capacity policy. Two rows would set two budgets for one atlas. |
 | G-070 | L6-C01, I-29 | One native bridge. I-29's other half (accessibility on by default) is a constitution clause and routes to R5, so it is not in this row. |
 | G-100 | L4-C09, L8-C07 | Maintainer review C07 names L4-C09 as the decision row for the `content-visibility` measurement. |
-| G-099 | L4-C04, I-19 | Layout boundaries and static-subtree fast paths are one declaration with one invalidation rule. |
+| G-099 | L4-C04, L1-C02, I-19 | Layout boundaries, cut-offs and static-subtree fast paths are one invalidation rule. R4 folded L1-C02, formerly G-033, into this row. |
 | G-041 | L8-C06 alone | No merge: the measurement is kept and the handler-table replacement is deferred inside the same row, per C06. |
 
 Two rows deliberately keep separate halves of one topic, because the decisions are independent:
@@ -248,7 +247,7 @@ Every source candidate resolves to exactly one row. A row whose Candidate cell l
 
 | Source | Row | Source | Row | Source | Row |
 |---|---|---|---|---|---|
-| L1-C01 | G-001 | L1-C02 | G-033 | L1-C03 | G-090 |
+| L1-C01 | G-001 | L1-C02 | G-099 | L1-C03 | G-090 |
 | L1-C04 | G-046 | L1-C05 | G-047 | L1-C06 | G-048 |
 | L1-C07 | G-045 | L1-C08 | G-113 | L1-C09 | G-114 |
 | L1-C10 | G-115 | L1-C11 | G-008 | L1-C12 | G-049 |
@@ -482,6 +481,29 @@ Settles G-079, a row marked for R4 grilling. The evidence is the "Line breaking"
 | L7 | Truncation with an ellipsis and a maximum line count is a separate row, G-164. | GPUI, Slint, Iced, egui, Makepad (B, C, A, A, A) |
 | L8 | Acceptance. Each wrap value gives a fixed line split for the same text and width, checked by snapshot. Japanese text laid out at widths that put small kana, `ー`, closing brackets and punctuation at a line boundary never starts a line with them. An overlong URL under wrap at words stays inside its box, and min-content equals the longest word. A line broken at a soft hyphen ends with a hyphen; an unbroken one shows none. `LineBreakTest.txt` runs in CI with its failures counted against the known-difference list. The first four become R6 scenarios or Phase 4 tests; the fifth joins G-109. G-164 carries its own criteria. | — |
 
+### Relayout boundaries (2026-12-03)
+
+Settles G-099, a row marked for R4 grilling, and folds G-033 into it. The evidence is the "Layout invalidation" section added to each competitor report ([GPUI](competitor-gpui.md#layout-invalidation), [Slint](competitor-slint.md#layout-invalidation), [Iced](competitor-iced.md#layout-invalidation), [egui](competitor-egui.md#layout-invalidation), [Xilem](competitor-xilem.md#layout-invalidation), [Makepad](competitor-makepad.md#layout-invalidation), [Rune](competitor-rune.md#layout-invalidation)) and three reference engines (Confirmed):
+
+- Flutter computes a relayout boundary on every `layout()` call from `parentUsesSize`, `sizedByParent`, tight constraints and the root ([object.dart](https://github.com/flutter/flutter/blob/2b96cc47d007529359c4bcddac5e13f59c9abbc3/packages/flutter/lib/src/rendering/object.dart#L2870)). It still dirties the parent across a boundary while intrinsic or dry-layout caches exist ([box.dart](https://github.com/flutter/flutter/blob/2b96cc47d007529359c4bcddac5e13f59c9abbc3/packages/flutter/lib/src/rendering/box.dart#L2405-L2435)), and debug assertions catch a parent that reads a size it did not declare it uses. BSD-3-Clause (A).
+- Blink infers boundaries from style and the previous result, with no author declaration: size or strict containment, or a fixed width and height with overflow clipped on both axes ([layout_object.cc](https://github.com/chromium/chromium/blob/ef0bdaf6d72cd59a2fb08b117c2afbf92730cddd/third_party/blink/renderer/core/layout/layout_object.cc#L1445-L1592); LGPL, C). Simplified layout copies the previous result and checks it against a full run in DCHECK builds ([simplified_layout_algorithm.h](https://github.com/chromium/chromium/blob/ef0bdaf6d72cd59a2fb08b117c2afbf92730cddd/third_party/blink/renderer/core/layout/simplified_layout_algorithm.h#L20-L37); BSD, A).
+- Taffy 0.16.1 clears caches up to the root and stops only at an ancestor whose cache is already empty ([taffy_tree.rs](https://github.com/DioxusLabs/taffy/blob/d0ab9cf7344d702d2d24774d31e5237bde989c14/src/tree/taffy_tree.rs#L943-L973)). Its `relayout` tests compare a relaid tree with a freshly built one ([relayout.rs](https://github.com/DioxusLabs/taffy/blob/d0ab9cf7344d702d2d24774d31e5237bde989c14/tests/hand_written/relayout.rs#L425-L455)). MIT (A).
+
+Across the ten, only Flutter, Blink, GPUI's `.cached` and, by inference, Slint's fixed-size axes stop an upward relayout, and none skips an ancestor because a relaid child kept its size. Upstream stops only at a popup (`tree.rs:1074`), and a parent reads only its children's rects and margins for its scroll extent (`update_content_size`, `layout.rs:2708`; Confirmed).
+
+| # | Decision | Informed by (class) |
+|---|---|---|
+| B1 | G-033 (L1-C02) merges into G-099. Both describe one mechanism, so one row holds the rule and its tests. | — |
+| B2 | No public declaration such as `parentUsesSize` or `.cached`. The engine decides where relayout stops, from style or from comparing outputs. A wrong declaration would leave a stale size on screen, and a per-node flag conflicts with Bounded Complexity. | GPUI `.cached` has no check (B); Flutter needs debug assertions to catch a wrong declaration (A); Blink infers from style (C) |
+| B3 | One rule: an ancestor re-runs layout only when an output of its child that it read has changed. A dirty node is relaid with its previous inputs (`last_perform`'s key), and propagation stops when its outputs are unchanged. A style-inferred boundary is the case where the outputs cannot change, so it is known without computing. | Upstream `05-rendering.md:187` proposes the cut-off; Flutter's intrinsic-cache exception (A) shows why measurements are outputs too |
+| B4 | Style-inferred boundaries, candidates: a popup (existing), a node with definite width and height and `overflow` `Hidden` or `Scroll` on both axes, and a node whose contents `content-visibility` is skipping with `contain-intrinsic-size` on both axes. No CSS `contain` property is added. Phase 3 lists the exact conditions, each with a differential case under B7. | Blink's fixed-size-with-clip condition (C) |
+| B5 | The compared outputs are a closed list in one function: the border-box size, the baseline, and the measurement results the ancestors used. B7's debug check is what shows the list is complete. | — |
+| B6 | When a child's output does change, the parent walks all its children again, and clean children answer from their caches. No list of dirty children is added. | Flutter, Blink and Taffy do the same (A, C, A) |
+| B7 | Proof: `random_changes_match_a_full_update` gains changes that cross a stop point (text changes with the same height, a changed height, a changed baseline only) and compares with a run that drops every cache; a debug build recomputes the ancestor at every stop and asserts equality; and a deliberately wrong stop, by cargo-mutants or a hand-written mutation, must fail one of the two. | Xilem's debug recompute on a cache hit (B); Blink's DCHECK (A); GPUI and Taffy differential tests (B, A) |
+| B8 | G-098's counters gain the number of stops, split into boundary and equal-output stops, and the number of ancestors not re-run. G-098 gets no new row. | — |
+| B9 | The contract and its tests are settled in R4 and Phase 3. Implementation waits until G-098's counters show that ancestor relayout costs time on the long-document scene: since [V1](#virtualization-2026-12-02), lists no longer have 20,000 children, so upstream's 3 ms figure may not hold. The class stays EXTEND. | Same treatment as V5 |
+| B10 | Acceptance: B7's three checks; on the long-document scene, an edit that keeps a text's height re-runs zero ancestors by B8's counters; and an edit that changes a height matches the full run. The first and third become Phase 4 or later tests; the second becomes an R6 scenario. | — |
+
 ## Unresolved choices
 
 Each item needs a decision this file cannot make. The owner is the workstream or session that settles it.
@@ -508,25 +530,25 @@ Each item needs a decision this file cannot make. The owner is the workstream or
 
 ## Summary
 
-Across both tables there are 164 distinct candidates (91 EXTEND, 36 NEW, 22 DEFER, 9 OPTIMIZE, 6 REUSE). The breakdown below covers G-001 through G-124, plus G-164, which R4 added.
+Across both tables there are 163 distinct candidates (90 EXTEND, 36 NEW, 22 DEFER, 9 OPTIMIZE, 6 REUSE). The breakdown below covers G-001 through G-124, plus G-164, which R4 added, and less G-033, which R4 merged into G-099.
 
 | Class | Rows |
 |---|---:|
 | REUSE | 3 |
-| EXTEND | 75 |
+| EXTEND | 74 |
 | OPTIMIZE | 9 |
 | NEW | 27 |
 | DEFER | 11 |
 | REPLACE | 0 |
 | DROP | 0 |
-| **Total** | **125** |
+| **Total** | **124** |
 
 Source coverage: 78 of 78 R1 candidates and 52 of 52 blueprint-intake rows resolve to a row above, seven of them as merges. One further row (G-087) comes from the plan's carried-in list and has no source candidate, and G-164 comes from an R4 session. The [crosswalk](#crosswalk) is the check.
 
 | Area | Rows | of which NEW | of which DEFER |
 |---|---:|---:|---:|
 | rendering | 32 | 8 | 5 |
-| spatial and input | 13 | 0 | 1 |
+| spatial and input | 12 | 0 | 1 |
 | lifecycle and resources | 20 | 7 | 1 |
 | motion | 4 | 1 | 0 |
 | headless UI and accessibility | 5 | 2 | 0 |
@@ -547,7 +569,7 @@ The 11 DEFER rows are not rejections. Six wait for a measured comparison (G-015,
 The Phase 3 rows that carry the most dependency are the ones whose absence would force rework later. In dependency order:
 
 1. **G-042** coordinates and clipping, **G-003** the damage model, and **G-009**/**G-010** surface and device ownership. Everything in rendering, input, and the OS backends sits on these.
-2. **G-046** effect scheduling and **G-061** revisions. They decide where invalidation happens, which G-001, G-002, and G-033 assume and G-045 inherits.
+2. **G-046** effect scheduling and **G-061** revisions. They decide where invalidation happens, which G-001, G-002, and G-099 assume and G-045 inherits.
 3. **G-050** the budget model, **G-053** allocation by lifetime, **G-055** the shared cache policy, and **G-052** the reclaim policy. They decide where bytes live and who may reclaim them, which G-008, G-020, G-021, G-051, G-056, G-063, and G-075 depend on.
 4. **G-059** lifecycle states, **G-062** async identity, **G-063** completion and retirement, and **G-069** the scheduler. These decide when work may run and when a resource is free.
 5. **G-070** the accessibility bridge and **G-118** API tiers, with **G-120** capabilities. They decide the public surface the design kits will be built against.
